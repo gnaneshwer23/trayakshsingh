@@ -22,7 +22,7 @@ import {
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
   whileInView: { opacity: 1, y: 0 },
-  transition: { duration: 0.7, ease: "easeOut" }
+  transition: { duration: 0.7, ease: "easeOut" as const }
 };
 
 const stagger = {
@@ -525,7 +525,6 @@ export default function App() {
                     <div className="p-[18px_24px] text-[15px] font-medium text-black flex items-center">
                       {row.dot && <span className={`w-2.5 h-2.5 rounded-full mr-2 ${row.dot === 'blue' ? 'bg-blue-mid' : 'bg-green-mid'}`} />}
                       {row.v}
-                      {row.note && <span className="text-[12px] text-grey-mid ml-2">{row.note}</span>}
                     </div>
                   </div>
                 ))}
