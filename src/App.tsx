@@ -13,14 +13,16 @@ import {
   BookOpen, 
   Milk, 
   Lightbulb,
-  CheckCircle2
+  CheckCircle2,
+  Instagram,
+  Youtube
 } from 'lucide-react';
 
 // Animation variants
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
   whileInView: { opacity: 1, y: 0 },
-  transition: { duration: 0.7, ease: "easeOut" as const }
+  transition: { duration: 0.7, ease: "easeOut" }
 };
 
 const stagger = {
@@ -54,10 +56,26 @@ export default function App() {
     };
   }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setFormStatus('success');
-    setTimeout(() => setFormStatus('idle'), 3500);
+    const form = e.target as HTMLFormElement;
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData.entries());
+
+    try {
+      const response = await fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+      if (response.ok) {
+        setFormStatus('success');
+        form.reset();
+        setTimeout(() => setFormStatus('idle'), 3500);
+      }
+    } catch (error) {
+      console.error('Submission failed', error);
+    }
   };
 
   return (
@@ -189,19 +207,14 @@ export default function App() {
             className="relative bg-off-white border-l border-grey-light hidden md:block"
           >
             <div className="absolute inset-0 flex flex-col items-center justify-center p-10 pb-[100px]">
-              <div className="w-full max-w-[340px] aspect-[3/4] border-2 border-blue-border bg-blue-light rounded-lg relative overflow-hidden shadow-lg group hover:scale-[0.99] transition-all">
-                <img
-                  src="/images/trayaksh-hero.jpeg"
-                  alt="Trayaksh Singh - Baby Model"
-                  className="h-full w-full object-cover"
-                  style={{ objectPosition: 'center 42%' }}
+              <div className="w-full max-w-[400px] aspect-[3/4] rounded-lg overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.12)] relative group border border-grey-light">
+                <img 
+                  src="/src/assets/images/trayaksh_hero_1779048040842.png" 
+                  alt="Trayaksh Singh - Baby Model" 
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out"
+                  referrerPolicy="no-referrer"
                 />
-                <div className="absolute inset-0 bg-linear-to-t from-black/18 via-transparent to-white/8 opacity-70" />
-                {/* Corners */}
-                <div className="absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-blue-mid" />
-                <div className="absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-blue-mid" />
-                <div className="absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-blue-mid" />
-                <div className="absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-blue-mid" />
+                <div className="absolute inset-0 bg-linear-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </div>
             </div>
 
@@ -496,12 +509,12 @@ export default function App() {
               >
                 {[
                   { k: 'Full Name', v: 'Trayaksh Singh' },
-                  { k: 'Date of Birth', v: '— / — / 2024' },
+                  { k: 'Date of Birth', v: '24 / 09 / 2025' },
                   { k: 'Age', v: '7 Months' },
-                  { k: 'Height', v: '— cm', note: '(to update)' },
-                  { k: 'Weight', v: '— kg', note: '(to update)' },
-                  { k: 'Eye Colour', v: '—', dot: 'blue' },
-                  { k: 'Hair', v: '—', dot: 'green' },
+                  { k: 'Height', v: '25.7 cm' },
+                  { k: 'Weight', v: '7.7 kg' },
+                  { k: 'Eye Colour', v: 'Brown', dot: 'blue' },
+                  { k: 'Hair', v: 'Brown/Black', dot: 'green' },
                   { k: 'Clothing', v: '6–9 Months' },
                   { k: 'Shoe Size', v: 'UK 1–2' },
                   { k: 'Location', v: 'London, United Kingdom' },
@@ -525,10 +538,10 @@ export default function App() {
                 className="flex flex-col gap-3"
               >
                 {[
-                  { icon: '👕', title: 'Baby Apparel & Fashion', desc: 'Clothing ranges, seasonal collections, and baby fashion editorials for UK and European brands.', color: 'blue' },
-                  { icon: '📺', title: 'Commercial & Digital Campaigns', desc: 'Social media content, digital ads, brand campaigns, and parenting platform features.', color: 'green' },
-                  { icon: '📰', title: 'Editorial & Print', desc: 'Parenting magazine features, catalogue work, and high-quality print editorial shoots.', color: 'teal' },
-                  { icon: '🍼', title: 'Product & Lifestyle', desc: 'Baby product demonstrations, lifestyle photography, and family brand stories.', color: 'blue' }
+                  { icon: '', title: 'Baby Apparel & Fashion', desc: 'Clothing ranges, seasonal collections, and baby fashion editorials for UK and European brands.', color: 'blue' },
+                  { icon: '', title: 'Commercial & Digital Campaigns', desc: 'Social media content, digital ads, brand campaigns, and parenting platform features.', color: 'green' },
+                  { icon: '', title: 'Editorial & Print', desc: 'Parenting magazine features, catalogue work, and high-quality print editorial shoots.', color: 'teal' },
+                  { icon: '', title: 'Product & Lifestyle', desc: 'Baby product demonstrations, lifestyle photography, and family brand stories.', color: 'blue' }
                 ].map((spec, i) => (
                   <div 
                     key={i} 
@@ -538,7 +551,7 @@ export default function App() {
                       'bg-teal-light border-[#94d0dc]'
                     }`}
                   >
-                    <span className="text-[22px] leading-none shrink-0 mt-0.5">{spec.icon}</span>
+                    {spec.icon && <span className="text-[22px] leading-none shrink-0 mt-0.5">{spec.icon}</span>}
                     <div>
                       <div className="text-[13px] font-bold mb-1 tracking-tight">{spec.title}</div>
                       <div className="text-[12px] font-light text-grey-mid leading-relaxed">{spec.desc}</div>
@@ -609,20 +622,20 @@ export default function App() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="flex flex-col gap-1.5">
                     <label className="text-[10px] font-bold tracking-[0.18em] uppercase text-grey-mid">Your Name</label>
-                    <input type="text" required className="bg-white border-[1.5px] border-grey-light rounded-[4px] p-[12px_16px] text-sm focus:border-blue-mid focus:ring-3 focus:ring-blue-mid/10 outline-none transition-all" placeholder="Sarah Johnson" />
+                    <input type="text" required name="name" className="bg-white border-[1.5px] border-grey-light rounded-[4px] p-[12px_16px] text-sm focus:border-blue-mid focus:ring-3 focus:ring-blue-mid/10 outline-none transition-all" placeholder="Sarah Johnson" />
                   </div>
                   <div className="flex flex-col gap-1.5">
                     <label className="text-[10px] font-bold tracking-[0.18em] uppercase text-grey-mid">Company / Agency</label>
-                    <input type="text" className="bg-white border-[1.5px] border-grey-light rounded-[4px] p-[12px_16px] text-sm focus:border-blue-mid focus:ring-3 focus:ring-blue-mid/10 outline-none transition-all" placeholder="Brand or Agency Name" />
+                    <input type="text" name="company" className="bg-white border-[1.5px] border-grey-light rounded-[4px] p-[12px_16px] text-sm focus:border-blue-mid focus:ring-3 focus:ring-blue-mid/10 outline-none transition-all" placeholder="Brand or Agency Name" />
                   </div>
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold tracking-[0.18em] uppercase text-grey-mid">Email Address</label>
-                  <input type="email" required className="bg-white border-[1.5px] border-grey-light rounded-[4px] p-[12px_16px] text-sm focus:border-blue-mid focus:ring-3 focus:ring-blue-mid/10 outline-none transition-all" placeholder="hello@yourbrand.com" />
+                  <input type="email" required name="email" className="bg-white border-[1.5px] border-grey-light rounded-[4px] p-[12px_16px] text-sm focus:border-blue-mid focus:ring-3 focus:ring-blue-mid/10 outline-none transition-all" placeholder="hello@yourbrand.com" />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold tracking-[0.18em] uppercase text-grey-mid">Project Type</label>
-                  <select className="bg-white border-[1.5px] border-grey-light rounded-[4px] p-[12px_16px] text-sm focus:border-blue-mid focus:ring-3 focus:ring-blue-mid/10 outline-none transition-all appearance-none cursor-pointer">
+                  <select name="projectType" className="bg-white border-[1.5px] border-grey-light rounded-[4px] p-[12px_16px] text-sm focus:border-blue-mid focus:ring-3 focus:ring-blue-mid/10 outline-none transition-all appearance-none cursor-pointer">
                     <option value="">Select campaign type…</option>
                     {['Baby Apparel / Fashion', 'Commercial Campaign', 'Editorial / Magazine', 'Product Photography', 'Digital / Social Media', 'Other'].map(opt => (
                       <option key={opt} value={opt}>{opt}</option>
@@ -631,11 +644,11 @@ export default function App() {
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold tracking-[0.18em] uppercase text-grey-mid">Proposed Shoot Date</label>
-                  <input type="date" className="bg-white border-[1.5px] border-grey-light rounded-[4px] p-[12px_16px] text-sm focus:border-blue-mid focus:ring-3 focus:ring-blue-mid/10 outline-none transition-all" />
+                  <input type="date" name="shootDate" className="bg-white border-[1.5px] border-grey-light rounded-[4px] p-[12px_16px] text-sm focus:border-blue-mid focus:ring-3 focus:ring-blue-mid/10 outline-none transition-all" />
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label className="text-[10px] font-bold tracking-[0.18em] uppercase text-grey-mid">Message</label>
-                  <textarea rows={4} className="bg-white border-[1.5px] border-grey-light rounded-[4px] p-[12px_16px] text-sm focus:border-blue-mid focus:ring-3 focus:ring-blue-mid/10 outline-none transition-all resize-y min-h-[110px]" placeholder="Brief us on your project, location, session length, and any specific requirements…" />
+                  <textarea name="message" rows={4} className="bg-white border-[1.5px] border-grey-light rounded-[4px] p-[12px_16px] text-sm focus:border-blue-mid focus:ring-3 focus:ring-blue-mid/10 outline-none transition-all resize-y min-h-[110px]" placeholder="Brief us on your project, location, session length, and any specific requirements…" />
                 </div>
                 
                 <button 
@@ -665,12 +678,23 @@ export default function App() {
         </section>
 
         {/* Footer */}
-        <footer className="bg-black py-9 px-8 md:px-[80px] flex flex-col md:flex-row items-center justify-between gap-2.5">
-          <div className="font-serif text-[14px] text-white/70 italic">
-            <span className="not-italic bg-linear-to-r from-blue-mid to-green-mid bg-clip-text text-transparent">Trayaksh Singh</span> · Baby Model Portfolio
+        <footer className="bg-black py-12 px-8 md:px-[80px] text-center space-y-6">
+          <div className="font-serif text-[18px] font-bold text-white">
+            Trayaksh Singh
           </div>
-          <div className="text-[11px] tracking-[0.12em] text-white/35">
-            © 2026 · London, UK · trayakshsinghjadav@gmail.com
+          <div className="flex gap-6 justify-center">
+            <a href="https://www.instagram.com/trayakshtrio?igsh=MXh1ZHp2aGJtYXFtMQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" className="text-white/50 hover:text-white transition-colors">
+              <Instagram className="w-6 h-6" />
+            </a>
+            <a href="https://youtube.com/@trayakshtrio?si=vJICwPkYz99TPNKS" target="_blank" rel="noopener noreferrer" className="text-white/50 hover:text-white transition-colors">
+              <Youtube className="w-6 h-6" />
+            </a>
+            <a href="mailto:trayakshsinghjadav@gmail.com" className="text-white/50 hover:text-white transition-colors">
+              <Mail className="w-6 h-6" />
+            </a>
+          </div>
+          <div className="text-[11px] tracking-[0.12em] text-white/30 uppercase">
+            © 2026 Trayaksh Singh · Based in London, UK
           </div>
         </footer>
       </div>
