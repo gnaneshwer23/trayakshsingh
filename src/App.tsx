@@ -189,18 +189,14 @@ export default function App() {
             className="relative bg-off-white border-l border-grey-light hidden md:block"
           >
             <div className="absolute inset-0 flex flex-col items-center justify-center p-10 pb-[100px]">
-              <div className="w-full max-w-[340px] aspect-[3/4] border-2 border-dashed border-blue-border bg-blue-light rounded-lg flex flex-col items-center justify-center gap-4 relative group cursor-pointer hover:border-blue-mid hover:bg-blue-box hover:scale-[0.99] transition-all">
-                {/* Corners */}
-                <div className="absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-blue-mid" />
-                <div className="absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-blue-mid" />
-                <div className="absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-blue-mid" />
-                <div className="absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-blue-mid" />
-                
-                <span className="text-[72px] opacity-30">👶</span>
-                <div className="text-center px-6">
-                  <strong className="block text-[13px] font-semibold text-blue-mid mb-1 tracking-tight">Add Hero Photo</strong>
-                  <span className="text-[12px] text-blue-mid tracking-tight opacity-80">Replace with Trayaksh's best shot</span>
-                </div>
+              <div className="w-full max-w-[400px] aspect-[3/4] rounded-lg overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.12)] relative group border border-grey-light">
+                <img 
+                  src="/src/assets/images/trayaksh_hero_1779048040842.png" 
+                  alt="Trayaksh Singh - Baby Model" 
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out"
+                  referrerPolicy="no-referrer"
+                />
+                <div className="absolute inset-0 bg-linear-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </div>
             </div>
 
