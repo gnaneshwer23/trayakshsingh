@@ -22,7 +22,7 @@ import {
 const fadeUp = {
   initial: { opacity: 0, y: 30 },
   whileInView: { opacity: 1, y: 0 },
-  transition: { duration: 0.7, ease: "easeOut" as const }
+  transition: { duration: 0.7, ease: "easeOut" }
 };
 
 const stagger = {
@@ -207,19 +207,14 @@ export default function App() {
             className="relative bg-off-white border-l border-grey-light hidden md:block"
           >
             <div className="absolute inset-0 flex flex-col items-center justify-center p-10 pb-[100px]">
-              <div className="w-full max-w-[340px] aspect-[3/4] border-2 border-blue-border bg-blue-light rounded-lg relative overflow-hidden shadow-lg group hover:scale-[0.99] transition-all">
-                <img
-                  src="/images/trayaksh-hero.jpeg"
-                  alt="Trayaksh Singh - Baby Model"
-                  className="h-full w-full object-cover"
-                  style={{ objectPosition: 'center 42%' }}
+              <div className="w-full max-w-[400px] aspect-[3/4] rounded-lg overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.12)] relative group border border-grey-light">
+                <img 
+                  src="/src/assets/images/trayaksh_hero_1779048040842.png" 
+                  alt="Trayaksh Singh - Baby Model" 
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out"
+                  referrerPolicy="no-referrer"
                 />
-                <div className="absolute inset-0 bg-linear-to-t from-black/18 via-transparent to-white/8 opacity-70" />
-                {/* Corners */}
-                <div className="absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-blue-mid" />
-                <div className="absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-blue-mid" />
-                <div className="absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-blue-mid" />
-                <div className="absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-blue-mid" />
+                <div className="absolute inset-0 bg-linear-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </div>
             </div>
 
