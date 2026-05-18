@@ -317,50 +317,162 @@ export default function App() {
 
         {/* Portfolio */}
         <section id="portfolio" className="bg-off-white py-[100px] px-6 md:px-[80px]">
-          <div className="max-w-[1240px] mx-auto flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
-            <motion.div {...fadeUp}>
-              <div className="flex items-center gap-2 text-[10px] font-bold tracking-[0.25em] uppercase text-blue-mid mb-[18px]">
-                <span className="w-7 h-[2px] bg-blue-mid rounded-sm" />
-                Portfolio
-              </div>
-              <h2 className="font-serif text-[clamp(30px,3.5vw,46px)] font-bold leading-[1.18]">Gallery & <span className="italic font-light text-teal">Work</span></h2>
-            </motion.div>
-            <motion.p {...fadeUp} className="text-[13px] text-grey-mid font-light max-w-[300px] md:text-right leading-[1.7]">
-              Add Trayaksh's best photos to each slot below. Hover to see campaign details.
-            </motion.p>
-          </div>
+          <div className="max-w-[1240px] mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-[1.05fr_0.95fr] gap-8 md:gap-14 items-end mb-8">
+              <motion.div {...fadeUp}>
+                <div className="flex items-center gap-2 text-[10px] font-bold tracking-[0.25em] uppercase text-blue-mid mb-[18px]">
+                  <span className="w-7 h-[2px] bg-blue-mid rounded-sm" />
+                  Portfolio
+                </div>
+                <h2 className="font-serif text-[clamp(34px,4.8vw,62px)] font-bold leading-[1.08] tracking-normal">
+                  Gallery & <span className="italic font-light text-teal">Work</span>
+                </h2>
+              </motion.div>
+              <motion.div {...fadeUp} className="md:border-l border-grey-light md:pl-10">
+                <p className="text-[15px] text-grey-mid font-light max-w-[470px] leading-[1.85]">
+                  A curated campaign board for brands, agencies, and photographers to imagine Trayaksh across lifestyle, editorial, product, and studio briefs.
+                </p>
+              </motion.div>
+            </div>
 
-          <div className="max-w-[1240px] mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-            {[
-              { cat: 'Apparel & Fashion', title: 'Baby Clothing Campaign', icon: '👕', colors: 'from-blue-box to-[#c5dff5]' },
-              { cat: 'Lifestyle', title: 'Home & Family Living', icon: '🏠', colors: 'from-green-box to-[#b8e8d2]' },
-              { cat: 'Outdoor', title: 'Natural & Garden Series', icon: '🌿', colors: 'from-teal-light to-[#c0e8f0]' },
-              { cat: 'Editorial', title: 'Magazine & Print', icon: '📖', colors: 'from-[#d5e8f7] to-blue-light' },
-              { cat: 'Product', title: 'Brand & Product Shoot', icon: '🍼', colors: 'from-[#c8f0e0] to-green-light' },
-              { cat: 'Studio Portrait', title: 'Professional Studio Session', icon: '💡', colors: 'from-[#c5edf5] to-teal-light' }
-            ].map((card, i) => (
-              <motion.div 
-                key={i}
+            <motion.div
+              {...fadeUp}
+              className="mb-7 border border-grey-light bg-white rounded-md px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3"
+            >
+              <div className="flex flex-wrap gap-2">
+                {['All Campaigns', 'Commercial', 'Editorial', 'Lifestyle', 'Studio'].map((filter, i) => (
+                  <button
+                    key={filter}
+                    type="button"
+                    className={`h-9 px-5 rounded-[4px] text-[10px] font-bold tracking-[0.18em] uppercase transition-all ${
+                      i === 0
+                        ? 'bg-blue-deep text-white shadow-sm'
+                        : 'bg-white text-grey-mid hover:bg-blue-light hover:text-blue-deep'
+                    }`}
+                  >
+                    {filter}
+                  </button>
+                ))}
+              </div>
+              <div className="text-[10px] font-bold tracking-[0.22em] uppercase text-blue-deep">
+                6 Collections
+              </div>
+            </motion.div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-[0.92fr_1.58fr] gap-5">
+              <motion.article
                 initial={{ opacity: 0, y: 32 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: i * 0.08 }}
-                className="rounded-md overflow-hidden relative cursor-pointer aspect-[3/4] border border-grey-light group hover:-translate-y-2 hover:shadow-lg hover:border-transparent transition-all duration-350"
+                transition={{ duration: 0.7 }}
+                className="group relative h-[620px] self-start rounded-md overflow-hidden border border-grey-light bg-white shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-350"
               >
-                <div className={`absolute inset-0 flex items-center justify-center bg-linear-to-br ${card.colors} group-hover:scale-105 transition-transform duration-500`}>
-                  <span className="text-[64px] opacity-18">{card.icon}</span>
+                <img
+                  src="/images/portfolio/apparel-fashion.jpeg"
+                  alt="Trayaksh Singh featured apparel and fashion collection"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  style={{ objectPosition: 'center center' }}
+                />
+                <div className="absolute inset-0 bg-linear-to-t from-black/78 via-black/18 to-transparent" />
+                <div className="absolute top-5 left-5 rounded-[3px] bg-teal px-3 py-2 text-[9px] font-bold tracking-[0.2em] uppercase text-white">
+                  Featured
                 </div>
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/6 transition-colors" />
-                
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
-                  <span className="text-[9px] font-semibold tracking-[0.2em] uppercase text-white/25 mt-15 opacity-0 group-hover:opacity-100 transition-opacity">Add Photo</span>
+                <div className="absolute inset-x-0 bottom-0 p-6 md:p-7">
+                  <div className="text-[10px] font-bold tracking-[0.24em] uppercase text-green-mid mb-3">Commercial</div>
+                  <h3 className="font-serif text-[28px] md:text-[32px] leading-[1.14] font-bold text-white mb-4">
+                    Apparel & Fashion
+                  </h3>
+                  <p className="text-[14px] leading-[1.75] text-white/78 font-light max-w-[360px] mb-7">
+                    Baby clothing campaigns, seasonal collections, soft textures, and expressive close-up portraits.
+                  </p>
+                  <a href="#contact" className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.18em] uppercase text-white">
+                    View Collection
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
                 </div>
+              </motion.article>
 
-                <div className="absolute bottom-0 left-0 right-0 bg-linear-to-t from-black/88 to-transparent p-6 pt-12 transform group-hover:translate-y-0 transition-transform">
-                  <div className="text-[9px] font-bold tracking-[0.24em] uppercase text-green-mid mb-1.5">{card.cat}</div>
-                  <div className="font-serif text-[17px] font-bold text-white">{card.title}</div>
-                </div>
-              </motion.div>
-            ))}
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                {[
+                  {
+                    cat: 'Lifestyle',
+                    title: 'Home & Family Living',
+                    desc: 'Comfortable, warm moments for family and parenting brands.',
+                    image: '/images/portfolio/home-family-living.jpeg',
+                    pos: 'center 22%',
+                    tone: 'bg-green-mid'
+                  },
+                  {
+                    cat: 'Commercial',
+                    title: 'Natural & Garden Series',
+                    desc: 'Outdoor-inspired campaigns with fresh natural storytelling.',
+                    image: '/images/portfolio/natural-garden.jpeg',
+                    pos: 'center 20%',
+                    tone: 'bg-blue-mid'
+                  },
+                  {
+                    cat: 'Editorial',
+                    title: 'Magazine & Print',
+                    desc: 'Clean portraits for lookbooks, publications, and print features.',
+                    image: '/images/portfolio/magazine-print.jpeg',
+                    pos: 'center 32%',
+                    tone: 'bg-teal'
+                  },
+                  {
+                    cat: 'Commercial',
+                    title: 'Brand & Product Shoot',
+                    desc: 'Product-led scenes with charm, focus, and natural curiosity.',
+                    image: '/images/portfolio/brand-product.jpeg',
+                    pos: 'center 18%',
+                    tone: 'bg-blue-deep',
+                    wide: true
+                  },
+                  {
+                    cat: 'Studio',
+                    title: 'Professional Studio Session',
+                    desc: 'Timeless studio portraits for agencies and professional portfolios.',
+                    image: '/images/portfolio/studio-session.jpeg',
+                    pos: 'center 22%',
+                    tone: 'bg-green-deep',
+                    wide: true
+                  }
+                ].map((card, i) => (
+                  <motion.article
+                    key={card.title}
+                    initial={{ opacity: 0, y: 32 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.7, delay: i * 0.06 }}
+                    className={`group bg-white border border-grey-light rounded-md overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-350 ${
+                      card.wide ? 'xl:col-span-3 sm:grid sm:grid-cols-[0.9fr_1fr]' : ''
+                    }`}
+                  >
+                    <div className={`${card.wide ? 'h-[210px] sm:h-full' : 'h-[190px]'} relative overflow-hidden bg-blue-light`}>
+                      <img
+                        src={card.image}
+                        alt={`${card.title} portfolio collection`}
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                        style={{ objectPosition: card.pos }}
+                      />
+                      <div className="absolute inset-0 bg-linear-to-t from-black/18 to-transparent" />
+                    </div>
+                    <div className="p-6 flex min-h-[190px] flex-col justify-between">
+                      <div>
+                        <div className={`inline-flex rounded-[3px] ${card.tone} px-2.5 py-1 text-[8px] font-bold tracking-[0.22em] uppercase text-white mb-4`}>
+                          {card.cat}
+                        </div>
+                        <h3 className="font-serif text-[19px] leading-[1.25] font-bold mb-3">{card.title}</h3>
+                        <p className="text-[12px] leading-[1.75] text-grey-mid font-light">{card.desc}</p>
+                      </div>
+                      <div className="mt-5 flex items-center justify-between">
+                        <span className="h-px w-9 bg-blue-mid" />
+                        <a href="#contact" aria-label={`Enquire about ${card.title}`} className="w-10 h-10 rounded-full border border-blue-border text-blue-deep flex items-center justify-center hover:bg-blue-deep hover:text-white transition-colors">
+                          <ArrowRight className="w-4 h-4" />
+                        </a>
+                      </div>
+                    </div>
+                  </motion.article>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
