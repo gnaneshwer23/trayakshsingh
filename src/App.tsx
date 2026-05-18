@@ -151,7 +151,7 @@ export default function App() {
               className="flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.22em] uppercase text-blue-mid mb-7"
             >
               <span className="w-9 h-[1.5px] bg-blue-mid" />
-              Baby Model · London, UK
+              Baby Model Portfolio · London, UK
             </motion.div>
             
             <motion.h1 
@@ -181,7 +181,7 @@ export default function App() {
               transition={{ delay: 2.45, duration: 0.6 }}
               className="text-[15px] leading-[1.85] text-grey-mid font-light max-w-[440px] mb-12"
             >
-              Bright eyes, a captivating presence, and an innate ease in front of the lens — Trayaksh is available for commercial, editorial, and brand campaigns. Professionally represented by his family.
+              Bright eyes, expressive energy, and a calm ease in front of the lens — Trayaksh is ready for baby apparel, lifestyle, editorial, product, and family-focused campaigns.
             </motion.p>
 
             <motion.div 
@@ -206,15 +206,79 @@ export default function App() {
             transition={{ delay: 2.2, duration: 0.8 }}
             className="relative bg-off-white border-l border-grey-light hidden md:block"
           >
-            <div className="absolute inset-0 flex flex-col items-center justify-center p-10 pb-[100px]">
-              <div className="w-full max-w-[400px] aspect-[3/4] rounded-lg overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.12)] relative group border border-grey-light">
-                <img 
-                  src="/images/trayaksh-hero.jpeg" 
-                  alt="Trayaksh Singh - Baby Model" 
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+            <div className="absolute inset-0 flex items-center justify-center p-10 pb-[100px]">
+              <div className="w-full max-w-[520px]">
+                <div className="flex items-center justify-between mb-4">
+                  <div>
+                    <div className="text-[10px] font-bold tracking-[0.24em] uppercase text-blue-mid mb-1">Selected Work</div>
+                    <div className="font-serif text-[22px] font-bold leading-none">Campaign Board</div>
+                  </div>
+                  <div className="text-right text-[9px] font-bold tracking-[0.22em] uppercase text-grey-mid leading-[1.6]">
+                    6 Visual<br />Collections
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-[1.2fr_0.8fr] gap-3">
+                  <a href="#portfolio" className="group relative h-[460px] rounded-md overflow-hidden border border-grey-light bg-white shadow-[0_20px_50px_rgba(0,0,0,0.12)]">
+                    <img
+                      src="/images/portfolio/apparel-fashion.jpeg"
+                      alt="Trayaksh Singh apparel and fashion campaign"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                    <div className="absolute inset-0 bg-linear-to-t from-black/74 via-black/10 to-transparent" />
+                    <div className="absolute top-4 left-4 rounded-[3px] bg-teal px-3 py-2 text-[9px] font-bold tracking-[0.2em] uppercase text-white">
+                      Featured
+                    </div>
+                    <div className="absolute bottom-0 left-0 right-0 p-5">
+                      <div className="text-[9px] font-bold tracking-[0.22em] uppercase text-green-mid mb-2">Commercial</div>
+                      <div className="font-serif text-[28px] font-bold text-white leading-[1.12] mb-3">Apparel & Fashion</div>
+                      <div className="inline-flex items-center gap-2 text-[10px] font-bold tracking-[0.18em] uppercase text-white/90">
+                        View Portfolio
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </div>
+                    </div>
+                  </a>
+
+                  <div className="grid grid-rows-2 gap-3">
+                    {[
+                      { label: 'Lifestyle', image: '/images/portfolio/home-family-living.jpeg', title: 'Home & Family' },
+                      { label: 'Product', image: '/images/portfolio/brand-product.jpeg', title: 'Brand Shoots' }
+                    ].map((item) => (
+                      <a key={item.title} href="#portfolio" className="group relative rounded-md overflow-hidden border border-grey-light bg-white shadow-sm">
+                        <img
+                          src={item.image}
+                          alt={`${item.title} portfolio preview`}
+                          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+                          style={{ objectPosition: 'center 20%' }}
+                        />
+                        <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent" />
+                        <div className="absolute left-4 right-4 bottom-4">
+                          <div className="text-[8px] font-bold tracking-[0.2em] uppercase text-green-mid mb-1">{item.label}</div>
+                          <div className="font-serif text-[17px] font-bold text-white leading-tight">{item.title}</div>
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-3 grid grid-cols-3 gap-3">
+                  {[
+                    { label: 'Editorial', image: '/images/portfolio/magazine-print.jpeg' },
+                    { label: 'Organic', image: '/images/portfolio/natural-garden.jpeg' },
+                    { label: 'Studio', image: '/images/portfolio/studio-session.jpeg' }
+                  ].map((item) => (
+                    <a key={item.label} href="#portfolio" className="group relative h-[96px] rounded-md overflow-hidden border border-grey-light bg-white">
+                      <img
+                        src={item.image}
+                        alt={`${item.label} portfolio preview`}
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]"
+                        style={{ objectPosition: 'center 20%' }}
+                      />
+                      <div className="absolute inset-0 bg-black/18" />
+                      <div className="absolute left-3 bottom-3 text-[8px] font-bold tracking-[0.2em] uppercase text-white">{item.label}</div>
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
 
