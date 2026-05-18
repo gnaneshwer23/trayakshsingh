@@ -209,7 +209,7 @@ export default function App() {
             <div className="absolute inset-0 flex flex-col items-center justify-center p-10 pb-[100px]">
               <div className="w-full max-w-[400px] aspect-[3/4] rounded-lg overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.12)] relative group border border-grey-light">
                 <img 
-                  src="/src/assets/images/trayaksh_hero_1779048040842.png" 
+                  src="/images/trayaksh-hero.jpeg" 
                   alt="Trayaksh Singh - Baby Model" 
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 ease-out"
                   referrerPolicy="no-referrer"
