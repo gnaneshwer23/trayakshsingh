@@ -1,14 +1,5 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
-import heroPortrait from './assets/images/hero-portrait.jpg';
-import gallery01 from './assets/images/gallery/gallery-01.jpg';
-import gallery02 from './assets/images/gallery/gallery-02.jpg';
-import gallery03 from './assets/images/gallery/gallery-03.jpg';
-import gallery04 from './assets/images/gallery/gallery-04.jpg';
-import gallery05 from './assets/images/gallery/gallery-05.jpg';
-import gallery06 from './assets/images/gallery/gallery-06.jpg';
-import gallery07 from './assets/images/gallery/gallery-07.jpg';
-import gallery08 from './assets/images/gallery/gallery-08.jpg';
 import {
   ArrowRight,
   MapPin,
@@ -28,40 +19,10 @@ import {
   Sparkles,
   HeartHandshake,
   Clapperboard,
-  X,
 } from 'lucide-react';
-
-const galleryImages = [
-  gallery01,
-  gallery02,
-  gallery03,
-  gallery04,
-  gallery05,
-  gallery06,
-  gallery07,
-  gallery08,
-] as const;
-
-const galleryEnvAlts = [
-  import.meta.env.VITE_GALLERY_ALT_01,
-  import.meta.env.VITE_GALLERY_ALT_02,
-  import.meta.env.VITE_GALLERY_ALT_03,
-  import.meta.env.VITE_GALLERY_ALT_04,
-  import.meta.env.VITE_GALLERY_ALT_05,
-  import.meta.env.VITE_GALLERY_ALT_06,
-  import.meta.env.VITE_GALLERY_ALT_07,
-  import.meta.env.VITE_GALLERY_ALT_08,
-] as const;
-
-function galleryAlt(index: number): string {
-  const fromEnv = galleryEnvAlts[index]?.trim();
-  if (fromEnv) return fromEnv;
-  return `Gallery photo ${index + 1}`;
-}
 
 export default function App() {
   const reducedMotion = useReducedMotion();
-  const heroPortraitAlt = import.meta.env.VITE_HERO_PORTRAIT_ALT?.trim() || 'Portrait';
 
   const fadeUp = useMemo(
     () => ({
@@ -80,7 +41,6 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [navShrunken, setNavShrunken] = useState(false);
   const [formStatus, setFormStatus] = useState<'idle' | 'success'>('idle');
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   useEffect(() => {
     const delay = reducedMotion ? 400 : 1800;
@@ -94,15 +54,6 @@ export default function App() {
       window.removeEventListener('scroll', handleScroll);
     };
   }, [reducedMotion]);
-
-  useEffect(() => {
-    if (lightboxIndex === null) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setLightboxIndex(null);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [lightboxIndex]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -130,7 +81,6 @@ export default function App() {
     { label: 'About', href: '#about' },
     { label: 'Skills', href: '#skills' },
     { label: 'Projects', href: '#projects' },
-    { label: 'Gallery', href: '#gallery' },
     { label: 'Profile', href: '#profile' },
     { label: 'Contact', href: '#contact' },
   ] as const;
@@ -373,20 +323,40 @@ export default function App() {
                   duration: reducedMotion ? 0.05 : 0.65,
                 }}
                 className="mx-auto w-full max-w-[min(340px,calc(100vw-5rem))] shrink-0 justify-self-center md:mx-0 md:max-w-[380px] md:justify-self-end"
+                aria-label="Decorative hero panel"
               >
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-grey-xlight shadow-[0_28px_70px_rgba(14,77,122,0.14)] ring-1 ring-grey-light/95 ring-offset-4 ring-offset-white">
-                  <img
-                    src={heroPortrait}
-                    alt={heroPortraitAlt}
-                    className="h-full w-full object-cover object-[center_top]"
-                    width={1536}
-                    height={1024}
-                    sizes="(min-width: 768px) 380px, min(340px, 100vw - 5rem)"
-                    decoding="async"
-                    fetchPriority="high"
+                  <div className="absolute inset-0 bg-linear-to-br from-blue-light via-white to-teal-light/95" aria-hidden />
+                  <div
+                    className="pointer-events-none absolute inset-0 grain-overlay opacity-[0.72] mix-blend-multiply"
+                    aria-hidden
                   />
+                  <div
+                    className="pointer-events-none absolute -top-10 right-[-18%] h-52 w-52 rounded-full bg-linear-to-br from-blue-mid/30 to-transparent blur-3xl"
+                    aria-hidden
+                  />
+                  <div
+                    className="pointer-events-none absolute bottom-[-14%] left-[-12%] h-60 w-60 rounded-full bg-linear-to-br from-green-mid/25 to-transparent blur-3xl"
+                    aria-hidden
+                  />
+                  <div
+                    className="pointer-events-none absolute top-[42%] left-[55%] h-36 w-36 -translate-x-1/2 -translate-y-1/2 rounded-full bg-linear-to-br from-teal/20 to-transparent blur-2xl"
+                    aria-hidden
+                  />
+                  <div className="pointer-events-none absolute inset-[11%] rounded-full border border-blue-border/45" aria-hidden />
+                  <div className="pointer-events-none absolute inset-[21%] rounded-full border border-green-border/40" aria-hidden />
+                  <div className="relative flex h-full flex-col items-center justify-center px-8 pb-6 pt-10">
+                    <span className="font-serif text-[clamp(3.25rem,11vw,5.25rem)] font-bold leading-none tracking-tight text-blue-deep drop-shadow-[0_2px_24px_rgba(14,77,122,0.12)]">
+                      TS
+                    </span>
+                    <span className="mt-5 max-w-[14rem] text-center text-[11px] font-semibold tracking-[0.26em] text-teal uppercase">
+                      Editorial calm · booking-ready
+                    </span>
+                  </div>
                 </div>
-                <figcaption className="sr-only">Hero portrait framing for Trayaksh&apos;s booking presence.</figcaption>
+                <figcaption className="sr-only">
+                  Stylised initials and gradients replace bundled photography in this hero panel.
+                </figcaption>
               </motion.figure>
             </div>
           </section>
@@ -547,56 +517,6 @@ export default function App() {
                     <p className="mt-3 text-[13px] text-white/80">{card.blurb}</p>
                   </div>
                 </motion.article>
-              ))}
-            </div>
-          </section>
-
-          {/* Gallery */}
-          <section id="gallery" aria-labelledby="gallery-heading" className="border-y border-grey-light bg-linear-to-b from-white via-off-white/80 to-blue-light/25 px-6 py-[100px] md:px-[80px]">
-            <div className="mx-auto mb-14 flex max-w-[1240px] flex-col gap-6 md:flex-row md:items-end md:justify-between">
-              <div>
-                <motion.p
-                  {...fadeUp}
-                  className="mb-[18px] flex items-center gap-2 text-[10px] font-bold tracking-[0.25em] text-teal uppercase"
-                >
-                  <span className="h-[2px] w-7 rounded-sm bg-teal" aria-hidden />
-                  Live selects
-                </motion.p>
-                <motion.h2
-                  {...fadeUp}
-                  id="gallery-heading"
-                  className="font-serif text-[clamp(30px,3.5vw,46px)] font-bold leading-tight"
-                >
-                  Portrait gallery
-                </motion.h2>
-              </div>
-
-              <motion.p {...fadeUp} className="max-w-[380px] text-[13px] leading-[1.75] text-grey-mid md:text-right md:font-light">
-                Recent JPEGs from session drops — select an image for a larger view. Replace files in-repo without renaming to refresh the grid.
-              </motion.p>
-            </div>
-
-            <div className="mx-auto grid max-w-[1240px] grid-cols-1 gap-8 md:grid-cols-2 md:gap-7 lg:grid-cols-3 lg:gap-8">
-              {galleryImages.map((src, i) => (
-                <motion.div key={src} {...fadeUp}>
-                  <button
-                    type="button"
-                    onClick={() => setLightboxIndex(i)}
-                    className="group relative aspect-[4/5] w-full cursor-zoom-in overflow-hidden rounded-xl bg-grey-xlight text-left shadow-[0_28px_70px_rgba(14,77,122,0.14)] ring-1 ring-grey-light/95 ring-offset-4 ring-offset-white transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_32px_78px_rgba(14,77,122,0.18)] focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-mid/35"
-                    aria-label={`Enlarge ${galleryAlt(i)}`}
-                  >
-                    <img
-                      src={src}
-                      alt={galleryAlt(i)}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                      sizes="(min-width: 1024px) calc((1240px - 4rem) / 3), (min-width: 768px) calc((100vw - 10rem) / 2), calc(100vw - 4rem)"
-                      width={800}
-                      height={1000}
-                    />
-                  </button>
-                </motion.div>
               ))}
             </div>
           </section>
@@ -898,47 +818,6 @@ export default function App() {
           <p className="mt-12 text-[11px] tracking-[0.16em] text-white/55 uppercase">&copy; 2026 Trayaksh Singh · London production desk</p>
         </footer>
       </div>
-
-      <AnimatePresence>
-        {lightboxIndex !== null && (
-          <motion.div
-            key="gallery-lightbox"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Enlarged gallery photo"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: reducedMotion ? 0.01 : 0.22 }}
-            className="fixed inset-0 z-[10050] flex items-center justify-center bg-black/82 p-4 backdrop-blur-[2px]"
-            onClick={() => setLightboxIndex(null)}
-          >
-            <motion.div
-              initial={{ opacity: reducedMotion ? 1 : 0, scale: reducedMotion ? 1 : 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: reducedMotion ? 1 : 0, scale: reducedMotion ? 1 : 0.96 }}
-              transition={{ duration: reducedMotion ? 0.01 : 0.22 }}
-              className="relative max-h-[min(90dvh,920px)] max-w-[min(94vw,760px)]"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                type="button"
-                onClick={() => setLightboxIndex(null)}
-                className="absolute -top-11 right-0 inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 p-2.5 text-white backdrop-blur-md transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/40"
-                aria-label="Close enlarged photo"
-              >
-                <X className="size-5" aria-hidden strokeWidth={2} />
-              </button>
-              <img
-                src={galleryImages[lightboxIndex]}
-                alt={galleryAlt(lightboxIndex)}
-                decoding="async"
-                className="max-h-[min(90dvh,920px)] w-full rounded-xl object-contain shadow-[0_28px_70px_rgba(0,0,0,0.45)] ring-1 ring-white/25"
-              />
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </>
   );
 }
