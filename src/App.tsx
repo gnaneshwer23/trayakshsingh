@@ -19,6 +19,8 @@ import {
   Sparkles,
   HeartHandshake,
   Clapperboard,
+  Menu,
+  X,
 } from 'lucide-react';
 
 export default function App() {
@@ -40,6 +42,7 @@ export default function App() {
 
   const [loading, setLoading] = useState(true);
   const [navShrunken, setNavShrunken] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [formStatus, setFormStatus] = useState<'idle' | 'success'>('idle');
 
   useEffect(() => {
@@ -54,6 +57,20 @@ export default function App() {
       window.removeEventListener('scroll', handleScroll);
     };
   }, [reducedMotion]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileNavOpen(false);
+    };
+    if (mobileNavOpen) {
+      document.addEventListener('keydown', onKeyDown);
+      document.body.style.overflow = 'hidden';
+    }
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [mobileNavOpen]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -200,13 +217,74 @@ export default function App() {
               ))}
             </ul>
 
-            <a
-              href="#contact"
-              className="hidden rounded-[4px] bg-blue-deep px-[26px] py-2.5 text-[12px] font-medium tracking-[0.14em] text-white uppercase transition-all hover:bg-blue-mid hover:-translate-y-px hover:shadow-[0_6px_20px_rgba(14,77,122,0.25)] md:block"
-            >
-              Book a shoot
-            </a>
+            <div className="flex items-center gap-2 md:gap-0">
+              <a
+                href="#contact"
+                className="touch-manipulation rounded-[4px] bg-blue-deep px-4 py-3 text-[11px] font-medium tracking-[0.14em] text-white uppercase transition-all hover:bg-blue-mid hover:-translate-y-px hover:shadow-[0_6px_20px_rgba(14,77,122,0.25)] md:hidden min-h-11 min-w-11 inline-flex items-center justify-center"
+                aria-label="Book a shoot — go to contact form"
+              >
+                Book
+              </a>
+              <a
+                href="#contact"
+                className="hidden rounded-[4px] bg-blue-deep px-[26px] py-2.5 text-[12px] font-medium tracking-[0.14em] text-white uppercase transition-all hover:bg-blue-mid hover:-translate-y-px hover:shadow-[0_6px_20px_rgba(14,77,122,0.25)] md:inline-flex touch-manipulation items-center justify-center min-h-11"
+              >
+                Book a shoot
+              </a>
+              <button
+                type="button"
+                className="touch-manipulation md:hidden inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-grey-light bg-white text-blue-deep shadow-sm transition-colors hover:border-blue-border hover:bg-blue-light"
+                aria-expanded={mobileNavOpen}
+                aria-controls="mobile-navigation-panel"
+                onClick={() => setMobileNavOpen((o) => !o)}
+              >
+                {mobileNavOpen ? <X className="size-6" strokeWidth={1.75} aria-hidden /> : <Menu className="size-6" strokeWidth={1.75} aria-hidden />}
+                <span className="sr-only">{mobileNavOpen ? 'Close menu' : 'Open menu'}</span>
+              </button>
+            </div>
           </motion.nav>
+
+          {mobileNavOpen && (
+            <div className="fixed inset-0 z-40 md:hidden" role="presentation">
+              <button
+                type="button"
+                tabIndex={-1}
+                aria-hidden
+                className="absolute inset-0 bg-black/45 backdrop-blur-[2px]"
+                onClick={() => setMobileNavOpen(false)}
+              />
+              <div
+                id="mobile-navigation-panel"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Site sections"
+                className="absolute top-[68px] right-0 bottom-0 flex w-[min(100%,22rem)] flex-col border-l border-grey-light bg-white shadow-2xl"
+              >
+                <nav aria-label="Mobile primary" className="flex flex-1 flex-col gap-1 overflow-y-auto p-5 pb-8">
+                  <ul className="flex flex-col gap-1">
+                    {navLinks.map((item) => (
+                      <li key={item.href}>
+                        <a
+                          href={item.href}
+                          className="touch-manipulation flex min-h-12 items-center rounded-lg px-4 text-[13px] font-semibold tracking-[0.14em] text-grey-mid uppercase transition-colors hover:bg-blue-light hover:text-blue-deep"
+                          onClick={() => setMobileNavOpen(false)}
+                        >
+                          {item.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                  <a
+                    href="#contact"
+                    className="touch-manipulation mt-4 inline-flex min-h-12 items-center justify-center rounded-[4px] bg-blue-deep px-6 text-[12px] font-semibold tracking-[0.18em] text-white uppercase"
+                    onClick={() => setMobileNavOpen(false)}
+                  >
+                    Book a shoot
+                  </a>
+                </nav>
+              </div>
+            </div>
+          )}
         </header>
 
         <main id="main-content">
@@ -691,12 +769,12 @@ export default function App() {
                     <Youtube aria-hidden size={14} /> YouTube recap
                   </a>
                   <a
-                    href="https://github.com/gnaneshwer23"
+                    href="https://github.com/gnaneshwer23/trayakshsingh"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full border border-blue-border px-4 py-2 text-[11px] font-semibold tracking-wide text-blue-deep"
                   >
-                    <Github aria-hidden size={14} /> GitHub (placeholder maintainer)
+                    <Github aria-hidden size={14} /> Source on GitHub
                   </a>
                   <a
                     href="https://www.linkedin.com"
@@ -712,7 +790,7 @@ export default function App() {
                   {...fadeUp}
                   className="inline-flex items-center gap-2 rounded-full border border-green-border bg-green-light px-4 py-2 text-[11px] font-semibold text-green-deep"
                 >
-                  <span className="size-2 animate-pulse rounded-full bg-green-mid" aria-hidden />
+                  <span className="status-dot-live size-2 rounded-full bg-green-mid" aria-hidden />
                   Currently onboarding new briefs · winter & spring arcs
                 </motion.div>
               </div>
@@ -807,7 +885,7 @@ export default function App() {
             <a href="mailto:trayakshsinghjadav@gmail.com" className="text-white transition-colors hover:text-white/90 hover:outline-none focus-visible:ring-4 focus-visible:ring-white/30" aria-label="Email Trayaksh’s team">
               <Mail className="size-7" aria-hidden strokeWidth={1.5} />
             </a>
-            <a href="https://github.com/" target="_blank" rel="noopener noreferrer" title="LinkedIn URL placeholder — update in source" aria-label="GitHub placeholder profile" className="text-white/80 transition-colors hover:text-white hover:outline-none focus-visible:ring-4 focus-visible:ring-white/30">
+            <a href="https://github.com/gnaneshwer23/trayakshsingh" target="_blank" rel="noopener noreferrer" aria-label="Portfolio source on GitHub" className="text-white/80 transition-colors hover:text-white hover:outline-none focus-visible:ring-4 focus-visible:ring-white/30">
               <Github className="size-7" aria-hidden strokeWidth={1.5} />
             </a>
             <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" title="LinkedIn URL placeholder — update in source" aria-label="LinkedIn placeholder profile" className="text-white/80 transition-colors hover:text-white hover:outline-none focus-visible:ring-4 focus-visible:ring-white/30">
