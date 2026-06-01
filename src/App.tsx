@@ -24,32 +24,14 @@ import {
   BookOpen,
 } from 'lucide-react';
 
-type PhotoCategory = 'Apparel' | 'Lifestyle' | 'Editorial' | 'Outdoor' | 'Milestone';
-
-type PortfolioPhoto = {
-  src: string;
-  alt: string;
-  cat: PhotoCategory;
-  title: string;
-  blurb: string;
-  span?: 'wide' | 'tall';
-};
-
-const HERO_PHOTO = {
-  src: '/images/eight-months.png',
-  alt: 'Trayaksh Singh — eight-month milestone portrait with styled cake and soft studio lighting',
-  title: 'Eight-month milestone',
-  cat: 'Milestone' as const,
-};
-
-const PORTFOLIO_PHOTOS: PortfolioPhoto[] = [
+const GALLERY_PHOTOS = [
   {
     src: '/images/hastings-editorial.png',
     alt: 'Trayaksh laughing outdoors in a GAP hoodie at Hastings Contemporary',
     cat: 'Editorial',
     title: 'Hastings coastal editorial',
     blurb: 'Location-led storytelling with wind movement and authentic joy.',
-    span: 'wide',
+    span: 'wide' as const,
   },
   {
     src: '/images/tummy-time.png',
@@ -64,7 +46,7 @@ const PORTFOLIO_PHOTOS: PortfolioPhoto[] = [
     cat: 'Apparel',
     title: 'Tommy Hilfiger loungewear',
     blurb: 'Relaxed seated pose with clear logo visibility and window light.',
-    span: 'tall',
+    span: 'tall' as const,
   },
   {
     src: '/images/coastal-lifestyle.png',
@@ -86,7 +68,7 @@ const PORTFOLIO_PHOTOS: PortfolioPhoto[] = [
     cat: 'Lifestyle',
     title: 'Family celebration',
     blurb: 'Warm indoor group moment suited to gifting and seasonal campaigns.',
-    span: 'wide',
+    span: 'wide' as const,
   },
   {
     src: '/images/home-lifestyle.png',
@@ -102,10 +84,17 @@ const PORTFOLIO_PHOTOS: PortfolioPhoto[] = [
     title: 'Birthday milestone candid',
     blurb: 'In-motion celebration energy with product-forward cake styling.',
   },
-];
+] as const;
 
 const FILTER_TABS = ['All', 'Apparel', 'Lifestyle', 'Editorial', 'Outdoor', 'Milestone'] as const;
 type FilterTab = (typeof FILTER_TABS)[number];
+
+const HERO_PHOTO = {
+  src: '/images/eight-months.png',
+  alt: 'Trayaksh Singh — eight-month milestone portrait with styled cake and soft studio lighting',
+  title: 'Eight-month milestone',
+  cat: 'Milestone' as const,
+};
 
 function SectionLabel({ children, tone = 'blue' }: { children: React.ReactNode; tone?: 'blue' | 'green' | 'teal' }) {
   const bar =
@@ -146,8 +135,8 @@ export default function App() {
   const filteredPhotos = useMemo(
     () =>
       activeFilter === 'All'
-        ? PORTFOLIO_PHOTOS
-        : PORTFOLIO_PHOTOS.filter((p) => p.cat === activeFilter),
+        ? GALLERY_PHOTOS
+        : GALLERY_PHOTOS.filter((p) => p.cat === activeFilter),
     [activeFilter],
   );
 
@@ -216,7 +205,7 @@ export default function App() {
 
   const navLinks = [
     { label: 'About', href: '#about' },
-    { label: 'Work', href: '#work' },
+    { label: 'Gallery', href: '#gallery' },
     { label: 'Profile', href: '#profile' },
     { label: 'Contact', href: '#contact' },
   ] as const;
@@ -517,10 +506,10 @@ export default function App() {
                   className="flex flex-wrap items-center gap-4 md:gap-5"
                 >
                   <a
-                    href="#work"
+                    href="#gallery"
                     className="inline-flex items-center gap-2.5 rounded-[4px] bg-blue-deep px-8 py-[15px] text-[12px] font-semibold tracking-[0.18em] text-white uppercase transition-all hover:bg-blue-mid hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(14,77,122,0.28)]"
                   >
-                    View portfolio
+                    View gallery
                     <ArrowRight className="size-[14px]" aria-hidden />
                   </a>
                   <a
@@ -625,19 +614,19 @@ export default function App() {
             </div>
           </section>
 
-          {/* Work — single portfolio, no duplicates */}
-          <section id="work" aria-labelledby="work-heading" className="grain-overlay border-y border-grey-light bg-[#fdfefe] px-6 py-[100px] md:px-[80px]">
+          {/* Gallery */}
+          <section id="gallery" aria-labelledby="gallery-heading" className="grain-overlay border-y border-grey-light bg-[#fdfefe] px-6 py-[100px] md:px-[80px]">
             <div className="mx-auto max-w-[1240px]">
               <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
                 <div>
                   <motion.div {...fadeUp}>
-                    <SectionLabel tone="teal">Portfolio</SectionLabel>
+                    <SectionLabel tone="teal">Gallery</SectionLabel>
                   </motion.div>
-                  <motion.h2 {...fadeUp} id="work-heading" className="font-serif text-[clamp(30px,3.5vw,46px)] font-bold leading-tight">
-                    Selected work
+                  <motion.h2 {...fadeUp} id="gallery-heading" className="font-serif text-[clamp(30px,3.5vw,46px)] font-bold leading-tight">
+                    Recent sessions
                   </motion.h2>
                   <motion.p {...fadeUp} className="mt-4 max-w-[520px] text-[15px] leading-relaxed text-grey-mid">
-                    Eight recent frames across apparel, lifestyle, and location-led editorial. Tap any image to view full size.
+                    Apparel, lifestyle, and location-led frames from recent shoots. Tap any image to view full size.
                   </motion.p>
                 </div>
                 <motion.div {...fadeUp} className="flex flex-wrap gap-2" role="tablist" aria-label="Filter portfolio by category">
