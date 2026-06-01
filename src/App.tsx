@@ -25,9 +25,6 @@ import {
 } from 'lucide-react';
 import { GALLERY_PHOTOS, HERO_PHOTO, uniqueByHash } from './gallery-data';
 
-const FILTER_TABS = ['All', 'Apparel', 'Lifestyle', 'Editorial', 'Outdoor', 'Milestone'] as const;
-type FilterTab = (typeof FILTER_TABS)[number];
-
 function SectionLabel({ children, tone = 'blue' }: { children: React.ReactNode; tone?: 'blue' | 'green' | 'teal' }) {
   const bar =
     tone === 'green' ? 'bg-green-mid' : tone === 'teal' ? 'bg-teal' : 'bg-blue-mid';
@@ -61,18 +58,9 @@ export default function App() {
   const [navShrunken, setNavShrunken] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [formStatus, setFormStatus] = useState<'idle' | 'success'>('idle');
-  const [activeFilter, setActiveFilter] = useState<FilterTab>('All');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const galleryPhotos = useMemo(() => uniqueByHash(GALLERY_PHOTOS), []);
-
-  const filteredPhotos = useMemo(
-    () =>
-      activeFilter === 'All'
-        ? galleryPhotos
-        : galleryPhotos.filter((p) => p.cat === activeFilter),
-    [activeFilter, galleryPhotos],
-  );
 
   const closeLightbox = useCallback(() => setLightboxIndex(null), []);
 
@@ -95,11 +83,11 @@ export default function App() {
       }
       if (lightboxIndex !== null) {
         if (e.key === 'ArrowRight') {
-          setLightboxIndex((i) => (i === null ? null : (i + 1) % filteredPhotos.length));
+          setLightboxIndex((i) => (i === null ? null : (i + 1) % galleryPhotos.length));
         }
         if (e.key === 'ArrowLeft') {
           setLightboxIndex((i) =>
-            i === null ? null : (i - 1 + filteredPhotos.length) % filteredPhotos.length,
+            i === null ? null : (i - 1 + galleryPhotos.length) % galleryPhotos.length,
           );
         }
       }
@@ -114,7 +102,7 @@ export default function App() {
       document.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = '';
     };
-  }, [mobileNavOpen, lightboxIndex, filteredPhotos.length, closeLightbox]);
+  }, [mobileNavOpen, lightboxIndex, galleryPhotos.length, closeLightbox]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -190,7 +178,7 @@ export default function App() {
     { title: 'UK & nearby travel', detail: 'Metropolitan London work and sensible travel days.' },
   ];
 
-  const lightboxPhoto = lightboxIndex !== null ? filteredPhotos[lightboxIndex] : null;
+  const lightboxPhoto = lightboxIndex !== null ? galleryPhotos[lightboxIndex] : null;
 
   return (
     <>
@@ -248,13 +236,13 @@ export default function App() {
             >
               <X className="size-5" aria-hidden />
             </button>
-            {filteredPhotos.length > 1 && (
+            {galleryPhotos.length > 1 && (
               <>
                 <button
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
-                    setLightboxIndex((i) => (i === null ? null : (i - 1 + filteredPhotos.length) % filteredPhotos.length));
+                    setLightboxIndex((i) => (i === null ? null : (i - 1 + galleryPhotos.length) % galleryPhotos.length));
                   }}
                   className="absolute left-3 z-10 hidden size-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 md:inline-flex"
                   aria-label="Previous image"
@@ -265,7 +253,7 @@ export default function App() {
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
-                    setLightboxIndex((i) => (i === null ? null : (i + 1) % filteredPhotos.length));
+                    setLightboxIndex((i) => (i === null ? null : (i + 1) % galleryPhotos.length));
                   }}
                   className="absolute right-3 z-10 hidden size-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 md:inline-flex"
                   aria-label="Next image"
@@ -287,8 +275,7 @@ export default function App() {
                 className="max-h-[75vh] w-full object-contain bg-black"
               />
               <figcaption className="border-t border-white/10 bg-black/80 px-6 py-4">
-                <p className="text-[10px] font-bold tracking-[0.22em] text-green-mid uppercase">{lightboxPhoto.cat}</p>
-                <p className="mt-1 font-serif text-lg font-bold text-white">{lightboxPhoto.title}</p>
+                <p className="font-serif text-lg font-bold text-white">{lightboxPhoto.title}</p>
                 <p className="mt-2 text-sm text-white/70">{lightboxPhoto.blurb}</p>
               </figcaption>
             </motion.figure>
@@ -472,8 +459,7 @@ export default function App() {
                   />
                   <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-blue-deep/40 via-transparent to-transparent" aria-hidden />
                   <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/60 via-black/15 to-transparent px-6 pb-6 pt-20">
-                    <p className="text-[10px] font-bold tracking-[0.24em] text-green-mid uppercase">{HERO_PHOTO.cat}</p>
-                    <p className="mt-1 font-serif text-[16px] font-bold text-white">{HERO_PHOTO.title}</p>
+                    <p className="font-serif text-[16px] font-bold text-white">{HERO_PHOTO.title}</p>
                   </div>
                 </div>
                 <figcaption className="sr-only">{HERO_PHOTO.alt}</figcaption>
@@ -551,47 +537,22 @@ export default function App() {
           {/* Gallery */}
           <section id="gallery" aria-labelledby="gallery-heading" className="grain-overlay border-y border-grey-light bg-[#fdfefe] px-6 py-[100px] md:px-[80px]">
             <div className="mx-auto max-w-[1240px]">
-              <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-                <div>
-                  <motion.div {...fadeUp}>
-                    <SectionLabel tone="teal">Gallery</SectionLabel>
-                  </motion.div>
-                  <motion.h2 {...fadeUp} id="gallery-heading" className="font-serif text-[clamp(30px,3.5vw,46px)] font-bold leading-tight">
-                    Recent sessions
-                  </motion.h2>
-                  <motion.p {...fadeUp} className="mt-4 max-w-[520px] text-[15px] leading-relaxed text-grey-mid">
-                    {galleryPhotos.length} frames across apparel, lifestyle, and location-led sessions. Tap any image to view full size.
-                  </motion.p>
-                </div>
-                <motion.div {...fadeUp} className="flex flex-wrap gap-2" role="tablist" aria-label="Filter portfolio by category">
-                  {FILTER_TABS.map((tab) => (
-                    <button
-                      key={tab}
-                      type="button"
-                      role="tab"
-                      aria-selected={activeFilter === tab}
-                      onClick={() => {
-                        setActiveFilter(tab);
-                        setLightboxIndex(null);
-                      }}
-                      className={`rounded-full px-4 py-2 text-[11px] font-semibold tracking-[0.12em] uppercase transition-all ${
-                        activeFilter === tab
-                          ? 'bg-blue-deep text-white shadow-md'
-                          : 'border border-grey-light bg-white text-grey-mid hover:border-blue-border hover:text-blue-deep'
-                      }`}
-                    >
-                      {tab}
-                    </button>
-                  ))}
-                </motion.div>
-              </div>
+              <motion.div {...fadeUp}>
+                <SectionLabel tone="teal">Gallery</SectionLabel>
+              </motion.div>
+              <motion.h2 {...fadeUp} id="gallery-heading" className="font-serif text-[clamp(30px,3.5vw,46px)] font-bold leading-tight">
+                Recent sessions
+              </motion.h2>
+              <motion.p {...fadeUp} className="mt-4 max-w-[520px] text-[15px] leading-relaxed text-grey-mid">
+                Tap any image to view full size.
+              </motion.p>
 
               <motion.div
                 layout
                 className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4"
               >
                 <AnimatePresence mode="popLayout">
-                  {filteredPhotos.map((photo, i) => (
+                  {galleryPhotos.map((photo, i) => (
                     <motion.button
                       key={photo.id}
                       type="button"
@@ -614,19 +575,14 @@ export default function App() {
                           loading="lazy"
                           decoding="async"
                         />
-                        <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 via-black/30 to-transparent px-4 pb-4 pt-12">
-                          <p className="text-[9px] font-bold tracking-[0.2em] text-green-mid uppercase">{photo.cat}</p>
-                          <p className="mt-1 text-[13px] font-semibold text-white">{photo.title}</p>
+                        <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/80 via-black/30 to-transparent px-4 pb-4 pt-12 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
+                          <p className="text-[13px] font-semibold text-white">{photo.title}</p>
                         </div>
                       </div>
                     </motion.button>
                   ))}
                 </AnimatePresence>
               </motion.div>
-
-              {filteredPhotos.length === 0 && (
-                <p className="mt-12 text-center text-sm text-grey-mid">No images in this category yet.</p>
-              )}
             </div>
           </section>
 
