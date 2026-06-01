@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&family=Cormorant:ital,wght@0,300;1,500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Libre Baskerville", serif;
+  --font-cormorant: "Cormorant", serif;
+
+  --color-blue-deep: #0e4d7a;
+  --color-blue-mid: #1a6fa8;
+  --color-blue-light: #e8f3fb;
+  --color-blue-box: #d0e9f7;
+  --color-blue-border: #a8cfe8;
+
+  --color-green-deep: #0d5c3e;
+  --color-green-mid: #1a8a5a;
+  --color-green-light: #e5f5ee;
+  --color-green-box: #c8eedd;
+  --color-green-border: #8fd4b0;
+
+  --color-teal: #14788c;
+  --color-teal-light: #e0f2f6;
+
+  --color-grey-mid: #5a6070;
+  --color-grey-light: #e8ecf0;
+  --color-grey-xlight: #f2f5f7;
+  --color-off-white: #f7fafc;
+
+  --shadow-sm: 0 2px 12px rgba(0,0,0,0.07);
+  --shadow-md: 0 8px 32px rgba(0,0,0,0.10);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.12);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply font-sans font-light;
+    background-color: white;
+    color: #0a0a0a;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:absolute focus:z-[10000] focus:top-3 focus:left-3 focus:inline-block focus:rounded-md focus:bg-blue-deep focus:px-4 focus:py-2.5 focus:text-[12px] focus:font-semibold focus:uppercase focus:tracking-widest focus:text-white focus:shadow-lg focus:outline-none focus:ring-4 focus:ring-offset-2 focus:ring-blue-mid/40;
+  }
+
+  /* Focus rings for interactive elements without explicit Tailwind utilities */
+  a:focus-visible:not(.skip-link),
+  button:focus-visible,
+  select:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-blue-mid);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .grain-overlay {
+    background-image: radial-gradient(rgba(14, 77, 122, 0.04) 1px, transparent 0);
+    background-size: 20px 20px;
+  }
+
+  .status-dot-live {
+    animation: status-dot-pulse 1.8s ease-in-out infinite;
+  }
+
+  @keyframes status-dot-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.45;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .status-dot-live {
+      animation: none;
+    }
+  }
+}
