@@ -243,6 +243,33 @@ export default function App() {
     },
   ];
 
+  const contactChannels = [
+    {
+      label: 'Email',
+      value: CONTACT_EMAIL,
+      href: CONTACT_MAIL_HREF,
+      hint: 'Best for casting briefs, digitals & availability',
+      action: 'Send email',
+      Icon: Mail,
+      tone: 'blue' as const,
+    },
+    {
+      label: 'Phone',
+      value: CONTACT_PHONE,
+      href: CONTACT_PHONE_HREF,
+      hint: 'For urgent enquiries & quick questions',
+      action: 'Call now',
+      Icon: Phone,
+      tone: 'green' as const,
+    },
+  ];
+
+  const contactTips = [
+    'Project type — modeling, film, TV, or commercial',
+    'Proposed dates, location & schedule',
+    'Role outline, usage rights & deliverables',
+  ];
+
   const lightboxPhoto = lightboxIndex !== null ? galleryPhotos[lightboxIndex] : null;
 
   return (
@@ -881,66 +908,119 @@ export default function App() {
           </section>
 
           {/* Contact */}
-          <section id="contact" aria-labelledby="contact-heading" className="bg-grey-xlight/40 px-6 py-[100px] md:px-[80px]">
-            <div className="mx-auto max-w-[720px]">
-              <div className="text-center">
-                <motion.div {...fadeUp}>
-                  <SectionLabel>Contact</SectionLabel>
-                </motion.div>
-                <motion.h2 {...fadeUp} id="contact-heading" className="font-serif text-[clamp(30px,3.5vw,46px)] font-bold leading-tight">
-                  Email or call
-                </motion.h2>
-                <motion.p {...fadeUp} className="mx-auto mt-6 max-w-[540px] text-[16px] leading-[1.8] font-light text-grey-mid">
-                  Reach out by email or phone. Parent/guardian handles all communication and consent.
+          <section id="contact" aria-labelledby="contact-heading" className="bg-linear-to-b from-grey-xlight/60 via-white to-off-white px-6 py-[100px] md:px-[80px]">
+            <div className="mx-auto max-w-[1240px]">
+              <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-20 lg:items-end">
+                <div>
+                  <motion.div {...fadeUp}>
+                    <SectionLabel tone="green">Contact</SectionLabel>
+                  </motion.div>
+                  <motion.h2 {...fadeUp} id="contact-heading" className="font-serif text-[clamp(30px,3.5vw,46px)] font-bold leading-tight">
+                    Email or call
+                  </motion.h2>
+                </div>
+                <motion.p {...fadeUp} className="border-grey-light text-[15px] leading-[1.85] text-grey-mid lg:border-l lg:pl-10 lg:py-1">
+                  All communication runs through Trayaksh&apos;s parent/guardian — for castings,
+                  availability, consent, and safeguarding on every project.
                 </motion.p>
               </div>
 
-              <ul className="mt-12 flex flex-col gap-4">
-                {[
-                  { label: 'Email', val: CONTACT_EMAIL, href: CONTACT_MAIL_HREF, Icon: Mail, tone: 'blue' as const },
-                  { label: 'Phone', val: CONTACT_PHONE, href: CONTACT_PHONE_HREF, Icon: Phone, tone: 'green' as const },
-                ].map((item) => (
-                  <motion.li key={item.label} {...fadeUp}>
-                    <a
-                      href={item.href}
-                      className={`group flex items-center gap-4 rounded-xl border px-6 py-6 transition-all hover:translate-x-1 hover:shadow-md ${
-                        item.tone === 'blue'
-                          ? 'border-blue-border bg-blue-box hover:border-blue-mid'
-                          : 'border-green-border bg-green-box hover:border-green-mid'
-                      }`}
-                    >
-                      <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-white shadow-sm">
-                        <item.Icon aria-hidden strokeWidth={1.5} className="size-6 text-blue-deep" />
-                      </span>
-                      <div className="min-w-0 text-left">
-                        <span className="text-[11px] font-bold tracking-[0.18em] text-grey-mid uppercase">{item.label}</span>
-                        <div className="mt-1 text-[18px] font-semibold break-all sm:break-normal">{item.val}</div>
-                        <p className="mt-1 text-[12px] text-grey-mid">
-                          {item.label === 'Email' ? 'Tap to open your email app' : 'Tap to call on mobile'}
-                        </p>
-                      </div>
-                      <ArrowRight className="ml-auto size-4 shrink-0 text-grey-mid transition-transform group-hover:translate-x-0.5" aria-hidden />
-                    </a>
-                  </motion.li>
-                ))}
-              </ul>
+              <motion.div
+                {...fadeUp}
+                className="mt-12 overflow-hidden rounded-2xl border border-grey-light bg-white shadow-[0_16px_56px_rgba(15,74,117,0.08)]"
+              >
+                <div className="flex flex-col gap-3 border-b border-grey-light bg-linear-to-r from-green-deep to-blue-deep px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+                  <div>
+                    <p className="text-[10px] font-bold tracking-[0.22em] text-white/70 uppercase">Parent / guardian contact</p>
+                    <p className="mt-1 font-serif text-xl font-bold text-white">Reach out directly</p>
+                  </div>
+                  <p className="inline-flex items-center gap-2 self-start rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-medium text-white/90 sm:self-auto">
+                    <span className="status-dot-live size-2 rounded-full bg-green-mid" aria-hidden />
+                    <Clock className="size-3.5" aria-hidden />
+                    Responds within one business day
+                  </p>
+                </div>
 
-              <motion.div {...fadeUp} className="mt-6 flex items-center gap-4 rounded-xl border border-grey-light bg-white px-6 py-5">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-grey-xlight">
-                  <MapPin aria-hidden strokeWidth={1.5} className="size-5 text-teal" />
-                </span>
-                <div>
-                  <span className="text-[11px] font-bold tracking-[0.18em] text-grey-mid uppercase">Based in</span>
-                  <div className="text-[16px] font-semibold text-black">London, United Kingdom</div>
+                <ul className="grid grid-cols-1 gap-0 md:grid-cols-2">
+                  {contactChannels.map(({ label, value, href, hint, action, Icon, tone }) => (
+                    <li key={label} className="border-b border-grey-light md:border-b-0 md:[&:first-child]:border-r">
+                      <a
+                        href={href}
+                        className={`group flex h-full flex-col px-6 py-8 transition-colors sm:px-8 sm:py-10 ${
+                          tone === 'blue' ? 'hover:bg-blue-light/35' : 'hover:bg-green-light/40'
+                        }`}
+                      >
+                        <span
+                          className={`inline-flex size-14 items-center justify-center rounded-full ${
+                            tone === 'blue' ? 'bg-blue-light text-blue-deep' : 'bg-green-light text-green-deep'
+                          }`}
+                        >
+                          <Icon className="size-6" aria-hidden strokeWidth={1.5} />
+                        </span>
+                        <p className="mt-6 text-[10px] font-bold tracking-[0.2em] text-grey-mid uppercase">{label}</p>
+                        <p className="mt-2 font-serif text-[clamp(1.15rem,2.5vw,1.5rem)] font-bold text-blue-deep break-all sm:break-normal">
+                          {value}
+                        </p>
+                        <p className="mt-3 max-w-sm text-[13px] leading-relaxed text-grey-mid">{hint}</p>
+                        <span
+                          className={`mt-6 inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em] uppercase ${
+                            tone === 'blue' ? 'text-blue-mid' : 'text-green-mid'
+                          }`}
+                        >
+                          {action}
+                          <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="grid grid-cols-1 border-t border-grey-light sm:grid-cols-2">
+                  <div className="flex items-center gap-4 border-b border-grey-light px-6 py-5 sm:border-b-0 sm:border-r sm:px-8">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-teal-light text-teal">
+                      <MapPin aria-hidden strokeWidth={1.5} className="size-5" />
+                    </span>
+                    <div>
+                      <p className="text-[10px] font-bold tracking-[0.18em] text-grey-mid uppercase">Based in</p>
+                      <p className="mt-1 text-[15px] font-semibold text-black">London, United Kingdom</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-4 px-6 py-5 sm:px-8">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-blue-light text-blue-deep">
+                      <HeartHandshake aria-hidden strokeWidth={1.5} className="size-5" />
+                    </span>
+                    <div>
+                      <p className="text-[10px] font-bold tracking-[0.18em] text-grey-mid uppercase">Representation</p>
+                      <p className="mt-1 text-[15px] font-semibold text-black">Guardian-led on all projects</p>
+                    </div>
+                  </div>
                 </div>
               </motion.div>
 
+              <motion.div
+                {...fadeUp}
+                className="mt-8 rounded-2xl border border-grey-light bg-white px-6 py-6 sm:px-8"
+              >
+                <p className="text-[10px] font-bold tracking-[0.2em] text-blue-mid uppercase">Include in your message</p>
+                <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+                  {contactTips.map((tip) => (
+                    <li key={tip} className="flex items-start gap-2.5 text-[13px] leading-relaxed text-grey-mid">
+                      <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-green-mid" aria-hidden />
+                      {tip}
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+
               <motion.div {...fadeUp} className="mt-10 flex flex-wrap items-center justify-center gap-3">
+                <p className="w-full text-center text-[10px] font-bold tracking-[0.2em] text-grey-mid uppercase sm:w-auto sm:pr-2">
+                  Follow
+                </p>
                 <a
                   href="https://www.instagram.com/trayakshtrio"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-black px-4 py-2 text-[11px] font-semibold tracking-wide text-white"
+                  className="inline-flex items-center gap-2 rounded-full bg-black px-5 py-2.5 text-[11px] font-semibold tracking-wide text-white transition-transform hover:-translate-y-0.5"
                 >
                   <Instagram aria-hidden size={14} /> Instagram
                 </a>
@@ -948,19 +1028,10 @@ export default function App() {
                   href="https://youtube.com/@trayakshtrio"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-grey-light bg-white px-4 py-2 text-[11px] font-semibold tracking-wide text-black"
+                  className="inline-flex items-center gap-2 rounded-full border border-grey-light bg-white px-5 py-2.5 text-[11px] font-semibold tracking-wide text-black transition-transform hover:-translate-y-0.5"
                 >
                   <Youtube aria-hidden size={14} /> YouTube
                 </a>
-              </motion.div>
-
-              <motion.div
-                {...fadeUp}
-                className="mx-auto mt-8 inline-flex items-center gap-2 rounded-full border border-green-border bg-green-light px-4 py-2 text-[11px] font-semibold text-green-deep"
-              >
-                <span className="status-dot-live size-2 rounded-full bg-green-mid" aria-hidden />
-                <Clock className="size-3.5" aria-hidden />
-                Responds within one business day
               </motion.div>
             </div>
           </section>
