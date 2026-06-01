@@ -8,12 +8,6 @@ import {
   CheckCircle2,
   Instagram,
   Youtube,
-  Shirt,
-  Home,
-  Leaf,
-  BookOpen,
-  Milk,
-  Lightbulb,
   Github,
   Linkedin,
   Sparkles,
@@ -98,6 +92,7 @@ export default function App() {
     { label: 'About', href: '#about' },
     { label: 'Skills', href: '#skills' },
     { label: 'Projects', href: '#projects' },
+    { label: 'Gallery', href: '#gallery' },
     { label: 'Profile', href: '#profile' },
     { label: 'Contact', href: '#contact' },
   ] as const;
@@ -116,14 +111,83 @@ export default function App() {
     { name: 'Catalogue & packaging', percent: 'Open', tint: 'blue' as const },
   ];
 
-  const projectCards = [
-    { cat: 'Apparel', title: 'Baby clothing rollout', Icon: Shirt, gradient: 'from-blue-box via-blue-light to-[#c5dff5]', blurb: 'Placeholder — add campaign notes when booked.' },
-    { cat: 'Lifestyle', title: 'Home & family editorial', Icon: Home, gradient: 'from-green-box via-green-light to-[#b8e8d2]', blurb: 'Placeholder — seasonal or prop-led brief fits here.' },
-    { cat: 'Outdoor', title: 'Garden & daylight series', Icon: Leaf, gradient: 'from-teal-light via-[#d5eef5] to-[#c0e8f0]', blurb: 'Placeholder — location and weather contingency here.' },
-    { cat: 'Editorial', title: 'Magazine & long-form print', Icon: BookOpen, gradient: 'from-[#d5e8f7] via-blue-light to-blue-box', blurb: 'Placeholder — masthead credits or tear sheets.' },
-    { cat: 'Product', title: 'Featured SKU storytelling', Icon: Milk, gradient: 'from-[#c8f0e0] via-green-light to-green-box', blurb: 'Placeholder — SKU list and hero shots summary.' },
-    { cat: 'Studio portrait', title: 'Controlled lighting set', Icon: Lightbulb, gradient: 'from-[#c5edf5] via-teal-light to-[#dff6fb]', blurb: 'Placeholder — lighting diagram or studio partner.' },
-  ];
+  const galleryPhotos = [
+    {
+      src: '/images/eight-months.png',
+      alt: 'Trayaksh celebrating eight months with a styled milestone cake, teddy bear props, and soft studio lighting',
+      cat: 'Milestone',
+      title: 'Eight-month studio set',
+      blurb: 'Styled milestone portrait with props, balloons, and warm natural light.',
+      featured: true,
+    },
+    {
+      src: '/images/tummy-time.png',
+      alt: 'Trayaksh smiling during tummy time on a patterned blanket',
+      cat: 'Lifestyle',
+      title: 'Morning tummy time',
+      blurb: 'Bright, candid expression work ideal for parenting and nursery brands.',
+      featured: true,
+    },
+    {
+      src: '/images/tommy-hilfiger.png',
+      alt: 'Trayaksh seated on a sofa wearing a navy Tommy Hilfiger sweatshirt',
+      cat: 'Apparel',
+      title: 'Tommy Hilfiger loungewear',
+      blurb: 'Relaxed seated pose with clear logo visibility and natural window light.',
+      featured: true,
+    },
+    {
+      src: '/images/hastings-editorial.png',
+      alt: 'Trayaksh laughing outdoors in a GAP hoodie at Hastings Contemporary',
+      cat: 'Editorial',
+      title: 'Hastings coastal editorial',
+      blurb: 'Location-led storytelling with wind movement and authentic joy.',
+      featured: true,
+    },
+    {
+      src: '/images/coastal-lifestyle.png',
+      alt: 'Trayaksh held at a coastal viewpoint overlooking the sea',
+      cat: 'Outdoor',
+      title: 'Coastal family lifestyle',
+      blurb: 'Seaside backdrop with guardian-led framing for travel and lifestyle briefs.',
+      featured: true,
+    },
+    {
+      src: '/images/outdoor-puffer.png',
+      alt: 'Trayaksh held outdoors in a blue Adidas puffer jacket on a sunny day',
+      cat: 'Apparel',
+      title: 'Cold-weather outerwear',
+      blurb: 'Daylight outerwear styling with strong brand colour blocking.',
+      featured: true,
+    },
+    {
+      src: '/images/home-lifestyle.png',
+      alt: 'Trayaksh at home in a patterned sleeveless top with a guardian',
+      cat: 'Lifestyle',
+      title: 'At-home candid',
+      blurb: 'Domestic setting with soft window light and natural interaction.',
+      featured: false,
+    },
+    {
+      src: '/images/family-celebration.png',
+      alt: 'Trayaksh with family gathered around a celebration cake indoors',
+      cat: 'Editorial',
+      title: 'Family celebration',
+      blurb: 'Warm indoor group moment suited to gifting and seasonal campaigns.',
+      featured: false,
+    },
+    {
+      src: '/images/birthday-candid.png',
+      alt: 'Trayaksh reaching toward a birthday cake with a number seven candle',
+      cat: 'Product',
+      title: 'Birthday milestone candid',
+      blurb: 'In-motion celebration energy with product-forward cake styling.',
+      featured: false,
+    },
+  ] as const;
+
+  const projectCards = galleryPhotos.filter((photo) => photo.featured);
+  const galleryGrid = galleryPhotos;
 
   const aboutHighlights = [
     {
@@ -393,7 +457,7 @@ export default function App() {
                 </dl>
               </div>
 
-              <motion.figure
+                <motion.figure
                 initial={{ opacity: 0, y: reducedMotion ? 0 : 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
@@ -401,39 +465,31 @@ export default function App() {
                   duration: reducedMotion ? 0.05 : 0.65,
                 }}
                 className="mx-auto w-full max-w-[min(340px,calc(100vw-5rem))] shrink-0 justify-self-center md:mx-0 md:max-w-[380px] md:justify-self-end"
-                aria-label="Decorative hero panel"
               >
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-grey-xlight shadow-[0_28px_70px_rgba(14,77,122,0.14)] ring-1 ring-grey-light/95 ring-offset-4 ring-offset-white">
-                  <div className="absolute inset-0 bg-linear-to-br from-blue-light via-white to-teal-light/95" aria-hidden />
+                  <img
+                    src="/images/eight-months.png"
+                    alt="Trayaksh Singh — eight-month milestone portrait with styled cake and soft studio lighting"
+                    className="absolute inset-0 h-full w-full object-cover object-[center_20%]"
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
+                  />
                   <div
-                    className="pointer-events-none absolute inset-0 grain-overlay opacity-[0.72] mix-blend-multiply"
+                    className="pointer-events-none absolute inset-0 bg-linear-to-t from-blue-deep/35 via-transparent to-transparent"
                     aria-hidden
                   />
                   <div
-                    className="pointer-events-none absolute -top-10 right-[-18%] h-52 w-52 rounded-full bg-linear-to-br from-blue-mid/30 to-transparent blur-3xl"
+                    className="pointer-events-none absolute inset-0 grain-overlay opacity-[0.35] mix-blend-multiply"
                     aria-hidden
                   />
-                  <div
-                    className="pointer-events-none absolute bottom-[-14%] left-[-12%] h-60 w-60 rounded-full bg-linear-to-br from-green-mid/25 to-transparent blur-3xl"
-                    aria-hidden
-                  />
-                  <div
-                    className="pointer-events-none absolute top-[42%] left-[55%] h-36 w-36 -translate-x-1/2 -translate-y-1/2 rounded-full bg-linear-to-br from-teal/20 to-transparent blur-2xl"
-                    aria-hidden
-                  />
-                  <div className="pointer-events-none absolute inset-[11%] rounded-full border border-blue-border/45" aria-hidden />
-                  <div className="pointer-events-none absolute inset-[21%] rounded-full border border-green-border/40" aria-hidden />
-                  <div className="relative flex h-full flex-col items-center justify-center px-8 pb-6 pt-10">
-                    <span className="font-serif text-[clamp(3.25rem,11vw,5.25rem)] font-bold leading-none tracking-tight text-blue-deep drop-shadow-[0_2px_24px_rgba(14,77,122,0.12)]">
-                      TS
-                    </span>
-                    <span className="mt-5 max-w-[14rem] text-center text-[11px] font-semibold tracking-[0.26em] text-teal uppercase">
-                      Editorial calm · booking-ready
-                    </span>
+                  <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/55 via-black/10 to-transparent px-6 pb-6 pt-16">
+                    <p className="text-[10px] font-bold tracking-[0.24em] text-green-mid uppercase">Hero session</p>
+                    <p className="mt-1 font-serif text-[15px] font-bold text-white">Eight-month milestone</p>
                   </div>
                 </div>
                 <figcaption className="sr-only">
-                  Stylised initials and gradients replace bundled photography in this hero panel.
+                  Primary hero photograph of Trayaksh Singh from an eight-month milestone studio session.
                 </figcaption>
               </motion.figure>
             </div>
@@ -560,12 +616,12 @@ export default function App() {
                   Featured projects
                 </motion.p>
                 <motion.h2 {...fadeUp} id="projects-heading" className="font-serif text-[clamp(30px,3.5vw,46px)] font-bold leading-tight">
-                  Placeholders for live campaigns
+                  Session highlights
                 </motion.h2>
               </div>
 
               <motion.p {...fadeUp} className="max-w-[360px] text-[13px] leading-[1.75] text-grey-mid md:text-right md:font-light">
-                Swap synopsis, KPIs, and visuals as shoots ship — compositional placeholders stay tidy between drops.
+                Recent frames across apparel, lifestyle, and location-led editorial — guardian-supervised throughout.
               </motion.p>
             </div>
 
@@ -577,17 +633,18 @@ export default function App() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: reducedMotion ? 0.01 : 0.7, delay: reducedMotion ? 0 : i * 0.08 }}
-                  className="relative flex aspect-[5/7] cursor-pointer flex-col justify-end overflow-hidden rounded-2xl border border-grey-light transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+                  className="group relative flex aspect-[5/7] flex-col justify-end overflow-hidden rounded-2xl border border-grey-light transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
                   tabIndex={0}
                   role="group"
                   aria-label={`${card.cat}: ${card.title}`}
                 >
-                  <div className={`absolute inset-0 bg-linear-to-br ${card.gradient}`} />
-
-                  <div className="absolute inset-12 rounded-full opacity-55 blur-[50px]" style={{ boxShadow: '0 80px 90px rgba(14,77,122,0.48)' }} aria-hidden />
-                  <div className="absolute top-16 left-14 flex items-center gap-6 text-blue-deep opacity-95">
-                    <card.Icon strokeWidth={1.35} size={104} aria-hidden />
-                  </div>
+                  <img
+                    src={card.src}
+                    alt={card.alt}
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    loading="lazy"
+                    decoding="async"
+                  />
 
                   <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/[0.94] via-black/52 to-transparent p-8 pb-11">
                     <p className="text-[11px] font-bold tracking-[0.24em] text-green-mid uppercase">{card.cat}</p>
@@ -596,6 +653,51 @@ export default function App() {
                   </div>
                 </motion.article>
               ))}
+            </div>
+          </section>
+
+          {/* Gallery */}
+          <section id="gallery" aria-labelledby="gallery-heading" className="border-t border-grey-light bg-white px-6 py-[100px] md:px-[80px]">
+            <div className="mx-auto max-w-[1240px]">
+              <motion.p {...fadeUp} className="mb-[18px] flex items-center gap-2 text-[10px] font-bold tracking-[0.25em] text-teal uppercase">
+                <span className="h-[2px] w-7 rounded-sm bg-teal" aria-hidden />
+                Full gallery
+              </motion.p>
+              <motion.h2 {...fadeUp} id="gallery-heading" className="font-serif text-[clamp(30px,3.5vw,46px)] font-bold leading-tight">
+                Every frame, one portfolio
+              </motion.h2>
+              <motion.p {...fadeUp} className="mt-4 max-w-[560px] text-[15px] leading-relaxed text-grey-mid">
+                A complete look at recent sessions — from studio milestones and apparel styling to candid family moments and coastal location work.
+              </motion.p>
+
+              <div className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+                {galleryGrid.map((photo, i) => (
+                  <motion.figure
+                    key={photo.src}
+                    {...fadeUp}
+                    transition={{ duration: reducedMotion ? 0.01 : 0.7, delay: reducedMotion ? 0 : i * 0.05 }}
+                    className={`group overflow-hidden rounded-xl border border-grey-light bg-grey-xlight shadow-sm transition-all hover:-translate-y-1 hover:shadow-md ${
+                      i === 0 ? 'col-span-2 row-span-2 md:col-span-2 md:row-span-2' : ''
+                    }`}
+                  >
+                    <div className={`relative overflow-hidden ${i === 0 ? 'aspect-[4/5]' : 'aspect-[4/5]'}`}>
+                      <img
+                        src={photo.src}
+                        alt={photo.alt}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/70 via-black/20 to-transparent px-3 pb-3 pt-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
+                        <figcaption>
+                          <p className="text-[9px] font-bold tracking-[0.2em] text-green-mid uppercase">{photo.cat}</p>
+                          <p className="mt-1 text-[12px] font-semibold text-white">{photo.title}</p>
+                        </figcaption>
+                      </div>
+                    </div>
+                  </motion.figure>
+                ))}
+              </div>
             </div>
           </section>
 
