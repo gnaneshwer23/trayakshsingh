@@ -750,15 +750,15 @@ export default function App() {
                     Digitals, vitals & full gallery available on request
                   </p>
                   <p className="mt-2 max-w-xl text-[13px] leading-relaxed text-grey-mid">
-                    Include role brief, dates, and location in your email.
+                    See the profile section for vitals, or contact us directly with your brief.
                   </p>
                 </div>
                 <a
-                  href={CONTACT_MAIL_HREF}
+                  href="#contact"
                   className="mt-6 inline-flex shrink-0 items-center gap-2 rounded-[4px] bg-blue-deep px-6 py-3 text-[11px] font-semibold tracking-[0.14em] text-white uppercase transition-all hover:bg-blue-mid md:mt-0"
                 >
-                  Email for casting pack
-                  <Mail className="size-3.5" aria-hidden />
+                  Contact details
+                  <ArrowRight className="size-3.5" aria-hidden />
                 </a>
               </motion.div>
             </div>
@@ -873,37 +873,6 @@ export default function App() {
                   <Mail className="size-3.5" aria-hidden />
                 </a>
               </motion.div>
-            </div>
-          </section>
-
-          {/* CTA banner */}
-          <section aria-label="Booking call to action" className="border-y border-grey-light bg-blue-deep px-6 py-16 md:px-[80px]">
-            <div className="mx-auto flex max-w-[1240px] flex-col items-center gap-8 text-center md:flex-row md:justify-between md:text-left">
-              <div>
-                <p className="text-[10px] font-bold tracking-[0.25em] text-blue-border uppercase">Now accepting castings</p>
-                <h2 className="mt-3 font-serif text-[clamp(24px,3vw,36px)] font-bold text-white">
-                  Casting directors & producers welcome
-                </h2>
-                <p className="mt-3 max-w-md text-[14px] leading-relaxed text-white/75">
-                  Share role details, dates, and location — parent/guardian responds within one business day.
-                </p>
-              </div>
-              <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-                <a
-                  href={CONTACT_MAIL_HREF}
-                  className="inline-flex items-center justify-center gap-2 rounded-[4px] bg-white px-8 py-4 text-[12px] font-semibold tracking-[0.16em] text-blue-deep uppercase transition-all hover:-translate-y-0.5 hover:shadow-lg"
-                >
-                  <Mail className="size-4" aria-hidden />
-                  Email us
-                </a>
-                <a
-                  href={CONTACT_PHONE_HREF}
-                  className="inline-flex items-center justify-center gap-2 rounded-[4px] border border-white/30 bg-white/10 px-8 py-4 text-[12px] font-semibold tracking-[0.16em] text-white uppercase transition-all hover:bg-white/20"
-                >
-                  <Phone className="size-4" aria-hidden />
-                  Call us
-                </a>
-              </div>
             </div>
           </section>
 
