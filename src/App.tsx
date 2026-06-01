@@ -5,7 +5,6 @@ import {
   MapPin,
   Mail,
   Phone,
-  CheckCircle2,
   Instagram,
   Youtube,
   Github,
@@ -25,6 +24,12 @@ import {
   Users,
 } from 'lucide-react';
 import { GALLERY_PHOTOS, HERO_PHOTO, uniqueByHash } from './gallery-data';
+
+const CONTACT_EMAIL = 'trayakshsinghjadav@gmail.com';
+const CONTACT_PHONE = '+44 7553 886 303';
+const CONTACT_MAIL_HREF =
+  'mailto:trayakshsinghjadav@gmail.com?subject=Trayaksh%20Singh%20%E2%80%94%20casting%20enquiry';
+const CONTACT_PHONE_HREF = 'tel:+447553886303';
 
 function SectionLabel({ children, tone = 'blue' }: { children: React.ReactNode; tone?: 'blue' | 'green' | 'teal' }) {
   const bar =
@@ -58,7 +63,6 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [navShrunken, setNavShrunken] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [formStatus, setFormStatus] = useState<'idle' | 'success'>('idle');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const galleryPhotos = useMemo(() => uniqueByHash(GALLERY_PHOTOS), []);
@@ -105,27 +109,6 @@ export default function App() {
     };
   }, [mobileNavOpen, lightboxIndex, galleryPhotos.length, closeLightbox]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const form = e.target as HTMLFormElement;
-    const formData = new FormData(form);
-    const data = Object.fromEntries(formData.entries());
-    try {
-      const response = await fetch('/api/enquiry', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
-      if (response.ok) {
-        setFormStatus('success');
-        form.reset();
-        setTimeout(() => setFormStatus('idle'), 3500);
-      }
-    } catch (error) {
-      console.error('Submission failed', error);
-    }
-  };
-
   const navLinks = [
     { label: 'About', href: '#about' },
     { label: 'Gallery', href: '#gallery' },
@@ -142,7 +125,7 @@ export default function App() {
   ];
 
   const bookingSteps = [
-    { step: '01', title: 'Share the brief', detail: 'Role, campaign, dates, location, and usage rights.' },
+    { step: '01', title: 'Email or call', detail: 'Share the role, campaign, dates, location, and usage rights.' },
     { step: '02', title: 'Confirm logistics', detail: 'Guardian consent, chaperone plan, travel, and schedule.' },
     { step: '03', title: 'On set or location', detail: 'Paced sessions with breaks — comfort and safety first.' },
     { step: '04', title: 'Deliverables', detail: 'Selects, footage, or usage cleared per agreed terms.' },
@@ -349,15 +332,15 @@ export default function App() {
               <a
                 href="#contact"
                 className="touch-manipulation rounded-[4px] bg-blue-deep px-4 py-3 text-[11px] font-medium tracking-[0.14em] text-white uppercase transition-all hover:bg-blue-mid hover:-translate-y-px md:hidden min-h-11 min-w-11 inline-flex items-center justify-center"
-                aria-label="Submit enquiry"
+                aria-label="Contact"
               >
-                Enquire
+                Contact
               </a>
               <a
                 href="#contact"
                 className="hidden rounded-[4px] bg-blue-deep px-[26px] py-2.5 text-[12px] font-medium tracking-[0.14em] text-white uppercase transition-all hover:bg-blue-mid hover:-translate-y-px md:inline-flex touch-manipulation items-center justify-center min-h-11"
               >
-                Submit enquiry
+                Contact
               </a>
               <button
                 type="button"
@@ -401,7 +384,7 @@ export default function App() {
                     className="touch-manipulation mt-4 inline-flex min-h-12 items-center justify-center rounded-[4px] bg-blue-deep px-6 text-[12px] font-semibold tracking-[0.18em] text-white uppercase"
                     onClick={() => setMobileNavOpen(false)}
                   >
-                    Submit enquiry
+                    Contact
                   </a>
                 </nav>
               </div>
@@ -531,7 +514,7 @@ export default function App() {
                 <div className="space-y-5 lg:col-span-1">
                   {[
                     'Trayaksh is seeking modeling, film, television, and commercial opportunities across the UK. With a warm on-camera manner and natural expressiveness, he is well suited to story-led scenes, family campaigns, and premium brand work.',
-                    'Every enquiry is managed through his guardians — covering consent forms, chaperone arrangements, travel, and age-appropriate scheduling before any audition or shoot day.',
+                    'All contact is managed through his guardians — covering consent forms, chaperone arrangements, travel, and age-appropriate scheduling before any audition or shoot day.',
                     'Casting directors, agencies, and producers can request digitals, full vitals, and additional frames from the gallery. The team responds promptly with availability and logistical clarity.',
                   ].map((text) => (
                     <motion.p key={text} {...fadeUp} className="text-[15px] leading-[1.9] font-light text-grey-mid">
@@ -672,7 +655,7 @@ export default function App() {
 
               <div className="mt-20">
                 <motion.div {...fadeUp}>
-                  <SectionLabel>How enquiries work</SectionLabel>
+                  <SectionLabel>How to reach us</SectionLabel>
                 </motion.div>
                 <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                   {bookingSteps.map(({ step, title, detail }) => (
@@ -703,11 +686,11 @@ export default function App() {
                   </p>
                 </div>
                 <a
-                  href="#contact"
+                  href={CONTACT_MAIL_HREF}
                   className="mt-6 inline-flex shrink-0 items-center gap-2 rounded-[4px] bg-blue-deep px-6 py-3 text-[11px] font-semibold tracking-[0.14em] text-white uppercase transition-all hover:bg-blue-mid md:mt-0"
                 >
-                  Request casting pack
-                  <ArrowRight className="size-3.5" aria-hidden />
+                  Email for casting pack
+                  <Mail className="size-3.5" aria-hidden />
                 </a>
               </motion.div>
             </div>
@@ -804,194 +787,117 @@ export default function App() {
           <section aria-label="Booking call to action" className="border-y border-grey-light bg-blue-deep px-6 py-16 md:px-[80px]">
             <div className="mx-auto flex max-w-[1240px] flex-col items-center gap-8 text-center md:flex-row md:justify-between md:text-left">
               <div>
-                <p className="text-[10px] font-bold tracking-[0.25em] text-blue-border uppercase">Now accepting enquiries</p>
+                <p className="text-[10px] font-bold tracking-[0.25em] text-blue-border uppercase">Now accepting castings</p>
                 <h2 className="mt-3 font-serif text-[clamp(24px,3vw,36px)] font-bold text-white">
                   Casting directors & producers welcome
                 </h2>
                 <p className="mt-3 max-w-md text-[14px] leading-relaxed text-white/75">
-                  Modeling, film, TV, and commercial briefs reviewed within one business day.
-                  Share role details, dates, and location to check availability.
+                  For modeling, film, TV, or commercial briefs — email or call with role details,
+                  dates, and location. Parent/guardian responds within one business day.
                 </p>
               </div>
-              <a
-                href="#contact"
-                className="inline-flex shrink-0 items-center gap-2 rounded-[4px] bg-white px-8 py-4 text-[12px] font-semibold tracking-[0.16em] text-blue-deep uppercase transition-all hover:-translate-y-0.5 hover:shadow-lg"
-              >
-                Start an enquiry
-                <ArrowRight className="size-4" aria-hidden />
-              </a>
+              <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+                <a
+                  href={CONTACT_MAIL_HREF}
+                  className="inline-flex items-center justify-center gap-2 rounded-[4px] bg-white px-8 py-4 text-[12px] font-semibold tracking-[0.16em] text-blue-deep uppercase transition-all hover:-translate-y-0.5 hover:shadow-lg"
+                >
+                  <Mail className="size-4" aria-hidden />
+                  Email us
+                </a>
+                <a
+                  href={CONTACT_PHONE_HREF}
+                  className="inline-flex items-center justify-center gap-2 rounded-[4px] border border-white/30 bg-white/10 px-8 py-4 text-[12px] font-semibold tracking-[0.16em] text-white uppercase transition-all hover:bg-white/20"
+                >
+                  <Phone className="size-4" aria-hidden />
+                  Call us
+                </a>
+              </div>
             </div>
           </section>
 
           {/* Contact */}
           <section id="contact" aria-labelledby="contact-heading" className="bg-grey-xlight/40 px-6 py-[100px] md:px-[80px]">
-            <div className="mx-auto grid max-w-[1240px] grid-cols-1 items-start gap-20 lg:grid-cols-[1fr_1.1fr]">
-              <div className="space-y-10">
-                <div>
-                  <motion.div {...fadeUp}>
-                    <SectionLabel>Contact</SectionLabel>
-                  </motion.div>
-                  <motion.h2 {...fadeUp} id="contact-heading" className="font-serif text-[clamp(30px,3.5vw,46px)] font-bold leading-tight">
-                    Get in touch
-                  </motion.h2>
-                  <motion.p {...fadeUp} className="mt-6 max-w-[540px] text-[16px] leading-[1.8] font-light text-grey-mid">
-                    For modeling castings, film and TV enquiries, or commercial briefs — reach out with project details.
-                    Parent/guardian handles all communication and consent.
-                  </motion.p>
-                </div>
-
-                <ul className="flex flex-col gap-4">
-                  {[
-                    { label: 'Email', val: 'trayakshsinghjadav@gmail.com', href: 'mailto:trayakshsinghjadav@gmail.com', Icon: Mail, tone: 'blue' as const },
-                    { label: 'Phone', val: '+44 7553 886 303', href: 'tel:+447553886303', Icon: Phone, tone: 'green' as const },
-                  ].map((item) => (
-                    <motion.li key={item.label} {...fadeUp}>
-                      <a
-                        href={item.href}
-                        className={`group flex items-center gap-4 rounded-xl border px-6 py-5 transition-all hover:translate-x-1 hover:shadow-md ${
-                          item.tone === 'blue'
-                            ? 'border-blue-border bg-blue-box hover:border-blue-mid'
-                            : 'border-green-border bg-green-box hover:border-green-mid'
-                        }`}
-                      >
-                        <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white shadow-sm">
-                          <item.Icon aria-hidden strokeWidth={1.5} className="size-5 text-blue-deep" />
-                        </span>
-                        <div className="min-w-0">
-                          <span className="text-[11px] font-bold tracking-[0.18em] text-grey-mid uppercase">{item.label}</span>
-                          <div className="truncate text-[16px] font-semibold">{item.val}</div>
-                        </div>
-                      </a>
-                    </motion.li>
-                  ))}
-                  <motion.li {...fadeUp}>
-                    <div className="flex items-center gap-4 rounded-xl border border-grey-light bg-white px-6 py-5">
-                      <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-grey-xlight">
-                        <MapPin aria-hidden strokeWidth={1.5} className="size-5 text-teal" />
-                      </span>
-                      <div>
-                        <span className="text-[11px] font-bold tracking-[0.18em] text-grey-mid uppercase">Studio city</span>
-                        <div className="text-[16px] font-semibold text-black">London, United Kingdom</div>
-                      </div>
-                    </div>
-                  </motion.li>
-                </ul>
-
-                <motion.div {...fadeUp} className="flex flex-wrap items-center gap-3">
-                  <a
-                    href="https://www.instagram.com/trayakshtrio"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-black px-4 py-2 text-[11px] font-semibold tracking-wide text-white"
-                  >
-                    <Instagram aria-hidden size={14} /> Instagram
-                  </a>
-                  <a
-                    href="https://youtube.com/@trayakshtrio"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-grey-light bg-white px-4 py-2 text-[11px] font-semibold tracking-wide text-black"
-                  >
-                    <Youtube aria-hidden size={14} /> YouTube
-                  </a>
+            <div className="mx-auto max-w-[720px]">
+              <div className="text-center">
+                <motion.div {...fadeUp}>
+                  <SectionLabel>Contact</SectionLabel>
                 </motion.div>
-
-                <motion.div
-                  {...fadeUp}
-                  className="inline-flex items-center gap-2 rounded-full border border-green-border bg-green-light px-4 py-2 text-[11px] font-semibold text-green-deep"
-                >
-                  <span className="status-dot-live size-2 rounded-full bg-green-mid" aria-hidden />
-                  <Clock className="size-3.5" aria-hidden />
-                  Responds within one business day
-                </motion.div>
+                <motion.h2 {...fadeUp} id="contact-heading" className="font-serif text-[clamp(30px,3.5vw,46px)] font-bold leading-tight">
+                  Email or call
+                </motion.h2>
+                <motion.p {...fadeUp} className="mx-auto mt-6 max-w-[540px] text-[16px] leading-[1.8] font-light text-grey-mid">
+                  For modeling castings, film and TV opportunities, or commercial briefs — reach out directly.
+                  Parent/guardian handles all communication and consent.
+                </motion.p>
               </div>
 
-              <motion.section
-                initial={{ opacity: reducedMotion ? 1 : 0, x: reducedMotion ? 0 : 28 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: reducedMotion ? 0.01 : 0.7 }}
-                aria-labelledby="enquiry-form-title"
-                className="rounded-2xl border border-grey-light bg-white p-8 shadow-lg md:p-10"
-              >
-                <p id="enquiry-form-title" className="font-serif text-[22px] font-bold text-black">
-                  Casting & project enquiry
-                </p>
-                <p className="mt-3 text-[13px] font-light text-grey-mid">
-                  Include role type, dates, location, and usage. We&apos;ll reply with availability and next steps.
-                </p>
+              <ul className="mt-12 flex flex-col gap-4">
+                {[
+                  { label: 'Email', val: CONTACT_EMAIL, href: CONTACT_MAIL_HREF, Icon: Mail, tone: 'blue' as const },
+                  { label: 'Phone', val: CONTACT_PHONE, href: CONTACT_PHONE_HREF, Icon: Phone, tone: 'green' as const },
+                ].map((item) => (
+                  <motion.li key={item.label} {...fadeUp}>
+                    <a
+                      href={item.href}
+                      className={`group flex items-center gap-4 rounded-xl border px-6 py-6 transition-all hover:translate-x-1 hover:shadow-md ${
+                        item.tone === 'blue'
+                          ? 'border-blue-border bg-blue-box hover:border-blue-mid'
+                          : 'border-green-border bg-green-box hover:border-green-mid'
+                      }`}
+                    >
+                      <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-white shadow-sm">
+                        <item.Icon aria-hidden strokeWidth={1.5} className="size-6 text-blue-deep" />
+                      </span>
+                      <div className="min-w-0 text-left">
+                        <span className="text-[11px] font-bold tracking-[0.18em] text-grey-mid uppercase">{item.label}</span>
+                        <div className="mt-1 text-[18px] font-semibold break-all sm:break-normal">{item.val}</div>
+                        <p className="mt-1 text-[12px] text-grey-mid">
+                          {item.label === 'Email' ? 'Tap to open your email app' : 'Tap to call on mobile'}
+                        </p>
+                      </div>
+                      <ArrowRight className="ml-auto size-4 shrink-0 text-grey-mid transition-transform group-hover:translate-x-0.5" aria-hidden />
+                    </a>
+                  </motion.li>
+                ))}
+              </ul>
 
-                <form onSubmit={handleSubmit} className="mt-8 space-y-4">
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div className="flex flex-col gap-1.5">
-                      <label className="text-[10px] font-bold tracking-[0.18em] text-grey-mid uppercase" htmlFor="enquiry-name">
-                        Your name
-                      </label>
-                      <input id="enquiry-name" type="text" required name="name" className="rounded-[4px] border-[1.5px] border-grey-light bg-grey-xlight p-[12px_16px] text-sm transition-colors focus:border-blue-mid focus:bg-white focus:ring-[3px] focus:ring-blue-mid/10" placeholder="Your full name" />
-                    </div>
-                    <div className="flex flex-col gap-1.5">
-                      <label className="text-[10px] font-bold tracking-[0.18em] text-grey-mid uppercase" htmlFor="enquiry-company">
-                        Organisation
-                      </label>
-                      <input id="enquiry-company" type="text" name="company" className="rounded-[4px] border-[1.5px] border-grey-light bg-grey-xlight p-[12px_16px] text-sm transition-colors focus:border-blue-mid focus:bg-white focus:ring-[3px] focus:ring-blue-mid/10" placeholder="Brand, agency, or studio" />
-                    </div>
-                  </div>
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-[10px] font-bold tracking-[0.18em] text-grey-mid uppercase" htmlFor="enquiry-email">
-                      Email address
-                    </label>
-                    <input id="enquiry-email" type="email" required name="email" autoComplete="email" className="rounded-[4px] border-[1.5px] border-grey-light bg-grey-xlight p-[12px_16px] text-sm transition-colors focus:border-blue-mid focus:bg-white focus:ring-[3px] focus:ring-blue-mid/10" placeholder="producer@studio.com" />
-                  </div>
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-[10px] font-bold tracking-[0.18em] text-grey-mid uppercase" htmlFor="enquiry-project">
-                      Project type
-                    </label>
-                    <select id="enquiry-project" name="projectType" className="cursor-pointer rounded-[4px] border-[1.5px] border-grey-light bg-grey-xlight p-[12px_16px] text-sm appearance-none transition-colors focus:border-blue-mid focus:bg-white focus:ring-[3px] focus:ring-blue-mid/10" defaultValue="">
-                      <option value="" disabled>Select a lane…</option>
-                      {[
-                        'Baby / child modeling',
-                        'Film or television',
-                        'Commercial or TV advert',
-                        'Music video or digital content',
-                        'Editorial or print',
-                        'Brand / lifestyle campaign',
-                        'Other opportunity',
-                      ].map((opt) => (
-                        <option key={opt} value={opt}>{opt}</option>
-                      ))}
-                    </select>
-                  </div>
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-[10px] font-bold tracking-[0.18em] text-grey-mid uppercase" htmlFor="enquiry-date">
-                      Tentative capture date
-                    </label>
-                    <input id="enquiry-date" type="date" name="shootDate" className="rounded-[4px] border-[1.5px] border-grey-light bg-grey-xlight p-[12px_16px] text-sm transition-colors focus:border-blue-mid focus:bg-white focus:ring-[3px] focus:ring-blue-mid/10" />
-                  </div>
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-[10px] font-bold tracking-[0.18em] text-grey-mid uppercase" htmlFor="enquiry-message">
-                      Creative brief
-                    </label>
-                    <textarea id="enquiry-message" name="message" rows={4} minLength={20} required className="min-h-[120px] resize-y rounded-[4px] border-[1.5px] border-grey-light bg-grey-xlight p-[12px_16px] text-sm transition-colors focus:border-blue-mid focus:bg-white focus:ring-[3px] focus:ring-blue-mid/10" placeholder="Role, creative direction, dates, location, usage rights…" />
-                  </div>
-                  <button
-                    type="submit"
-                    disabled={formStatus === 'success'}
-                    className={`flex w-full items-center justify-center gap-2 rounded-[6px] py-[14px] text-[12px] font-bold tracking-[0.2em] text-white uppercase transition-all ${formStatus === 'success' ? 'bg-green-mid' : 'bg-blue-deep hover:bg-blue-mid hover:-translate-y-px hover:shadow-[0_10px_28px_rgba(14,77,122,0.28)]'}`}
-                  >
-                    {formStatus === 'success' ? (
-                      <>
-                        <CheckCircle2 className="size-4" aria-hidden />
-                        Enquiry received
-                      </>
-                    ) : (
-                      <>
-                        Send enquiry
-                        <ArrowRight className="size-4" aria-hidden />
-                      </>
-                    )}
-                  </button>
-                </form>
-              </motion.section>
+              <motion.div {...fadeUp} className="mt-6 flex items-center gap-4 rounded-xl border border-grey-light bg-white px-6 py-5">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-grey-xlight">
+                  <MapPin aria-hidden strokeWidth={1.5} className="size-5 text-teal" />
+                </span>
+                <div>
+                  <span className="text-[11px] font-bold tracking-[0.18em] text-grey-mid uppercase">Based in</span>
+                  <div className="text-[16px] font-semibold text-black">London, United Kingdom</div>
+                </div>
+              </motion.div>
+
+              <motion.div {...fadeUp} className="mt-10 flex flex-wrap items-center justify-center gap-3">
+                <a
+                  href="https://www.instagram.com/trayakshtrio"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-black px-4 py-2 text-[11px] font-semibold tracking-wide text-white"
+                >
+                  <Instagram aria-hidden size={14} /> Instagram
+                </a>
+                <a
+                  href="https://youtube.com/@trayakshtrio"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-grey-light bg-white px-4 py-2 text-[11px] font-semibold tracking-wide text-black"
+                >
+                  <Youtube aria-hidden size={14} /> YouTube
+                </a>
+              </motion.div>
+
+              <motion.div
+                {...fadeUp}
+                className="mx-auto mt-8 inline-flex items-center gap-2 rounded-full border border-green-border bg-green-light px-4 py-2 text-[11px] font-semibold text-green-deep"
+              >
+                <span className="status-dot-live size-2 rounded-full bg-green-mid" aria-hidden />
+                <Clock className="size-3.5" aria-hidden />
+                Responds within one business day
+              </motion.div>
             </div>
           </section>
         </main>
