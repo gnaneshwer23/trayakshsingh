@@ -23,78 +23,10 @@ import {
   Sun,
   BookOpen,
 } from 'lucide-react';
-
-const GALLERY_PHOTOS = [
-  {
-    src: '/images/hastings-editorial.png',
-    alt: 'Trayaksh laughing outdoors in a GAP hoodie at Hastings Contemporary',
-    cat: 'Editorial',
-    title: 'Hastings coastal editorial',
-    blurb: 'Location-led storytelling with wind movement and authentic joy.',
-    span: 'wide' as const,
-  },
-  {
-    src: '/images/tummy-time.png',
-    alt: 'Trayaksh smiling during tummy time on a patterned blanket',
-    cat: 'Lifestyle',
-    title: 'Morning tummy time',
-    blurb: 'Bright, candid expression work for parenting and nursery brands.',
-  },
-  {
-    src: '/images/tommy-hilfiger.png',
-    alt: 'Trayaksh seated on a sofa wearing a navy Tommy Hilfiger sweatshirt',
-    cat: 'Apparel',
-    title: 'Tommy Hilfiger loungewear',
-    blurb: 'Relaxed seated pose with clear logo visibility and window light.',
-    span: 'tall' as const,
-  },
-  {
-    src: '/images/coastal-lifestyle.png',
-    alt: 'Trayaksh held at a coastal viewpoint overlooking the sea',
-    cat: 'Outdoor',
-    title: 'Coastal family lifestyle',
-    blurb: 'Seaside backdrop with guardian-led framing for travel briefs.',
-  },
-  {
-    src: '/images/outdoor-puffer.png',
-    alt: 'Trayaksh held outdoors in a blue Adidas puffer jacket on a sunny day',
-    cat: 'Apparel',
-    title: 'Cold-weather outerwear',
-    blurb: 'Daylight outerwear styling with strong brand colour blocking.',
-  },
-  {
-    src: '/images/family-celebration.png',
-    alt: 'Trayaksh with family gathered around a celebration cake indoors',
-    cat: 'Lifestyle',
-    title: 'Family celebration',
-    blurb: 'Warm indoor group moment suited to gifting and seasonal campaigns.',
-    span: 'wide' as const,
-  },
-  {
-    src: '/images/home-lifestyle.png',
-    alt: 'Trayaksh at home in a patterned sleeveless top with a guardian',
-    cat: 'Lifestyle',
-    title: 'At-home candid',
-    blurb: 'Domestic setting with soft window light and natural interaction.',
-  },
-  {
-    src: '/images/birthday-candid.png',
-    alt: 'Trayaksh reaching toward a birthday cake with a number seven candle',
-    cat: 'Milestone',
-    title: 'Birthday milestone candid',
-    blurb: 'In-motion celebration energy with product-forward cake styling.',
-  },
-] as const;
+import { GALLERY_PHOTOS, HERO_PHOTO, uniqueByHash } from './gallery-data';
 
 const FILTER_TABS = ['All', 'Apparel', 'Lifestyle', 'Editorial', 'Outdoor', 'Milestone'] as const;
 type FilterTab = (typeof FILTER_TABS)[number];
-
-const HERO_PHOTO = {
-  src: '/images/eight-months.png',
-  alt: 'Trayaksh Singh — eight-month milestone portrait with styled cake and soft studio lighting',
-  title: 'Eight-month milestone',
-  cat: 'Milestone' as const,
-};
 
 function SectionLabel({ children, tone = 'blue' }: { children: React.ReactNode; tone?: 'blue' | 'green' | 'teal' }) {
   const bar =
@@ -132,12 +64,14 @@ export default function App() {
   const [activeFilter, setActiveFilter] = useState<FilterTab>('All');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
+  const galleryPhotos = useMemo(() => uniqueByHash(GALLERY_PHOTOS), []);
+
   const filteredPhotos = useMemo(
     () =>
       activeFilter === 'All'
-        ? GALLERY_PHOTOS
-        : GALLERY_PHOTOS.filter((p) => p.cat === activeFilter),
-    [activeFilter],
+        ? galleryPhotos
+        : galleryPhotos.filter((p) => p.cat === activeFilter),
+    [activeFilter, galleryPhotos],
   );
 
   const closeLightbox = useCallback(() => setLightboxIndex(null), []);
@@ -626,7 +560,7 @@ export default function App() {
                     Recent sessions
                   </motion.h2>
                   <motion.p {...fadeUp} className="mt-4 max-w-[520px] text-[15px] leading-relaxed text-grey-mid">
-                    Apparel, lifestyle, and location-led frames from recent shoots. Tap any image to view full size.
+                    {galleryPhotos.length} frames across apparel, lifestyle, and location-led sessions. Tap any image to view full size.
                   </motion.p>
                 </div>
                 <motion.div {...fadeUp} className="flex flex-wrap gap-2" role="tablist" aria-label="Filter portfolio by category">
@@ -659,7 +593,7 @@ export default function App() {
                 <AnimatePresence mode="popLayout">
                   {filteredPhotos.map((photo, i) => (
                     <motion.button
-                      key={photo.src}
+                      key={photo.id}
                       type="button"
                       layout
                       initial={{ opacity: 0, scale: reducedMotion ? 1 : 0.96 }}
