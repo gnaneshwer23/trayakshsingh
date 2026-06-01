@@ -21,6 +21,9 @@ import {
   Video,
   Star,
   Users,
+  User,
+  Globe,
+  Shield,
 } from 'lucide-react';
 import { GALLERY_PHOTOS, HERO_PHOTO, uniqueByHash } from './gallery-data';
 
@@ -184,6 +187,59 @@ export default function App() {
       Icon: Clapperboard,
       title: 'Set-friendly temperament',
       text: 'Comfortable with wardrobe changes, lighting, and paced production days.',
+    },
+  ];
+
+  const profileSnapshot = [
+    { label: 'Age', value: '8 months' },
+    { label: 'Height', value: '25.7 cm' },
+    { label: 'Weight', value: '7.7 kg' },
+    { label: 'Clothing', value: '6–9 months' },
+  ];
+
+  const profileGroups = [
+    {
+      title: 'Identity',
+      Icon: User,
+      tone: 'blue' as const,
+      rows: [
+        { k: 'Full name', v: 'Trayaksh Singh' },
+        { k: 'Date of birth', v: '24 Sep 2025' },
+        { k: 'Age', v: '8 months' },
+      ],
+    },
+    {
+      title: 'Physical',
+      Icon: Sparkles,
+      tone: 'teal' as const,
+      rows: [
+        { k: 'Height', v: '25.7 cm' },
+        { k: 'Weight', v: '7.7 kg' },
+        { k: 'Eye colour', v: 'Brown', swatch: '#6b4423' },
+        { k: 'Hair', v: 'Brown / black', swatch: '#2c1810' },
+      ],
+    },
+    {
+      title: 'Wardrobe',
+      Icon: Camera,
+      tone: 'green' as const,
+      rows: [
+        { k: 'Clothing size', v: '6–9 months' },
+        { k: 'Shoe size', v: 'UK 1–2' },
+      ],
+    },
+    {
+      title: 'Production',
+      Icon: Globe,
+      tone: 'blue' as const,
+      rows: [
+        { k: 'Ethnicity / look', v: 'South Asian' },
+        { k: 'Languages', v: 'English · Hindi (household)' },
+        { k: 'Location', v: 'London, UK' },
+        { k: 'Travel', v: 'UK · select EU corridors' },
+        { k: 'Work permit', v: 'UK citizen' },
+        { k: 'Representation', v: 'Guardian-led — see contact' },
+      ],
     },
   ];
 
@@ -682,56 +738,114 @@ export default function App() {
           </section>
 
           {/* Profile */}
-          <section id="profile" aria-labelledby="profile-heading" className="bg-white px-6 py-[100px] md:px-[80px]">
+          <section id="profile" aria-labelledby="profile-heading" className="grain-overlay border-y border-grey-light bg-[#fdfefe] px-6 py-[100px] md:px-[80px]">
             <div className="mx-auto max-w-[1240px]">
-              <motion.div {...fadeUp}>
-                <SectionLabel>Model dossier</SectionLabel>
-              </motion.div>
-              <motion.h2 {...fadeUp} id="profile-heading" className="font-serif text-[clamp(28px,3.5vw,46px)] font-bold leading-tight">
-                Casting profile & vitals
-              </motion.h2>
-              <motion.p {...fadeUp} className="mt-4 max-w-[560px] text-[15px] leading-relaxed text-grey-mid">
-                Key details for agencies, casting directors, and production teams. Updated snapshot — confirm current measurements when booking.
-              </motion.p>
+              <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-20 lg:items-end">
+                <div>
+                  <motion.div {...fadeUp}>
+                    <SectionLabel tone="teal">Model dossier</SectionLabel>
+                  </motion.div>
+                  <motion.h2 {...fadeUp} id="profile-heading" className="font-serif text-[clamp(28px,3.5vw,46px)] font-bold leading-tight">
+                    Casting profile & vitals
+                  </motion.h2>
+                </div>
+                <motion.p {...fadeUp} className="border-grey-light text-[15px] leading-[1.85] text-grey-mid lg:border-l lg:pl-10 lg:py-1">
+                  Snapshot for agencies, casting directors, and production teams.
+                  Confirm current measurements when booking — full digitals available via email.
+                </motion.p>
+              </div>
 
-              <div className="mt-15 max-w-[640px]">
-                <motion.div
-                  initial={{ opacity: reducedMotion ? 1 : 0, y: reducedMotion ? 0 : 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: reducedMotion ? 0.01 : 0.7 }}
-                  className="overflow-hidden rounded-xl border border-grey-light"
-                >
-                  {[
-                    { k: 'Full Name', v: 'Trayaksh Singh' },
-                    { k: 'Date of Birth', v: '24 / 09 / 2025' },
-                    { k: 'Age', v: '8 Months' },
-                    { k: 'Height', v: '25.7 cm' },
-                    { k: 'Weight', v: '7.7 kg' },
-                    { k: 'Eye Colour', v: 'Brown', dot: 'blue' as const },
-                    { k: 'Hair', v: 'Brown / Black', dot: 'green' as const },
-                    { k: 'Clothing Size', v: '6–9 Months' },
-                    { k: 'Shoe Size', v: 'UK 1–2' },
-                    { k: 'Representation', v: 'Guardian-led (parent contact below)' },
-                    { k: 'Languages', v: 'English · Hindi (household)' },
-                    { k: 'Ethnicity / look', v: 'South Asian · brown eyes · dark hair' },
-                    { k: 'Location', v: 'London, UK' },
-                    { k: 'Travel', v: 'United Kingdom · select EU corridors' },
-                    { k: 'Work permit', v: 'UK citizen · valid for domestic productions' },
-                  ].map((row) => (
-                    <div key={row.k} className="grid grid-cols-[44%_56%] border-b border-grey-light last:border-b-0 transition-colors hover:bg-blue-light/40">
-                      <div className="flex items-center border-r border-grey-light bg-grey-xlight p-[18px_24px] text-[11px] font-bold tracking-[0.16em] text-grey-mid uppercase">
-                        {row.k}
+              <motion.dl
+                {...fadeUp}
+                className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4"
+                aria-label="Key vitals at a glance"
+              >
+                {profileSnapshot.map(({ label, value }) => (
+                  <div
+                    key={label}
+                    className="rounded-xl border border-blue-border bg-blue-box/70 px-5 py-5 text-center shadow-[0_8px_28px_rgba(15,74,117,0.06)]"
+                  >
+                    <dt className="text-[10px] font-bold tracking-[0.2em] text-blue-mid uppercase">{label}</dt>
+                    <dd className="mt-2 font-serif text-[clamp(1.15rem,2.2vw,1.45rem)] font-bold text-blue-deep">{value}</dd>
+                  </div>
+                ))}
+              </motion.dl>
+
+              <div className="mt-10 overflow-hidden rounded-2xl border border-grey-light bg-white shadow-[0_16px_56px_rgba(15,74,117,0.08)]">
+                <div className="flex flex-col gap-3 border-b border-grey-light bg-linear-to-r from-blue-deep to-[#14788c] px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+                  <div>
+                    <p className="text-[10px] font-bold tracking-[0.22em] text-white/70 uppercase">Casting sheet</p>
+                    <p className="mt-1 font-serif text-xl font-bold text-white">Trayaksh Singh</p>
+                  </div>
+                  <p className="inline-flex items-center gap-2 self-start rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-medium text-white/90 sm:self-auto">
+                    <Shield className="size-3.5" aria-hidden />
+                    Guardian-supervised · London, UK
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 gap-0 md:grid-cols-2">
+                  {profileGroups.map(({ title, Icon, tone, rows }) => (
+                    <div
+                      key={title}
+                      className="border-b border-grey-light p-6 md:border-b-0 md:[&:nth-child(-n+2)]:border-b md:[&:nth-child(odd)]:border-r"
+                    >
+                      <div className="mb-5 flex items-center gap-3">
+                        <span
+                          className={`inline-flex size-9 items-center justify-center rounded-full ${
+                            tone === 'blue'
+                              ? 'bg-blue-light text-blue-deep'
+                              : tone === 'green'
+                                ? 'bg-green-light text-green-deep'
+                                : 'bg-teal-light text-teal'
+                          }`}
+                        >
+                          <Icon className="size-4" aria-hidden strokeWidth={1.5} />
+                        </span>
+                        <h3 className="text-[11px] font-bold tracking-[0.18em] text-grey-mid uppercase">{title}</h3>
                       </div>
-                      <div className="flex items-center p-[18px_24px] text-[15px] font-medium text-black">
-                        {row.dot === 'blue' && <span className="mr-2 size-2.5 rounded-full bg-blue-mid" aria-hidden />}
-                        {row.dot === 'green' && <span className="mr-2 size-2.5 rounded-full bg-green-mid" aria-hidden />}
-                        {row.v}
-                      </div>
+                      <dl className="space-y-3">
+                        {rows.map((row) => (
+                          <div key={row.k} className="flex items-baseline justify-between gap-4 border-b border-grey-light/80 pb-3 last:border-b-0 last:pb-0">
+                            <dt className="shrink-0 text-[12px] text-grey-mid">{row.k}</dt>
+                            <dd className="flex items-center gap-2 text-right text-[14px] font-medium text-black">
+                              {'swatch' in row && row.swatch && (
+                                <span
+                                  className="size-3 shrink-0 rounded-full ring-1 ring-black/10"
+                                  style={{ backgroundColor: row.swatch }}
+                                  aria-hidden
+                                />
+                              )}
+                              {row.v}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
                     </div>
                   ))}
-                </motion.div>
+                </div>
               </div>
+
+              <motion.div
+                {...fadeUp}
+                className="mt-10 flex flex-col items-start justify-between gap-6 rounded-2xl border border-green-border bg-green-box/50 px-6 py-6 sm:flex-row sm:items-center sm:px-8"
+              >
+                <div>
+                  <p className="text-[10px] font-bold tracking-[0.2em] text-green-deep uppercase">Need more?</p>
+                  <p className="mt-2 font-serif text-lg font-bold text-blue-deep">
+                    Request digitals, full gallery & updated measurements
+                  </p>
+                  <p className="mt-2 max-w-xl text-[13px] leading-relaxed text-grey-mid">
+                    Email with your project brief — parent/guardian will confirm availability and share materials.
+                  </p>
+                </div>
+                <a
+                  href={CONTACT_MAIL_HREF}
+                  className="inline-flex shrink-0 items-center gap-2 rounded-[4px] bg-blue-deep px-6 py-3 text-[11px] font-semibold tracking-[0.14em] text-white uppercase transition-all hover:bg-blue-mid"
+                >
+                  Email casting pack
+                  <Mail className="size-3.5" aria-hidden />
+                </a>
+              </motion.div>
             </div>
           </section>
 
