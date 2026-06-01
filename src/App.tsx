@@ -489,44 +489,68 @@ export default function App() {
           </section>
 
           {/* About */}
-          <section id="about" aria-labelledby="about-heading" className="px-6 py-[100px] md:px-[80px]">
+          <section id="about" aria-labelledby="about-heading" className="border-b border-grey-light bg-linear-to-b from-white via-off-white/40 to-white px-6 py-[100px] md:px-[80px]">
             <div className="mx-auto max-w-[1240px]">
-              <motion.div {...fadeUp}>
-                <SectionLabel>About Trayaksh</SectionLabel>
-              </motion.div>
-              <motion.h2 {...fadeUp} id="about-heading" className="font-serif text-[clamp(30px,3.5vw,46px)] font-bold leading-[1.18]">
-                A calm, expressive presence
-                <span className="mt-3 block font-cormorant text-[clamp(26px,2.9vw,40px)] font-light text-teal">
-                  for castings, campaigns & screen work
-                </span>
-              </motion.h2>
+              <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-20 lg:items-end">
+                <div>
+                  <motion.div {...fadeUp}>
+                    <SectionLabel>About Trayaksh</SectionLabel>
+                  </motion.div>
+                  <motion.h2 {...fadeUp} id="about-heading" className="font-serif text-[clamp(30px,3.5vw,46px)] font-bold leading-[1.18]">
+                    A calm, expressive presence
+                    <span className="mt-3 block font-cormorant text-[clamp(26px,2.9vw,40px)] font-light text-teal">
+                      for castings, campaigns & screen work
+                    </span>
+                  </motion.h2>
+                </div>
 
-              <div className="mt-15 grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16">
-                <div className="space-y-5">
-                  <motion.p {...fadeUp} className="text-[15px] leading-[1.9] font-light text-grey-mid">
+                <motion.div
+                  {...fadeUp}
+                  className="border-grey-light lg:border-l lg:pl-10 lg:py-1"
+                >
+                  <p className="text-[15px] leading-[1.9] font-light text-grey-mid">
                     Trayaksh brings a warm on-camera manner and natural expressiveness — well suited to
                     story-led scenes, family campaigns, and premium brand work across the UK.
-                  </motion.p>
-                  <motion.p {...fadeUp} className="text-[15px] leading-[1.9] font-light text-grey-mid">
+                  </p>
+                  <p className="mt-5 text-[15px] leading-[1.9] font-light text-grey-mid">
                     All scheduling runs through his guardians, with consent, chaperone cover, and
                     age-appropriate hours agreed before any audition or shoot.
-                  </motion.p>
-                </div>
-
-                <div className="space-y-5">
-                  {aboutHighlights.map(({ Icon, title, text }) => (
-                    <motion.article
-                      key={title}
-                      {...fadeUp}
-                      className="rounded-xl border border-grey-light bg-off-white px-6 py-5 shadow-sm transition-colors hover:border-blue-border"
-                    >
-                      <Icon className="mb-4 size-[22px] text-blue-deep" aria-hidden strokeWidth={1.5} />
-                      <h3 className="text-[16px] font-semibold">{title}</h3>
-                      <p className="mt-3 text-[13px] leading-relaxed text-grey-mid">{text}</p>
-                    </motion.article>
-                  ))}
-                </div>
+                  </p>
+                </motion.div>
               </div>
+
+              <motion.div
+                {...fadeUp}
+                className="mt-12 h-px w-full bg-linear-to-r from-transparent via-grey-light to-transparent"
+                aria-hidden
+              />
+
+              <ul className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">
+                {aboutHighlights.map(({ Icon, title, text }, index) => (
+                  <motion.li
+                    key={title}
+                    {...fadeUp}
+                    transition={{ ...fadeUp.transition, delay: reducedMotion ? 0 : index * 0.08 }}
+                    className="h-full"
+                  >
+                    <article className="flex h-full flex-col rounded-2xl border border-grey-light bg-white p-7 shadow-[0_12px_40px_rgba(15,74,117,0.06)] transition-all hover:-translate-y-1 hover:border-blue-border hover:shadow-[0_16px_48px_rgba(15,74,117,0.1)]">
+                      <span
+                        className={`inline-flex size-12 items-center justify-center rounded-full ${
+                          index === 0
+                            ? 'bg-blue-light text-blue-deep'
+                            : index === 1
+                              ? 'bg-green-light text-green-deep'
+                              : 'bg-teal-light text-teal'
+                        }`}
+                      >
+                        <Icon className="size-5" aria-hidden strokeWidth={1.5} />
+                      </span>
+                      <h3 className="mt-6 font-serif text-[18px] font-bold leading-snug">{title}</h3>
+                      <p className="mt-3 flex-1 text-[13px] leading-[1.75] text-grey-mid">{text}</p>
+                    </article>
+                  </motion.li>
+                ))}
+              </ul>
             </div>
           </section>
 
