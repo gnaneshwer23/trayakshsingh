@@ -14,7 +14,6 @@ import {
   Menu,
   X,
   Camera,
-  Shield,
   Clock,
   ChevronLeft,
   ChevronRight,
@@ -121,7 +120,7 @@ export default function App() {
     { label: 'Age', value: '8 months' },
     { label: 'Based in', value: 'London, UK' },
     { label: 'Seeking', value: 'Model · Film · TV' },
-    { label: 'Status', value: 'Open to castings' },
+    { label: 'Status', value: 'Guardian-led' },
   ];
 
   const bookingSteps = [
@@ -174,25 +173,18 @@ export default function App() {
     {
       Icon: Sparkles,
       title: 'Camera-ready presence',
-      text: 'Natural expressions, steady eye-line, and calm energy that reads on film and in stills.',
+      text: 'Natural expressions and calm energy that read on film and in stills.',
     },
     {
       Icon: HeartHandshake,
       title: 'Guardian-led representation',
-      text: 'All enquiries routed through carers — consent, scheduling, and safeguarding handled upfront.',
+      text: 'Parent contact for consent, scheduling, and safeguarding on every project.',
     },
     {
       Icon: Clapperboard,
       title: 'Set-friendly temperament',
-      text: 'Comfortable with lighting changes, wardrobe swaps, and longer production days when paced well.',
+      text: 'Comfortable with wardrobe changes, lighting, and paced production days.',
     },
-  ];
-
-  const specialtyChips = [
-    { title: 'Expressive range', detail: 'Smiles, curiosity, and gentle reactions suited to story-led work.' },
-    { title: 'Production discipline', detail: 'Settle-in time, breaks, and clear communication with directors.' },
-    { title: 'London & UK travel', detail: 'Metropolitan shoots plus sensible same-day travel across the UK.' },
-    { title: 'Portfolio-ready', detail: 'Digitals, gallery frames, and vitals available for casting submissions.' },
   ];
 
   const lightboxPhoto = lightboxIndex !== null ? galleryPhotos[lightboxIndex] : null;
@@ -433,9 +425,8 @@ export default function App() {
                   transition={{ delay: heroDelayBase + (reducedMotion ? 0 : 0.3), duration: reducedMotion ? 0.05 : 0.6 }}
                   className="mb-11 max-w-[32rem] text-[15px] leading-[1.82] tracking-[0.01em] text-grey-mid"
                 >
-                  A London-based baby talent represented with care — available for modeling castings,
-                  commercials, film and television, and brand campaigns. Guardian-supervised, portfolio-ready,
-                  and comfortable on set.
+                  London-based baby talent for modeling, film, television, and brand work —
+                  guardian-supervised and comfortable on set.
                 </motion.p>
 
                 <motion.div
@@ -510,33 +501,17 @@ export default function App() {
                 </span>
               </motion.h2>
 
-              <div className="mt-15 grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_300px_320px]">
-                <div className="space-y-5 lg:col-span-1">
-                  {[
-                    'Trayaksh is seeking modeling, film, television, and commercial opportunities across the UK. With a warm on-camera manner and natural expressiveness, he is well suited to story-led scenes, family campaigns, and premium brand work.',
-                    'All contact is managed through his guardians — covering consent forms, chaperone arrangements, travel, and age-appropriate scheduling before any audition or shoot day.',
-                    'Casting directors, agencies, and producers can request digitals, full vitals, and additional frames from the gallery. The team responds promptly with availability and logistical clarity.',
-                  ].map((text) => (
-                    <motion.p key={text} {...fadeUp} className="text-[15px] leading-[1.9] font-light text-grey-mid">
-                      {text}
-                    </motion.p>
-                  ))}
+              <div className="mt-15 grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16">
+                <div className="space-y-5">
+                  <motion.p {...fadeUp} className="text-[15px] leading-[1.9] font-light text-grey-mid">
+                    Trayaksh brings a warm on-camera manner and natural expressiveness — well suited to
+                    story-led scenes, family campaigns, and premium brand work across the UK.
+                  </motion.p>
+                  <motion.p {...fadeUp} className="text-[15px] leading-[1.9] font-light text-grey-mid">
+                    All scheduling runs through his guardians, with consent, chaperone cover, and
+                    age-appropriate hours agreed before any audition or shoot.
+                  </motion.p>
                 </div>
-
-                <motion.figure
-                  {...fadeUp}
-                  className="overflow-hidden rounded-2xl border border-grey-light shadow-md lg:row-span-2"
-                >
-                  <img
-                    src="/images/hastings-editorial.png"
-                    alt="Trayaksh laughing on location in a GAP hoodie — suitable for film and modeling castings"
-                    className="aspect-[4/5] w-full object-cover"
-                    loading="lazy"
-                  />
-                  <figcaption className="border-t border-grey-light bg-off-white px-4 py-3 text-[11px] leading-relaxed text-grey-mid">
-                    Location frame · expressive range · guardian-supervised
-                  </figcaption>
-                </motion.figure>
 
                 <div className="space-y-5">
                   {aboutHighlights.map(({ Icon, title, text }) => (
@@ -552,19 +527,6 @@ export default function App() {
                   ))}
                 </div>
               </div>
-
-              <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                {specialtyChips.map((chip) => (
-                  <motion.div
-                    {...fadeUp}
-                    key={chip.title}
-                    className="rounded-lg border border-grey-light bg-white p-6 shadow-[0_10px_40px_rgba(15,74,117,0.07)] transition-transform hover:-translate-y-1"
-                  >
-                    <div className="text-[13px] font-semibold">{chip.title}</div>
-                    <p className="mt-4 text-[12px] leading-relaxed text-grey-mid">{chip.detail}</p>
-                  </motion.div>
-                ))}
-              </div>
             </div>
           </section>
 
@@ -578,8 +540,7 @@ export default function App() {
                 Portfolio & digitals
               </motion.h2>
               <motion.p {...fadeUp} className="mt-4 max-w-[560px] text-[15px] leading-relaxed text-grey-mid">
-                A selection of recent frames for casting review — lifestyle, location, apparel, and family-led scenes.
-                Tap any image to view full size. Additional digitals available on request.
+                Recent frames for casting review. Tap any image to view full size.
               </motion.p>
 
               <motion.div
@@ -629,8 +590,8 @@ export default function App() {
                 Open to the right projects
               </motion.h2>
               <motion.p {...fadeUp} className="mt-4 max-w-[600px] text-[15px] leading-relaxed text-grey-mid">
-                Trayaksh is actively seeking modeling castings, screen work, and brand collaborations.
-                All projects are reviewed for age-appropriateness, guardian consent, and safe working conditions.
+                Modeling, screen work, and brand collaborations — reviewed for age-appropriateness
+                and safe working conditions.
               </motion.p>
 
               <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -682,7 +643,7 @@ export default function App() {
                     Digitals, vitals & full gallery available on request
                   </p>
                   <p className="mt-2 max-w-xl text-[13px] leading-relaxed text-grey-mid">
-                    Email with role brief, dates, and location. Parent/guardian will confirm consent and availability.
+                    Include role brief, dates, and location in your email.
                   </p>
                 </div>
                 <a
@@ -709,10 +670,10 @@ export default function App() {
                 Key details for agencies, casting directors, and production teams. Updated snapshot — confirm current measurements when booking.
               </motion.p>
 
-              <div className="mt-15 grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,560px)_1fr]">
+              <div className="mt-15 max-w-[640px]">
                 <motion.div
-                  initial={{ opacity: reducedMotion ? 1 : 0, x: reducedMotion ? 0 : -28 }}
-                  whileInView={{ opacity: 1, x: 0 }}
+                  initial={{ opacity: reducedMotion ? 1 : 0, y: reducedMotion ? 0 : 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: reducedMotion ? 0.01 : 0.7 }}
                   className="overflow-hidden rounded-xl border border-grey-light"
@@ -746,39 +707,6 @@ export default function App() {
                     </div>
                   ))}
                 </motion.div>
-
-                <motion.ul
-                  initial={{ opacity: reducedMotion ? 1 : 0, x: reducedMotion ? 0 : 28 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: reducedMotion ? 0.01 : 0.7 }}
-                  className="flex flex-col gap-5"
-                  aria-label="Suitable project types"
-                >
-                  {[
-                    { title: 'Modeling & fashion', desc: 'Lookbooks, runway-style reveals, ecommerce, and catalogue.', tone: 'blue' as const, Icon: Camera },
-                    { title: 'Film & television', desc: 'Short-form scenes, family narratives, and background casting.', tone: 'teal' as const, Icon: Film },
-                    { title: 'Commercials & ads', desc: 'TV, streaming, social campaigns, and product storytelling.', tone: 'green' as const, Icon: Video },
-                    { title: 'Safeguarding on set', desc: 'Licensed chaperone, consent forms, breaks, and age-appropriate hours.', tone: 'blue' as const, Icon: Shield },
-                  ].map(({ title, desc, tone, Icon }) => (
-                    <li
-                      key={title}
-                      className={`flex gap-5 rounded-xl border px-7 py-6 transition-all hover:-translate-y-0.5 ${
-                        tone === 'blue'
-                          ? 'border-blue-border bg-blue-box'
-                          : tone === 'green'
-                            ? 'border-green-border bg-green-box'
-                            : 'border-[#94d0dc] bg-teal-light'
-                      }`}
-                    >
-                      <Icon className="mt-0.5 size-5 shrink-0 text-blue-deep" aria-hidden strokeWidth={1.5} />
-                      <div>
-                        <span className="text-[13px] font-semibold">{title}</span>
-                        <p className="mt-3 text-[12px] leading-relaxed font-light text-grey-mid">{desc}</p>
-                      </div>
-                    </li>
-                  ))}
-                </motion.ul>
               </div>
             </div>
           </section>
@@ -792,8 +720,7 @@ export default function App() {
                   Casting directors & producers welcome
                 </h2>
                 <p className="mt-3 max-w-md text-[14px] leading-relaxed text-white/75">
-                  For modeling, film, TV, or commercial briefs — email or call with role details,
-                  dates, and location. Parent/guardian responds within one business day.
+                  Share role details, dates, and location — parent/guardian responds within one business day.
                 </p>
               </div>
               <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
@@ -826,8 +753,7 @@ export default function App() {
                   Email or call
                 </motion.h2>
                 <motion.p {...fadeUp} className="mx-auto mt-6 max-w-[540px] text-[16px] leading-[1.8] font-light text-grey-mid">
-                  For modeling castings, film and TV opportunities, or commercial briefs — reach out directly.
-                  Parent/guardian handles all communication and consent.
+                  Reach out by email or phone. Parent/guardian handles all communication and consent.
                 </motion.p>
               </div>
 
@@ -907,7 +833,6 @@ export default function App() {
             <div className="text-center md:text-left">
               <p className="font-serif text-[18px] font-bold text-white">Trayaksh Singh</p>
               <p className="mt-2 text-[12px] text-white/55">Baby model · Film · TV · London, UK</p>
-              <p className="mt-1 text-[11px] text-white/40">Open to modeling, screen & commercial opportunities</p>
             </div>
             <div className="flex gap-8 text-white">
               <a href="https://www.instagram.com/trayakshtrio" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white/80" aria-label="Instagram">
