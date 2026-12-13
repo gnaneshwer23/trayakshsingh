@@ -2,7 +2,9 @@
 // Stripe redirects buyers to /api/download?session_id={CHECKOUT_SESSION_ID}.
 // Needs the STRIPE_SECRET_KEY environment variable in Vercel: a restricted key
 // with read access to Checkout Sessions and Products is enough.
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
+import { createReadStream } from 'node:fs';
+import { Readable } from 'node:stream';
 import path from 'node:path';
 
 type Printables = Record<string, { title: string; files: string[] }>;
@@ -25,6 +27,8 @@ const FOLDERS: Record<string, string> = {
   story: 'Story Books',
   colour: 'My First Colouring Book',
   learn: 'Baby and Toddler Learning',
+  lh: 'Little Hands Colouring Club',
+  fy: 'TRAYAKSH The First Year',
 };
 
 // A file belongs to a paper size if its name says so; single-version books belong to both.
@@ -155,14 +159,15 @@ export async function GET(request: Request) {
 
   const zip = url.searchParams.get('zip') as Paper | null;
   if (zip === 'a4' || zip === 'letter' || zip === 'all') {
-    const entries = ids.flatMap((id) =>
-      all[id].files
-        .filter((f) => forPaper(f, zip))
+    const entries = ids.flatMap((id) => {
+      const sized = all[id].files.filter((f) => forPaper(f, zip));
+      // Books made in one size only (e.g. US Letter) go into every ZIP.
+      return (sized.length ? sized : all[id].files)
         .map((f) => ({
           name: `${FOLDERS[id.split('-')[0]] ?? 'Printables'}/${f}`,
           file: path.join(ROOT, 'private', 'printables', id, f),
-        })),
-    );
+        }));
+    });
     const label = zip === 'a4' ? ' (A4)' : zip === 'letter' ? ' (US Letter)' : '';
     return new Response(zipStream(entries), {
       headers: {
@@ -178,10 +183,13 @@ export async function GET(request: Request) {
     const [id, n] = wanted.split(':');
     const name = ids.includes(id) ? all[id].files[Number(n)] : undefined;
     if (!name) return fail('That file is not part of this order.', 404);
-    const data = await readFile(path.join(ROOT, 'private', 'printables', id, name));
-    return new Response(data, {
+    // Streamed, so files over Vercel's 4.5 MB response limit still download.
+    const file = path.join(ROOT, 'private', 'printables', id, name);
+    const { size } = await stat(file);
+    return new Response(Readable.toWeb(createReadStream(file)) as ReadableStream, {
       headers: {
         'content-type': 'application/pdf',
+        'content-length': String(size),
         'content-disposition': `attachment; filename="${name.replace(/"/g, '')}"`,
         'cache-control': 'private, no-store',
       },
@@ -216,7 +224,7 @@ export async function GET(request: Request) {
 
   const what = setTitles.length ? `${escape(setTitles.join(' + '))}: ${ids.length} books are` : ids.length > 1 ? `${ids.length} books are` : 'Your printable is';
   return page('Your download', `<h1>Thank you!</h1>
-<p>${what} ready to download. Print at home on A4 or US Letter.</p>${body}
+<p>${what} ready to download. Print at home on A4 or US Letter. For a US Letter file on A4 paper, choose <em>Fit to page</em> in the print settings.</p>${body}
 <p><small>Bookmark this page: the link keeps working. For personal use only.</small></p>
 <p><a href="/books">Back to the bookshelf</a></p>`);
 }

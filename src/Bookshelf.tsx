@@ -8,8 +8,6 @@ const NOTIFY_EMAIL = 'trayakshsinghjadav@gmail.com';
 const PREVIEW_COUNT = 8;
 
 const FORMAT_STYLE: Record<string, string> = {
-  Paperback: 'bg-blue-light text-blue-deep border-blue-border',
-  Kindle: 'bg-teal-light text-teal border-teal/30',
   'Printable PDF': 'bg-green-light text-green-deep border-green-border',
 };
 
@@ -20,7 +18,7 @@ function notifyHref(p: Product) {
 }
 
 function hasLinks(p: Product) {
-  return Boolean(p.links.stripe || p.links.payhip || p.links.amazon || p.links.kindle || p.links.etsy);
+  return Boolean(p.links.stripe || p.links.payhip);
 }
 
 function ProductCard({ p, onOpen }: { p: Product; onOpen: (p: Product) => void }) {
@@ -141,7 +139,7 @@ function BundleSection() {
         Whole series in one download, for much less than buying books one at a time. You get one ZIP file with
         every book, or can download them singly.
       </p>
-      <div className="-mx-6 mt-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 xl:grid-cols-5">
+      <div className="-mx-6 mt-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
         {BUNDLES.map((b) => (
           <div key={b.id} className="w-[78%] shrink-0 snap-start sm:w-auto">
             <BundleCard b={b} />
@@ -173,9 +171,6 @@ function ProductDialog({ p, onClose }: { p: Product; onClose: () => void }) {
       href: printable,
       primary: true,
     },
-    p.links.amazon && { label: 'Paperback on Amazon', href: p.links.amazon, primary: !printable },
-    p.links.kindle && { label: 'Kindle edition', href: p.links.kindle, primary: false },
-    p.links.etsy && { label: 'Printable on Etsy', href: p.links.etsy, primary: false },
   ].filter(Boolean) as { label: string; href: string; primary: boolean }[];
 
   return (
@@ -280,7 +275,7 @@ function ProductDialog({ p, onClose }: { p: Product; onClose: () => void }) {
               </>
             ) : (
               <>
-                <p className="w-full text-[13px] text-grey-mid">Coming soon to Amazon, Kindle and Etsy.</p>
+                <p className="w-full text-[13px] text-grey-mid">Coming soon to the shop.</p>
                 <a
                   href={notifyHref(p)}
                   className="inline-flex items-center gap-2 rounded-[4px] bg-blue-deep px-5 py-3 text-[11px] font-semibold tracking-[0.14em] text-white uppercase transition-all hover:bg-blue-mid"
@@ -343,8 +338,8 @@ export default function Bookshelf() {
           Books made for Trayaksh
         </motion.h2>
         <motion.p {...fadeUp} className="mt-4 max-w-[640px] text-[15px] leading-relaxed text-grey-mid">
-          {total} picture books, colouring books and printables for babies and toddlers, created by his dad,
-          Dr Gnaneshwer Jadav. Printables download instantly after secure checkout; paperbacks and Kindle editions are on their way to Amazon.
+          {total} picture books, colouring books and printables for babies, toddlers and their parents, created by his dad,
+          Dr Gnaneshwer Jadav. Every book is sold here as a PDF download: pay securely with Stripe, download straight away, and print at home as often as you like.
         </motion.p>
 
         {!q && <BundleSection />}
