@@ -9,7 +9,6 @@ import {
   Phone,
   Instagram,
   Youtube,
-  Github,
   Sparkles,
   HeartHandshake,
   Clapperboard,
@@ -28,7 +27,6 @@ import {
   Shield,
 } from 'lucide-react';
 import { GALLERY_PHOTOS, HERO_PHOTO, uniqueByHash } from './gallery-data';
-import Bookshelf from './Bookshelf';
 
 const CONTACT_EMAIL = 'trayakshsinghjadav@gmail.com';
 const CONTACT_PHONE = '+44 7553 886 303';
@@ -119,7 +117,7 @@ export default function App() {
     { label: 'Gallery', href: '#gallery' },
     { label: 'Opportunities', href: '#opportunities' },
     { label: 'Profile', href: '#profile' },
-    { label: 'Books', href: '#books' },
+    { label: 'Books', href: '/books' },
     { label: 'Contact', href: '#contact' },
   ] as const;
 
@@ -881,7 +879,6 @@ export default function App() {
           </section>
 
           {/* Books */}
-          <Bookshelf />
 
           {/* Contact */}
           <section id="contact" aria-labelledby="contact-heading" className="bg-linear-to-b from-grey-xlight/60 via-white to-off-white px-6 py-[100px] md:px-[80px]">
@@ -1028,9 +1025,6 @@ export default function App() {
               </a>
               <a href="mailto:trayakshsinghjadav@gmail.com" className="transition-colors hover:text-white/80" aria-label="Email">
                 <Mail className="size-6" aria-hidden strokeWidth={1.5} />
-              </a>
-              <a href="https://github.com/gnaneshwer23/trayakshsingh" target="_blank" rel="noopener noreferrer" className="text-white/70 transition-colors hover:text-white" aria-label="Portfolio source on GitHub">
-                <Github className="size-6" aria-hidden strokeWidth={1.5} />
               </a>
             </div>
           </div>

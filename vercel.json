@@ -11,6 +11,10 @@
   },
   "rewrites": [
     {
+      "source": "/books",
+      "destination": "/books.html"
+    },
+    {
       "source": "/b/:token",
       "destination": "/booker.html"
     },

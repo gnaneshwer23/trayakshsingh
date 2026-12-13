@@ -81,5 +81,5 @@ export async function GET(request: Request) {
   return page('Your download', `<h1>Thank you!</h1>
 <p>Your printable is ready. Tap to download, then print at home on A4 or US Letter.</p>${links}
 <p><small>Bookmark this page: the link keeps working. For personal use only.</small></p>
-<p><a href="/#books">Back to the bookshelf</a></p>`);
+<p><a href="/books">Back to the bookshelf</a></p>`);
 }

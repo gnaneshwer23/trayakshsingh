@@ -15,6 +15,7 @@ export default defineConfig(({mode}) => {
         input: {
           main: path.resolve(__dirname, 'index.html'),
           booker: path.resolve(__dirname, 'booker.html'),
+          books: path.resolve(__dirname, 'books.html'),
         },
       },
     },

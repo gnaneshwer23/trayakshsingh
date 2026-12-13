@@ -249,7 +249,7 @@ export default function Bookshelf() {
         </motion.h2>
         <motion.p {...fadeUp} className="mt-4 max-w-[640px] text-[15px] leading-relaxed text-grey-mid">
           {total} picture books, colouring books and printables for babies and toddlers, created by his dad,
-          Dr Gnaneshwer Jadav. Paperbacks, Kindle editions and printables are coming soon.
+          Dr Gnaneshwer Jadav. Printables download instantly after secure checkout; paperbacks and Kindle editions are on their way to Amazon.
         </motion.p>
 
         {/* Controls */}
