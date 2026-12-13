@@ -1,12 +1,50 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "buildCommand": "vite build",
+  "buildCommand": "node scripts/profile-build.mjs && vite build",
   "outputDirectory": "dist",
   "installCommand": "npm install",
   "functions": {
     "api/download.ts": {
       "includeFiles": "private/**"
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/b/:token",
+      "destination": "/booker.html"
+    },
+    {
+      "source": "/b/:token/",
+      "destination": "/booker.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/b/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    },
+    {
+      "source": "/booker.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    }
+  ]
 }
