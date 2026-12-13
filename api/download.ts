@@ -11,7 +11,7 @@ const ROOT = process.cwd();
 const SITE = 'Trayaksh Singh Books';
 
 async function printables(): Promise<Printables> {
-  return JSON.parse(await readFile(path.join(ROOT, 'api', '_printables.json'), 'utf8'));
+  return JSON.parse(await readFile(path.join(ROOT, 'private', 'printables.json'), 'utf8'));
 }
 
 function escape(s: string) {

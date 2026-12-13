@@ -6,7 +6,7 @@
   "installCommand": "npm install",
   "functions": {
     "api/download.ts": {
-      "includeFiles": "{private/printables/**,api/_printables.json}"
+      "includeFiles": "private/**"
     }
   }
 }
