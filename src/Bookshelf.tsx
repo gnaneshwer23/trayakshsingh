@@ -19,7 +19,7 @@ function notifyHref(p: Product) {
 }
 
 function hasLinks(p: Product) {
-  return Boolean(p.links.payhip || p.links.amazon || p.links.kindle || p.links.etsy);
+  return Boolean(p.links.stripe || p.links.payhip || p.links.amazon || p.links.kindle || p.links.etsy);
 }
 
 function ProductCard({ p, onOpen }: { p: Product; onOpen: (p: Product) => void }) {
@@ -42,7 +42,7 @@ function ProductCard({ p, onOpen }: { p: Product; onOpen: (p: Product) => void }
         />
         {hasLinks(p) ? (
           <span className="absolute top-2.5 right-2.5 rounded-full bg-green-mid px-2 py-0.5 text-[9px] font-semibold tracking-[0.12em] text-white uppercase shadow-sm">
-            {p.links.payhip && p.price ? `Buy · ${p.price}` : 'Available'}
+            {(p.links.stripe || p.links.payhip) && p.price ? `Buy · ${p.price}` : 'Available'}
           </span>
         ) : (
           <span className="absolute top-2.5 right-2.5 rounded-full bg-white/95 px-2 py-0.5 text-[9px] font-semibold tracking-[0.12em] text-grey-mid uppercase shadow-sm">
@@ -82,13 +82,14 @@ function ProductDialog({ p, onClose }: { p: Product; onClose: () => void }) {
     };
   }, [onClose]);
 
+  const printable = p.links.stripe || p.links.payhip;
   const links = [
-    p.links.payhip && {
+    printable && {
       label: p.price ? `Buy printable · ${p.price}` : 'Buy printable',
-      href: p.links.payhip,
+      href: printable,
       primary: true,
     },
-    p.links.amazon && { label: 'Paperback on Amazon', href: p.links.amazon, primary: !p.links.payhip },
+    p.links.amazon && { label: 'Paperback on Amazon', href: p.links.amazon, primary: !printable },
     p.links.kindle && { label: 'Kindle edition', href: p.links.kindle, primary: false },
     p.links.etsy && { label: 'Printable on Etsy', href: p.links.etsy, primary: false },
   ].filter(Boolean) as { label: string; href: string; primary: boolean }[];
@@ -176,9 +177,9 @@ function ProductDialog({ p, onClose }: { p: Product; onClose: () => void }) {
                     {l.label}
                   </a>
                 ))}
-                {p.links.payhip && (
+                {printable && (
                   <p className="w-full text-[12px] leading-relaxed text-grey-mid">
-                    Secure checkout and instant download by Payhip. Prices include VAT where it applies.
+                    Secure checkout by Stripe, then an instant download. Prices include VAT where it applies.
                   </p>
                 )}
               </>
