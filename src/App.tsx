@@ -1,3 +1,4 @@
+import publicProfile from './generated/public-profile.json';
 import React, { useMemo, useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import {
@@ -122,8 +123,8 @@ export default function App() {
   ] as const;
 
   const stats = [
-    { label: 'Age', value: '8 months' },
-    { label: 'Based in', value: 'London, UK' },
+    { label: 'Age', value: publicProfile.ageBand },
+    { label: 'Based in', value: publicProfile.location },
     { label: 'Seeking', value: 'Model · Film · TV' },
     { label: 'Status', value: 'Guardian-led' },
   ];
@@ -193,10 +194,10 @@ export default function App() {
   ];
 
   const profileSnapshot = [
-    { label: 'Age', value: '8 months' },
-    { label: 'Height', value: '25.7 cm' },
-    { label: 'Weight', value: '7.7 kg' },
-    { label: 'Clothing', value: '6–9 months' },
+    { label: 'Age', value: publicProfile.ageBand },
+    { label: 'Based in', value: 'London' },
+    { label: 'Eyes', value: publicProfile.eyes },
+    { label: 'Walking', value: 'Confidently' },
   ];
 
   const profileGroups = [
@@ -205,30 +206,24 @@ export default function App() {
       Icon: User,
       tone: 'blue' as const,
       rows: [
-        { k: 'Full name', v: 'Trayaksh Singh' },
-        { k: 'Date of birth', v: '24 Sep 2025' },
-        { k: 'Age', v: '8 months' },
+        { k: 'Name', v: publicProfile.displayName },
+        { k: 'Age', v: publicProfile.ageBand },
       ],
     },
     {
-      title: 'Physical',
+      title: 'Look',
       Icon: Sparkles,
       tone: 'teal' as const,
       rows: [
-        { k: 'Height', v: '25.7 cm' },
-        { k: 'Weight', v: '7.7 kg' },
-        { k: 'Eye colour', v: 'Brown', swatch: '#6b4423' },
-        { k: 'Hair', v: 'Brown / black', swatch: '#2c1810' },
+        { k: 'Eye colour', v: publicProfile.eyes, swatch: '#6b4423' },
+        { k: 'Hair', v: publicProfile.hair, swatch: '#2c1810' },
       ],
     },
     {
-      title: 'Wardrobe',
+      title: 'Skills & temperament',
       Icon: Camera,
       tone: 'green' as const,
-      rows: [
-        { k: 'Clothing size', v: '6–9 months' },
-        { k: 'Shoe size', v: 'UK 1–2' },
-      ],
+      rows: publicProfile.skills.map((s) => ({ k: s, v: '✓' })),
     },
     {
       title: 'Production',
@@ -780,7 +775,7 @@ export default function App() {
                 </div>
                 <motion.p {...fadeUp} className="border-grey-light text-[15px] leading-[1.85] text-grey-mid lg:border-l lg:pl-10 lg:py-1">
                   Snapshot for agencies, casting directors, and production teams.
-                  Confirm current measurements when booking — full digitals available via email.
+                  Current sizes, measurements and dated monthly digitals are shared through a private booker link.
                 </motion.p>
               </div>
 
@@ -861,17 +856,17 @@ export default function App() {
                 <div>
                   <p className="text-[10px] font-bold tracking-[0.2em] text-green-deep uppercase">Need more?</p>
                   <p className="mt-2 font-serif text-lg font-bold text-blue-deep">
-                    Request digitals, full gallery & updated measurements
+                    Request the private booker link
                   </p>
                   <p className="mt-2 max-w-xl text-[13px] leading-relaxed text-grey-mid">
-                    Email with your project brief — parent/guardian will confirm availability and share materials.
+                    Agencies and casting teams get current measurements, monthly digitals, a comp card PDF and the licence pack. Email with your agency or project and we'll send the link.
                   </p>
                 </div>
                 <a
                   href={CONTACT_MAIL_HREF}
                   className="inline-flex shrink-0 items-center gap-2 rounded-[4px] bg-blue-deep px-6 py-3 text-[11px] font-semibold tracking-[0.14em] text-white uppercase transition-all hover:bg-blue-mid"
                 >
-                  Email casting pack
+                  Request booker link
                   <Mail className="size-3.5" aria-hidden />
                 </a>
               </motion.div>

@@ -1,0 +1,51 @@
+{
+  "_readme": "Single source of truth for the talent profile. Update the 'measurements' block monthly (set measuredOn to the day you measured). Public page only ever sees the 'public' fields; everything else goes to the private booker page and the comp card.",
+  "bookerToken": "5ipch006naqa",
+  "firstName": "Trayaksh",
+  "displayName": "Trayaksh Singh",
+  "birthDate": "2025-09-24",
+  "location": "London, UK",
+  "public": {
+    "seeking": "Model · Film · TV",
+    "status": "Guardian-led"
+  },
+  "looks": {
+    "eyes": "Brown",
+    "hair": "Dark brown / black, thick",
+    "heritage": "South Asian",
+    "languages": "English · Hindi (household)"
+  },
+  "measurements": {
+    "measuredOn": null,
+    "heightCm": null,
+    "weightKg": null,
+    "clothing": null,
+    "shoeUk": null
+  },
+  "skills": [
+    "Walks and runs confidently (independent walking since 9 months)",
+    "Comfortable in water (weekly swimming since 6 months)",
+    "Settles quickly with new people",
+    "Calm in busy, noisy settings",
+    "No known food allergies",
+    "Passport held; has travelled internationally"
+  ],
+  "work": {
+    "permit": "UK citizen",
+    "travel": "UK · select EU corridors",
+    "chaperone": "Always a parent",
+    "licence": "Child performance licence: birth certificate and recent photos supplied same day on request",
+    "response": "Replies within 2 hours on weekdays",
+    "usage": "Usage, fees and buyouts agreed in writing before the shoot"
+  },
+  "contact": {
+    "email": "trayakshsinghjadav@gmail.com",
+    "phone": "07553 886303"
+  },
+  "compCard": {
+    "hero": "bed-smile-grey-hoodie.png",
+    "grid": ["tummy-time.png", "playpen-peekaboo.png", "adidas-portrait-indoor.png", "home-lifestyle.png"],
+    "photoSetLabel": "Interim photo set: fresh monthly digitals to follow"
+  },
+  "digitals": []
+}
