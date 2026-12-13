@@ -19,7 +19,7 @@ function notifyHref(p: Product) {
 }
 
 function hasLinks(p: Product) {
-  return Boolean(p.links.amazon || p.links.kindle || p.links.etsy);
+  return Boolean(p.links.payhip || p.links.amazon || p.links.kindle || p.links.etsy);
 }
 
 function ProductCard({ p, onOpen }: { p: Product; onOpen: (p: Product) => void }) {
@@ -40,7 +40,11 @@ function ProductCard({ p, onOpen }: { p: Product; onOpen: (p: Product) => void }
           decoding="async"
           className="max-h-full max-w-full rounded-[3px] object-contain shadow-md transition-transform duration-500 group-hover:scale-[1.03]"
         />
-        {!hasLinks(p) && (
+        {hasLinks(p) ? (
+          <span className="absolute top-2.5 right-2.5 rounded-full bg-green-mid px-2 py-0.5 text-[9px] font-semibold tracking-[0.12em] text-white uppercase shadow-sm">
+            {p.links.payhip && p.price ? `Buy · ${p.price}` : 'Available'}
+          </span>
+        ) : (
           <span className="absolute top-2.5 right-2.5 rounded-full bg-white/95 px-2 py-0.5 text-[9px] font-semibold tracking-[0.12em] text-grey-mid uppercase shadow-sm">
             Coming soon
           </span>
@@ -79,10 +83,15 @@ function ProductDialog({ p, onClose }: { p: Product; onClose: () => void }) {
   }, [onClose]);
 
   const links = [
-    p.links.amazon && { label: 'Paperback on Amazon', href: p.links.amazon },
-    p.links.kindle && { label: 'Kindle edition', href: p.links.kindle },
-    p.links.etsy && { label: 'Printable on Etsy', href: p.links.etsy },
-  ].filter(Boolean) as { label: string; href: string }[];
+    p.links.payhip && {
+      label: p.price ? `Buy printable · ${p.price}` : 'Buy printable',
+      href: p.links.payhip,
+      primary: true,
+    },
+    p.links.amazon && { label: 'Paperback on Amazon', href: p.links.amazon, primary: !p.links.payhip },
+    p.links.kindle && { label: 'Kindle edition', href: p.links.kindle, primary: false },
+    p.links.etsy && { label: 'Printable on Etsy', href: p.links.etsy, primary: false },
+  ].filter(Boolean) as { label: string; href: string; primary: boolean }[];
 
   return (
     <motion.div
@@ -150,18 +159,29 @@ function ProductDialog({ p, onClose }: { p: Product; onClose: () => void }) {
           </div>
           <div className="mt-6 flex flex-wrap gap-2.5 md:mt-auto md:pt-6">
             {links.length > 0 ? (
-              links.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-[4px] bg-blue-deep px-5 py-3 text-[11px] font-semibold tracking-[0.14em] text-white uppercase transition-all hover:bg-blue-mid"
-                >
-                  <ShoppingBag className="size-3.5" aria-hidden />
-                  {l.label}
-                </a>
-              ))
+              <>
+                {links.map((l) => (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={
+                      l.primary
+                        ? 'inline-flex items-center gap-2 rounded-[4px] bg-blue-deep px-5 py-3 text-[11px] font-semibold tracking-[0.14em] text-white uppercase transition-all hover:bg-blue-mid'
+                        : 'inline-flex items-center gap-2 rounded-[4px] border border-blue-border bg-white px-5 py-3 text-[11px] font-semibold tracking-[0.14em] text-blue-deep uppercase transition-colors hover:bg-blue-light'
+                    }
+                  >
+                    <ShoppingBag className="size-3.5" aria-hidden />
+                    {l.label}
+                  </a>
+                ))}
+                {p.links.payhip && (
+                  <p className="w-full text-[12px] leading-relaxed text-grey-mid">
+                    Secure checkout and instant download by Payhip. Prices include VAT where it applies.
+                  </p>
+                )}
+              </>
             ) : (
               <>
                 <p className="w-full text-[13px] text-grey-mid">Coming soon to Amazon, Kindle and Etsy.</p>
