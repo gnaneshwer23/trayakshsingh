@@ -68,7 +68,20 @@ export default function App() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  const galleryPhotos = useMemo(() => uniqueByHash(GALLERY_PHOTOS), []);
+  const allGalleryPhotos = useMemo(() => uniqueByHash(GALLERY_PHOTOS), []);
+  const [ageFilter, setAgeFilter] = useState<'all' | 'undated' | number>('all');
+  const ageGroups = useMemo(() => {
+    const months = Array.from(new Set<number>(allGalleryPhotos.flatMap((p) => (p.ageMonths === null ? [] : [p.ageMonths])))).sort((a, b) => b - a);
+    const undated = allGalleryPhotos.filter((p) => p.ageMonths === null).length;
+    return { months, undated };
+  }, [allGalleryPhotos]);
+  const galleryPhotos = useMemo(
+    () =>
+      ageFilter === 'all'
+        ? allGalleryPhotos
+        : allGalleryPhotos.filter((p) => (ageFilter === 'undated' ? p.ageMonths === null : p.ageMonths === ageFilter)),
+    [allGalleryPhotos, ageFilter],
+  );
 
   const closeLightbox = useCallback(() => setLightboxIndex(null), []);
 
@@ -647,12 +660,41 @@ export default function App() {
                 Portfolio & digitals
               </motion.h2>
               <motion.p {...fadeUp} className="mt-4 max-w-[560px] text-[15px] leading-relaxed text-grey-mid">
-                Recent frames for casting review. Tap any image to view full size.
+                Frames grouped by his age when they were taken. Tap any image to view full size; current digitals are on the booker page.
               </motion.p>
+
+              <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter photos by age">
+                {[
+                  { key: 'all' as const, label: 'All', count: allGalleryPhotos.length },
+                  ...ageGroups.months.map((m) => ({
+                    key: m,
+                    label: `${m} months`,
+                    count: allGalleryPhotos.filter((p) => p.ageMonths === m).length,
+                  })),
+                  ...(ageGroups.undated ? [{ key: 'undated' as const, label: 'Undated', count: ageGroups.undated }] : []),
+                ].map(({ key, label, count }) => (
+                  <button
+                    key={String(key)}
+                    type="button"
+                    aria-pressed={ageFilter === key}
+                    onClick={() => {
+                      setAgeFilter(key);
+                      setLightboxIndex(null);
+                    }}
+                    className={`rounded-full border px-4 py-2 text-[12px] font-semibold transition-colors ${
+                      ageFilter === key
+                        ? 'border-blue-deep bg-blue-deep text-white'
+                        : 'border-grey-light bg-white text-grey-mid hover:border-blue-border hover:text-blue-deep'
+                    }`}
+                  >
+                    {label} <span className="opacity-60">{count}</span>
+                  </button>
+                ))}
+              </div>
 
               <motion.div
                 layout
-                className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 auto-rows-fr"
+                className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 auto-rows-fr"
               >
                 <AnimatePresence mode="popLayout">
                   {galleryPhotos.map((photo, i) => (
@@ -669,6 +711,11 @@ export default function App() {
                       aria-label={`View ${photo.title}`}
                     >
                       <div className="relative aspect-[4/5] w-full overflow-hidden">
+                        {photo.ageMonths !== null && (
+                          <span className="absolute top-2.5 left-2.5 z-10 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-semibold text-blue-deep shadow-sm">
+                            {photo.ageMonths} mo
+                          </span>
+                        )}
                         <img
                           src={photo.src}
                           srcSet={srcSet(photo.src)}
