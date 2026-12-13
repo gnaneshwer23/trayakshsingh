@@ -326,15 +326,33 @@
   "colour-51": {
     "stripe": "https://buy.stripe.com/4gM9AM5xG8Vdf506dKb7y1L"
   },
-  "lh-1": {},
-  "lh-2": {},
-  "lh-5": {},
-  "lh-6": {},
-  "lh-7": {},
-  "lh-8": {},
-  "lh-9": {},
-  "lh-10": {},
-  "learn-hello-baby": {},
+  "lh-1": {
+    "stripe": "https://buy.stripe.com/5kQ7sE2lu1sLe0Wby4b7y1X"
+  },
+  "lh-2": {
+    "stripe": "https://buy.stripe.com/8x28wI2luefx3mi8lSb7y1Y"
+  },
+  "lh-5": {
+    "stripe": "https://buy.stripe.com/00w6oA0dm2wP9KG0Tqb7y1Z"
+  },
+  "lh-6": {
+    "stripe": "https://buy.stripe.com/5kQcMY7FO4EX1ea1Xub7y20"
+  },
+  "lh-7": {
+    "stripe": "https://buy.stripe.com/5kQbIU5xGfjB6yucC8b7y21"
+  },
+  "lh-8": {
+    "stripe": "https://buy.stripe.com/7sY8wI9NW4EX6yu8lSb7y22"
+  },
+  "lh-9": {
+    "stripe": "https://buy.stripe.com/3cIbIU8JS0oH4qm7hOb7y23"
+  },
+  "lh-10": {
+    "stripe": "https://buy.stripe.com/3cI5kw1hq3AT2ie59Gb7y24"
+  },
+  "learn-hello-baby": {
+    "stripe": "https://buy.stripe.com/00w4gsaS04EXg946dKb7y25"
+  },
   "learn-high-contrast-cards": {
     "stripe": "https://buy.stripe.com/5kQ4gs2ludbte0W6dKb7y1M"
   },

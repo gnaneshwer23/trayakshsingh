@@ -752,5 +752,59 @@
       "TRAYAKSH Book Three - The Parents Toolkit - A4.pdf",
       "TRAYAKSH Book Three - The Parents Toolkit - US Letter.pdf"
     ]
+  },
+  "lh-1": {
+    "title": "Capybara Café Club",
+    "files": [
+      "Capybara Cafe Club - Printable US Letter.pdf"
+    ]
+  },
+  "lh-2": {
+    "title": "Axolotl Ocean Friends",
+    "files": [
+      "Axolotl Ocean Friends - Printable US Letter.pdf"
+    ]
+  },
+  "lh-5": {
+    "title": "Little Bear Adventure Club",
+    "files": [
+      "Little Bear Adventure Club - Printable US Letter.pdf"
+    ]
+  },
+  "lh-6": {
+    "title": "Cosy Animal Nooks",
+    "files": [
+      "Cosy Animal Nooks - Printable US Letter.pdf"
+    ]
+  },
+  "lh-7": {
+    "title": "Little Space Explorers",
+    "files": [
+      "Little Space Explorers - Printable US Letter.pdf"
+    ]
+  },
+  "lh-8": {
+    "title": "Dino Discovery Days",
+    "files": [
+      "Dino Discovery Days - Printable US Letter.pdf"
+    ]
+  },
+  "lh-9": {
+    "title": "Tiny Town Adventures",
+    "files": [
+      "Tiny Town Adventures - Printable US Letter.pdf"
+    ]
+  },
+  "lh-10": {
+    "title": "Undersea Wonders",
+    "files": [
+      "Undersea Wonders - Printable US Letter.pdf"
+    ]
+  },
+  "learn-hello-baby": {
+    "title": "Hello Baby!",
+    "files": [
+      "Hello Baby - Printable.pdf"
+    ]
   }
 }

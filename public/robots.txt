@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /b/
+Disallow: /api/
+Sitemap: https://trayakshsingh-4zq7.vercel.app/sitemap.xml

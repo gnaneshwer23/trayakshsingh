@@ -237,7 +237,29 @@
       "colour-51",
       "learn-high-contrast-cards",
       "learn-busy-book",
-      "learn-first-words"
+      "learn-first-words",
+      "lh-1",
+      "lh-2",
+      "lh-5",
+      "lh-6",
+      "lh-7",
+      "lh-8",
+      "lh-9",
+      "lh-10",
+      "learn-hello-baby"
+    ]
+  },
+  "bundle-little-hands": {
+    "title": "Little Hands Colouring Club: complete set",
+    "includes": [
+      "lh-1",
+      "lh-2",
+      "lh-5",
+      "lh-6",
+      "lh-7",
+      "lh-8",
+      "lh-9",
+      "lh-10"
     ]
   }
 }
