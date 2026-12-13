@@ -557,7 +557,7 @@ export default function App() {
                     srcSet={srcSet(HERO_PHOTO.src)}
                     sizes="(max-width: 1024px) 100vw, 45vw"
                     alt={HERO_PHOTO.alt}
-                    className="absolute inset-0 h-full w-full object-cover object-[center_20%]"
+                    className="absolute inset-0 h-full w-full object-cover object-[center_30%]"
                     loading="eager"
                     fetchPriority="high"
                     decoding="async"

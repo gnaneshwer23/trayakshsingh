@@ -13,18 +13,28 @@ export type GalleryPhoto = {
 };
 
 export const HERO_PHOTO: GalleryPhoto = {
-  id: 'eight-months',
-  ageMonths: 8,
-  dateSource: 'inferred',
-  hash: 'eb2fc3c03fcf7dda19201f118a0df39a',
-  src: '/images/eight-months.png',
-  title: 'Eight-month studio set',
-  alt: 'Trayaksh celebrating eight months with a styled milestone cake and soft studio lighting',
-  blurb: 'Styled milestone portrait with props and warm natural light.',
+  id: 'seaside-with-mum',
+  ageMonths: null,
+  dateSource: null,
+  hash: 'c237ee103ff749afdf4c3a3458a4968a',
+  src: '/images/seaside-with-mum.jpg',
+  title: 'By the sea with Mum',
+  alt: 'Trayaksh smiling in his mum\'s arms on a sunny clifftop by the sea, wearing a navy hoodie',
+  blurb: 'Natural light, relaxed and smiling with family.',
 };
 
 /** Curated gallery: unbranded clothing first (what casting wants to see), branded lifestyle frames after. */
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
+  {
+    id: 'eight-months',
+    ageMonths: 8,
+    dateSource: 'inferred',
+    hash: 'eb2fc3c03fcf7dda19201f118a0df39a',
+    src: '/images/eight-months.png',
+    title: 'Eight-month studio set',
+    alt: 'Trayaksh celebrating eight months with a styled milestone cake and soft studio lighting',
+    blurb: 'Styled milestone portrait with props and warm natural light.',
+  },
   {
     id: 'walk-cream-fleece',
     ageMonths: 13,
