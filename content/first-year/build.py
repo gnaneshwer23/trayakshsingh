@@ -421,7 +421,7 @@ def build(slug, size):
             '<li><strong>Book Two: The First Year.</strong> Birth to first steps: feeding, skin, movement, travel, swimming and nursery.</li>'
             '<li><strong>Book Three: The Parent’s Toolkit.</strong> The stage-by-stage guide plus printable trackers and journal pages.</li>'
             '<li><strong>The Complete Edition.</strong> All three in one volume.</li></ul>'
-            '<p>Picture books, story books and colouring books made for Trayaksh are available at trayakshsingh-4zq7.vercel.app/books</p></div>')
+            '<p>Picture books, story books and colouring books made for Trayaksh are available at <span style="white-space:nowrap;hyphens:none">www.trayakshsingh.co.uk/books</span></p></div>')
 
     toc_items = []
     for kind, title, label, aid in doc.toc:

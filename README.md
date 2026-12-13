@@ -2,7 +2,7 @@
 
 Casting portfolio for **Trayaksh Singh**, a London-based baby model open to modeling, film, television, and commercial work.
 
-**Live site:** https://trayakshsingh-4zq7.vercel.app
+**Live site:** https://www.trayakshsingh.co.uk
 
 ## Sections
 
