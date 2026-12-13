@@ -11,6 +11,7 @@ Casting portfolio for **Trayaksh Singh**, a London-based baby model open to mode
 - **Gallery** — portfolio & digitals (16 curated frames)
 - **Opportunities** — modeling, film/TV, commercials, and related work
 - **Profile** — casting sheet with vitals
+- **Books** — 121 books and printables by Dr Gnaneshwer Jadav, grouped into 5 categories, with search and a detail view (`src/Bookshelf.tsx`, data in `src/books-data.ts`). Add store links to each product's `links` field when listings go live.
 - **Contact** — email and phone (parent/guardian)
 
 ## Stack
