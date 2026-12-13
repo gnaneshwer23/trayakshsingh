@@ -9,7 +9,7 @@
     "start": "node dist/server.cjs",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "profile": "node scripts/profile-build.mjs"
+    "profile": "node scripts/images-build.mjs && node scripts/profile-build.mjs"
   },
   "dependencies": {
     "@google/genai": "^1.29.0",

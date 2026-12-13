@@ -1,3 +1,4 @@
+import { srcSet } from './img';
 import publicProfile from './generated/public-profile.json';
 import React, { useMemo, useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
@@ -360,6 +361,8 @@ export default function App() {
             >
               <img
                 src={lightboxPhoto.src}
+                srcSet={srcSet(lightboxPhoto.src)}
+                sizes="(max-width: 768px) 100vw, 80vw"
                 alt={lightboxPhoto.alt}
                 className="max-h-[75vh] w-full object-contain bg-black"
               />
@@ -540,6 +543,8 @@ export default function App() {
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-grey-xlight shadow-[0_28px_70px_rgba(14,77,122,0.14)] ring-1 ring-grey-light/95 ring-offset-4 ring-offset-white">
                   <img
                     src={HERO_PHOTO.src}
+                    srcSet={srcSet(HERO_PHOTO.src)}
+                    sizes="(max-width: 1024px) 100vw, 45vw"
                     alt={HERO_PHOTO.alt}
                     className="absolute inset-0 h-full w-full object-cover object-[center_20%]"
                     loading="eager"
@@ -668,6 +673,8 @@ export default function App() {
                       <div className="relative aspect-[4/5] w-full overflow-hidden">
                         <img
                           src={photo.src}
+                          srcSet={srcSet(photo.src)}
+                          sizes="(max-width: 768px) 50vw, 25vw"
                           alt={photo.alt}
                           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                           loading="lazy"

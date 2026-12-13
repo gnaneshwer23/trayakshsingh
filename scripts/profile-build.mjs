@@ -3,7 +3,8 @@
 //   public/b/<token>/data.json          -> full booker data (private link, never linked publicly)
 //   public/b/<token>/comp-card.pdf      -> A5 two-page comp card, always in sync with the data
 // Runs before every build (see vercel.json) and with `npm run profile`.
-import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, rm, readdir, copyFile } from 'node:fs/promises';
+import sharp from 'sharp';
 import path from 'node:path';
 import { PDFDocument, StandardFonts, rgb, pushGraphicsState, popGraphicsState, rectangle, clip, endPath } from 'pdf-lib';
 
@@ -88,8 +89,42 @@ await writeFile(path.join(ROOT, 'src/generated/public-profile.json'), JSON.strin
 const outDir = path.join(ROOT, 'public/b', p.bookerToken);
 await rm(path.join(ROOT, 'public/b'), { recursive: true, force: true });
 await mkdir(outDir, { recursive: true });
+
+// ---- monthly digitals: data/digitals/YYYY-MM/<shot>.<jpg|png|heic|mp4> ----
+// Photos are resized to WebP with all metadata (incl. GPS) removed.
+// Videos are copied as-is: export them with location off, or have them cleaned first.
+const SHOT_ORDER = ['smile', 'closeup', 'neutral', 'full', 'profile', 'back', 'walk'];
+const shotRank = (f) => {
+  const i = SHOT_ORDER.findIndex((k) => f.toLowerCase().includes(k));
+  return i === -1 ? 99 : i;
+};
+const digitals = [];
+const digRoot = path.join(ROOT, 'data/digitals');
+const digitalMonths = (await readdir(digRoot).catch(() => [])).filter((d) => /^\d{4}-\d{2}$/.test(d)).sort().reverse();
+for (const month of digitalMonths) {
+  const files = (await readdir(path.join(digRoot, month))).filter((f) => !f.startsWith('.')).sort((a, b) => shotRank(a) - shotRank(b) || a.localeCompare(b));
+  const out = path.join(outDir, 'digitals', month);
+  await mkdir(out, { recursive: true });
+  const set = { month, photos: [], videos: [] };
+  for (const f of files) {
+    const base = f.replace(/\.[^.]+$/, '');
+    if (/\.(jpe?g|png|heic|heif|webp)$/i.test(f)) {
+      await sharp(path.join(digRoot, month, f)).rotate().resize({ width: 1600, height: 1600, fit: 'inside', withoutEnlargement: true }).webp({ quality: 82 }).toFile(path.join(out, `${base}.webp`));
+      set.photos.push(`digitals/${month}/${base}.webp`);
+    } else if (/\.mp4$/i.test(f)) {
+      await copyFile(path.join(digRoot, month, f), path.join(out, f));
+      set.videos.push(`digitals/${month}/${f}`);
+      console.warn(`digitals: copied video ${month}/${f} unchanged; make sure it was exported with location off`);
+    }
+  }
+  if (set.photos.length || set.videos.length) digitals.push(set);
+}
+const todayIso = today.toISOString().slice(0, 10);
+const upcomingUnavailable = (p.unavailable ?? []).filter((u) => (u.to ?? u.from) >= todayIso);
 const booker = {
   ...p,
+  digitals,
+  unavailable: upcomingUnavailable,
   measurements: m,
   estimated,
   estimateSource: anyEstimated ? 'Age-average estimate (WHO growth standards, boys median; UK retail sizing)' : null,

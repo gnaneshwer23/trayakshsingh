@@ -1,5 +1,5 @@
 {
-  "_readme": "Single source of truth for the talent profile. Update the 'measurements' block monthly (set measuredOn to the day you measured). Public page only ever sees the 'public' fields; everything else goes to the private booker page and the comp card.",
+  "_readme": "Single source of truth for the talent profile. Monthly: put measurements here (set measuredOn), and drop that month's digitals into data/digitals/YYYY-MM/. Add dates he can't work to 'unavailable' as {\"from\": \"2027-01-02\", \"to\": \"2027-01-09\", \"note\": \"Away\"}. See UPDATING.md.",
   "bookerToken": "5ipch006naqa",
   "firstName": "Trayaksh",
   "displayName": "Trayaksh Singh",
@@ -44,8 +44,13 @@
   },
   "compCard": {
     "hero": "bed-smile-grey-hoodie.png",
-    "grid": ["tummy-time.png", "playpen-peekaboo.png", "adidas-portrait-indoor.png", "home-lifestyle.png"],
+    "grid": [
+      "tummy-time.png",
+      "playpen-peekaboo.png",
+      "adidas-portrait-indoor.png",
+      "home-lifestyle.png"
+    ],
     "photoSetLabel": "Interim photo set: fresh monthly digitals to follow"
   },
-  "digitals": []
+  "unavailable": []
 }
