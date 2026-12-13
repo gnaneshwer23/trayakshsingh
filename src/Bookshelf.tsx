@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
-import { BookOpen, Search, X, ShoppingBag, Bell, ChevronDown } from 'lucide-react';
+import { BookOpen, Search, X, ShoppingBag, Bell, ChevronDown, Package } from 'lucide-react';
 import { CATEGORIES, PRODUCTS, type CategoryId, type Product } from './books-data';
+import { BUNDLES, gbp, saving, setFor, type Bundle } from './bundles';
 
 const NOTIFY_EMAIL = 'trayakshsinghjadav@gmail.com';
 const PREVIEW_COUNT = 8;
@@ -69,6 +70,86 @@ function ProductCard({ p, onOpen }: { p: Product; onOpen: (p: Product) => void }
   );
 }
 
+const COVER_BY_ID = new Map(PRODUCTS.map((p) => [p.id, p]));
+
+function BundleCard({ b }: { b: Bundle }) {
+  const covers = b.covers.map((id) => COVER_BY_ID.get(id)).filter(Boolean) as Product[];
+  const best = b.id === 'bundle-everything';
+  return (
+    <div
+      className={`relative flex h-full flex-col overflow-hidden rounded-xl border bg-white shadow-sm ${
+        best ? 'border-blue-deep ring-2 ring-blue-deep/15' : 'border-grey-light'
+      }`}
+    >
+      {best && (
+        <span className="absolute top-3 left-3 z-10 rounded-full bg-blue-deep px-2.5 py-0.5 text-[9px] font-semibold tracking-[0.14em] text-white uppercase">
+          Best value
+        </span>
+      )}
+      <span className="absolute top-3 right-3 z-10 rounded-full bg-green-mid px-2.5 py-0.5 text-[9px] font-semibold tracking-[0.14em] text-white uppercase">
+        Save {saving(b)}%
+      </span>
+      <div className="relative flex h-[150px] items-end justify-center bg-grey-xlight pt-8" aria-hidden>
+        {covers.map((p, i) => (
+          <img
+            key={p.id}
+            src={p.cover}
+            alt=""
+            width={p.w}
+            height={p.h}
+            loading="lazy"
+            decoding="async"
+            className="-mx-3 h-[110px] w-auto rounded-[3px] object-contain shadow-md"
+            style={{ transform: `rotate(${(i - 1) * 7}deg) translateY(${i === 1 ? -6 : 4}px)`, zIndex: i === 1 ? 2 : 1 }}
+          />
+        ))}
+      </div>
+      <div className="flex flex-1 flex-col gap-2 p-4">
+        <p className="text-[9.5px] font-semibold tracking-[0.16em] text-teal uppercase">{b.count} printable books</p>
+        <h4 className="font-serif text-[16px] leading-snug font-bold text-black">{b.name}</h4>
+        <p className="text-[12.5px] leading-snug text-grey-mid">{b.blurb}</p>
+        <p className="mt-auto pt-2">
+          <span className="font-serif text-[22px] font-bold text-blue-deep">{gbp(b.price)}</span>{' '}
+          <span className="text-[12px] text-grey-mid">
+            <s>{gbp(b.value)}</s> bought separately
+          </span>
+        </p>
+        <a
+          href={b.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 rounded-[4px] bg-blue-deep px-4 py-3 text-[11px] font-semibold tracking-[0.14em] text-white uppercase transition-all hover:bg-blue-mid"
+        >
+          <ShoppingBag className="size-3.5" aria-hidden />
+          Buy the set · {gbp(b.price)}
+        </a>
+      </div>
+    </div>
+  );
+}
+
+function BundleSection() {
+  return (
+    <div className="mt-10" aria-labelledby="sets-heading">
+      <h3 id="sets-heading" className="flex items-center gap-2 font-serif text-[22px] font-bold text-blue-deep">
+        <Package className="size-5 text-teal" aria-hidden />
+        Complete sets
+      </h3>
+      <p className="mt-1 max-w-[680px] text-[13px] leading-relaxed text-grey-mid">
+        Whole series in one download, for much less than buying books one at a time. You get one ZIP file with
+        every book, or can download them singly.
+      </p>
+      <div className="-mx-6 mt-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
+        {BUNDLES.map((b) => (
+          <div key={b.id} className="w-[78%] shrink-0 snap-start sm:w-auto">
+            <BundleCard b={b} />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function ProductDialog({ p, onClose }: { p: Product; onClose: () => void }) {
   const reduced = useReducedMotion();
   useEffect(() => {
@@ -83,6 +164,7 @@ function ProductDialog({ p, onClose }: { p: Product; onClose: () => void }) {
   }, [onClose]);
 
   const printable = p.links.stripe || p.links.payhip;
+  const set = setFor(p.id);
   const links = [
     printable && {
       label: p.price ? `Buy printable · ${p.price}` : 'Buy printable',
@@ -182,6 +264,17 @@ function ProductDialog({ p, onClose }: { p: Product; onClose: () => void }) {
                     Secure checkout by Stripe, then an instant download. Prices include VAT where it applies.
                   </p>
                 )}
+                {printable && set && (
+                  <a
+                    href={set.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full rounded-lg border border-green-border bg-green-light px-4 py-3 text-[13px] leading-snug text-green-deep transition-colors hover:bg-green-light/60"
+                  >
+                    <strong>Or get all {set.count} in the series for {gbp(set.price)}</strong>, saving {saving(set)}% on
+                    buying them one by one →
+                  </a>
+                )}
               </>
             ) : (
               <>
@@ -252,8 +345,10 @@ export default function Bookshelf() {
           Dr Gnaneshwer Jadav. Printables download instantly after secure checkout; paperbacks and Kindle editions are on their way to Amazon.
         </motion.p>
 
+        {!q && <BundleSection />}
+
         {/* Controls */}
-        <div className="mt-10 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-14 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div role="group" aria-label="Filter by category" className="flex flex-wrap gap-2">
             {[{ id: 'all' as const, name: 'All' }, ...CATEGORIES].map((c) => {
               const count = c.id === 'all' ? total : PRODUCTS.filter((p) => p.category === c.id).length;
