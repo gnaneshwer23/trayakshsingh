@@ -8,8 +8,14 @@ Do this on the same date each month, ideally the 24th (his birthday date).
 - Clothing: the size that fits now, as the label says (e.g. "12–18 months").
 - Shoe: UK size from a shop measure.
 
-Put them in `data/profile.json` under `measurements`, and set `measuredOn` to today (YYYY-MM-DD).
-Any value left `null` is shown to agents as an age-average estimate, marked (est.).
+Add a new entry at the end of `measurementLog` in `data/profile.json` (keep the old ones: they become his size history):
+
+```json
+{"measuredOn": "2027-01-24", "heightCm": 81, "weightKg": 10.6, "clothing": "12–18 months", "shoeUk": "4"}
+```
+
+The newest entry is shown as current. Any value left out is shown to agents as an age-average estimate, marked (est.).
+Once a real height is logged, the booker page's shoot-date planner projects his size along his own growth curve.
 
 ## 2. Digitals (10 min)
 Plain light wall, daylight, plain fitted clothes with no logos, no hat, clean face. No filters.

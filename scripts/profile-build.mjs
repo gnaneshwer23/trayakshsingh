@@ -30,20 +30,24 @@ function ageBand(months) {
 }
 // WHO Child Growth Standards, boys, median length/height (cm) and weight (kg) by month.
 // Used only to fill blanks; every estimated value is labelled as an estimate.
-const WHO_BOYS = [
-  [0, 49.9, 3.3], [3, 61.4, 6.4], [6, 67.6, 7.9], [9, 72.0, 8.9], [12, 75.7, 9.6], [15, 79.1, 10.3],
-  [18, 82.3, 10.9], [21, 85.1, 11.5], [24, 87.8, 12.2], [30, 91.9, 13.3], [36, 96.1, 14.3],
-];
-function whoMedian(ageMonths) {
+const REF = JSON.parse(await readFile(path.join(ROOT, 'data/growth-reference.json'), 'utf8'));
+const WHO_BOYS = REF.whoBoysMedian;
+function whoMedianExact(ageMonths) {
   for (let i = 1; i < WHO_BOYS.length; i++) {
     const [a0, h0, w0] = WHO_BOYS[i - 1], [a1, h1, w1] = WHO_BOYS[i];
     if (ageMonths <= a1) {
       const t = (ageMonths - a0) / (a1 - a0);
-      return { heightCm: Math.round(h0 + t * (h1 - h0)), weightKg: Math.round((w0 + t * (w1 - w0)) * 10) / 10 };
+      return { heightCm: h0 + t * (h1 - h0), weightKg: w0 + t * (w1 - w0) };
     }
   }
-  return { heightCm: 96, weightKg: 14.3 };
+  const last = WHO_BOYS[WHO_BOYS.length - 1];
+  return { heightCm: last[1], weightKg: last[2] };
 }
+function whoMedian(ageMonths) {
+  const x = whoMedianExact(ageMonths);
+  return { heightCm: Math.round(x.heightCm), weightKg: Math.round(x.weightKg * 10) / 10 };
+}
+const monthsBetween = (fromIso, to) => (to - new Date(fromIso)) / (86400000 * 30.4375);
 const ukClothing = (mo) => (mo < 3 ? '0–3 months' : mo < 6 ? '3–6 months' : mo < 9 ? '6–9 months' : mo < 12 ? '9–12 months' : mo < 18 ? '12–18 months' : mo < 24 ? '18–24 months' : '2–3 years');
 const ukShoe = (mo) => (mo < 9 ? '1–2' : mo < 12 ? '2–3' : mo < 18 ? '4' : mo < 24 ? '5' : '6–7');
 const ageExact = (() => {
@@ -51,7 +55,9 @@ const ageExact = (() => {
   return (today - b) / (86400000 * 30.4375);
 })();
 const est = whoMedian(ageExact);
-const raw = p.measurements;
+// measurementLog: one entry per month, newest last. The latest entry is "current".
+const log = [...(p.measurementLog ?? [])].filter((e) => e && e.measuredOn).sort((a, b) => a.measuredOn.localeCompare(b.measuredOn));
+const raw = log.length ? log[log.length - 1] : { measuredOn: null };
 const m = {
   measuredOn: raw.measuredOn,
   heightCm: raw.heightCm ?? est.heightCm,
@@ -66,6 +72,15 @@ const estimated = {
   shoeUk: raw.shoeUk == null,
 };
 const anyEstimated = Object.values(estimated).some(Boolean);
+// How far he sits from the WHO median at his latest real measurement; used to project sizes for future shoot dates.
+let heightOffsetCm = 0, weightOffsetKg = 0;
+if (raw.measuredOn) {
+  const at = monthsBetween(p.birthDate, new Date(raw.measuredOn));
+  const med = whoMedianExact(at);
+  if (raw.heightCm != null) heightOffsetCm = Math.round((raw.heightCm - med.heightCm) * 10) / 10;
+  if (raw.weightKg != null) weightOffsetKg = Math.round((raw.weightKg - med.weightKg) * 10) / 10;
+}
+const history = log.map((e) => ({ ...e, ageMonths: Math.floor(monthsBetween(p.birthDate, new Date(e.measuredOn))) }));
 const ageDays = m.measuredOn ? Math.floor((today - new Date(m.measuredOn)) / 86400000) : null;
 const stale = ageDays === null || ageDays > STALE_DAYS;
 const months = monthsOld(p.birthDate);
@@ -125,6 +140,17 @@ const booker = {
   ...p,
   digitals,
   unavailable: upcomingUnavailable,
+  measurementLog: undefined,
+  history,
+  growth: {
+    birthDate: p.birthDate,
+    heightOffsetCm,
+    weightOffsetKg,
+    basedOnMeasurement: Boolean(raw.measuredOn && raw.heightCm != null),
+    measuredClothing: raw.measuredOn ? raw.clothing ?? null : null,
+    whoBoysMedian: WHO_BOYS,
+    ukClothingByHeightCm: REF.ukClothingByHeightCm,
+  },
   measurements: m,
   estimated,
   estimateSource: anyEstimated ? 'Age-average estimate (WHO growth standards, boys median; UK retail sizing)' : null,

@@ -1,5 +1,5 @@
 {
-  "_readme": "Single source of truth for the talent profile. Monthly: put measurements here (set measuredOn), and drop that month's digitals into data/digitals/YYYY-MM/. Add dates he can't work to 'unavailable' as {\"from\": \"2027-01-02\", \"to\": \"2027-01-09\", \"note\": \"Away\"}. See UPDATING.md.",
+  "_readme": "Single source of truth for the talent profile. Monthly: append an entry to measurementLog ({measuredOn, heightCm, weightKg, clothing, shoeUk}); the newest is shown as current and older ones form his size history. Drop that month's digitals into data/digitals/YYYY-MM/. Add dates he can't work to 'unavailable'. See UPDATING.md.",
   "bookerToken": "5ipch006naqa",
   "firstName": "Trayaksh",
   "displayName": "Trayaksh Singh",
@@ -15,13 +15,7 @@
     "heritage": "South Asian",
     "languages": "English · Hindi (household)"
   },
-  "measurements": {
-    "measuredOn": null,
-    "heightCm": null,
-    "weightKg": null,
-    "clothing": null,
-    "shoeUk": null
-  },
+  "measurementLog": [],
   "skills": [
     "Walks and runs confidently (independent walking since 9 months)",
     "Comfortable in water (weekly swimming since 6 months)",

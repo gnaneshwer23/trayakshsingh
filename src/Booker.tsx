@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AlertTriangle, CalendarDays, CheckCircle2, Download, FileText, Mail, Phone, ShieldCheck } from 'lucide-react';
 import { srcSet } from './img';
+import ShootPlanner, { type Growth } from './ShootPlanner';
 
 type BookerData = {
   displayName: string;
@@ -16,6 +17,8 @@ type BookerData = {
   compCard: { hero: string; grid: string[]; photoSetLabel: string };
   digitals: { month: string; photos: string[]; videos: string[] }[];
   unavailable: { from: string; to?: string; note?: string }[];
+  history: { measuredOn: string; ageMonths: number; heightCm?: number; weightKg?: number; clothing?: string; shoeUk?: string }[];
+  growth: Growth;
   estimated: { heightCm: boolean; weightKg: boolean; clothing: boolean; shoeUk: boolean };
   estimateSource: string | null;
   measurementsAgeDays: number | null;
@@ -147,6 +150,47 @@ export default function Booker() {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+
+        <section aria-labelledby="planner-h" className="grid gap-8 md:grid-cols-[1.3fr_1fr]">
+          <div>
+            <h2 id="planner-h" className="font-serif text-xl text-blue-deep">Size on your shoot date</h2>
+            <p className="mt-1 text-sm text-grey-mid">Babies grow fast. Pick the shoot date to see the size to pull wardrobe for.</p>
+            <div className="mt-4">
+              <ShootPlanner growth={data.growth} />
+            </div>
+          </div>
+          <div>
+            <h2 className="font-serif text-xl text-blue-deep">Size history</h2>
+            {data.history.length ? (
+              <div className="mt-4 overflow-x-auto rounded-lg border border-grey-light bg-white">
+                <table className="w-full text-sm">
+                  <thead className="bg-grey-xlight text-left text-[10px] tracking-[0.12em] text-grey-mid uppercase">
+                    <tr>
+                      <th className="px-3 py-2 font-semibold">Date</th>
+                      <th className="px-3 py-2 font-semibold">Age</th>
+                      <th className="px-3 py-2 font-semibold">Height</th>
+                      <th className="px-3 py-2 font-semibold">Clothing</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-grey-light">
+                    {[...data.history].reverse().map((h) => (
+                      <tr key={h.measuredOn}>
+                        <td className="px-3 py-2">{fmtDate(h.measuredOn)}</td>
+                        <td className="px-3 py-2">{h.ageMonths} mo</td>
+                        <td className="px-3 py-2">{h.heightCm ? `${h.heightCm} cm` : '—'}</td>
+                        <td className="px-3 py-2">{h.clothing ?? '—'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <p className="mt-4 rounded-lg border border-dashed border-blue-border bg-white px-4 py-6 text-sm text-grey-mid">
+                Monthly measurements are logged here once recorded, so you can see how fast he is growing.
+              </p>
+            )}
           </div>
         </section>
 
