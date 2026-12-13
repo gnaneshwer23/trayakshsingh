@@ -2,7 +2,7 @@
 import storeLinks from './store-links.json';
 export interface StoreLinks { stripe?: string; payhip?: string; amazon?: string; kindle?: string; etsy?: string }
 export type Format = 'Paperback' | 'Kindle' | 'Printable PDF';
-export type CategoryId = 'milestones' | 'stories' | 'colouring' | 'little-hands' | 'learning';
+export type CategoryId = 'parents' | 'milestones' | 'stories' | 'colouring' | 'little-hands' | 'learning';
 export interface Product {
   id: string; category: CategoryId; series: string; number: number; title: string; subtitle: string;
   blurb: string; ages: string; pages: number; formats: Format[]; extra: string; price?: string;
@@ -10,6 +10,11 @@ export interface Product {
   links: StoreLinks;
 }
 export const CATEGORIES: { id: CategoryId; name: string; description: string }[] = [
+  {
+    "id": "parents",
+    "name": "For Parents: TRAYAKSH, The First Year",
+    "description": "A scientist dad's evidence-based story of one pregnancy and one first year, with practical guides and printable trackers. Buy the books one at a time, or all three in the Complete Edition."
+  },
   {
     "id": "milestones",
     "name": "Big Moments",
@@ -2614,6 +2619,86 @@ const RAW: Product[] = [
     "h": 594,
     "links": {},
     "price": "£4.49"
+  },
+  {
+    "id": "fy-before-him",
+    "category": "parents",
+    "series": "TRAYAKSH: The First Year",
+    "number": 1,
+    "title": "Before Him",
+    "subtitle": "Book One: the nine months before Trayaksh",
+    "blurb": "Pregnancy with intention: plant variety, dark greens and fermented food, a calmer pregnancy, sound and voice before birth, and the honest story of a burn, a positive test and nine months of preparation.",
+    "ages": "For parents",
+    "pages": 32,
+    "formats": [
+      "Printable PDF"
+    ],
+    "extra": "A4 and US Letter",
+    "cover": "/images/books/first-year/before-him.webp",
+    "w": 420,
+    "h": 594,
+    "links": {},
+    "price": "£4.99"
+  },
+  {
+    "id": "fy-first-year",
+    "category": "parents",
+    "series": "TRAYAKSH: The First Year",
+    "number": 2,
+    "title": "The First Year",
+    "subtitle": "Book Two: birth to first steps",
+    "blurb": "A caesarean birth, feeding, newborn skin, mustard oil and the 40-day confinement examined, safe movement play, travel to India, baby swimming, first foods and allergens, nursery and a first birthday.",
+    "ages": "For parents",
+    "pages": 54,
+    "formats": [
+      "Printable PDF"
+    ],
+    "extra": "A4 and US Letter",
+    "cover": "/images/books/first-year/the-first-year.webp",
+    "w": 420,
+    "h": 594,
+    "links": {},
+    "price": "£5.99"
+  },
+  {
+    "id": "fy-toolkit",
+    "category": "parents",
+    "series": "TRAYAKSH: The First Year",
+    "number": 3,
+    "title": "The Parent's Toolkit",
+    "subtitle": "Book Three: guides, trackers and journal pages",
+    "blurb": "The stage-by-stage reference guide, a month-by-month guide to year one, a 30-plants tracker, first-foods and allergen log, play log, milestones journal and 12 monthly letter pages to print and keep.",
+    "ages": "For parents",
+    "pages": 34,
+    "formats": [
+      "Printable PDF"
+    ],
+    "extra": "A4 and US Letter",
+    "cover": "/images/books/first-year/parents-toolkit.webp",
+    "w": 420,
+    "h": 594,
+    "links": {},
+    "price": "£4.99"
+  },
+  {
+    "id": "fy-complete",
+    "category": "parents",
+    "series": "TRAYAKSH: The First Year",
+    "number": 4,
+    "title": "TRAYAKSH: The First Year",
+    "subtitle": "The Complete Edition: all three books in one",
+    "blurb": "A scientist father's evidence-based account of one pregnancy and one first year: what the research says, what his family decided, and what happened. Includes the parent's reference guide, month-by-month guide, trackers and 12 monthly letter pages.",
+    "ages": "For parents",
+    "pages": 82,
+    "formats": [
+      "Printable PDF"
+    ],
+    "extra": "A4 and US Letter",
+    "cover": "/images/books/first-year/complete-edition.webp",
+    "w": 420,
+    "h": 594,
+    "links": {},
+    "price": "£9.99"
   }
 ];
 const LINKS = storeLinks as Record<string, StoreLinks>;
