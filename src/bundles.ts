@@ -15,6 +15,17 @@ export interface Bundle {
 
 export const BUNDLES: Bundle[] = [
   {
+    id: 'fy-complete',
+    name: 'TRAYAKSH: The First Year, Complete Edition',
+    count: 3,
+    price: 9.99,
+    value: 15.97,
+    blurb: 'For parents: all three books in one PDF. The pregnancy, the first year, and the toolkit of guides and trackers.',
+    covers: ['fy-before-him', 'fy-complete', 'fy-first-year'],
+    prefix: 'fy-',
+    href: 'https://buy.stripe.com/6oU00caS03ATf506dKb7y1T',
+  },
+  {
     id: 'bundle-milestones',
     name: 'Big Moments: complete set',
     count: 38,
@@ -65,5 +76,5 @@ export const saving = (b: Bundle) => Math.floor((1 - b.price / b.value) * 100);
 
 /** The series set a printable belongs to (not The Whole Shelf), if any. */
 export function setFor(productId: string): Bundle | undefined {
-  return BUNDLES.find((b) => b.prefix && productId.startsWith(b.prefix));
+  return BUNDLES.find((b) => b.prefix && b.id !== productId && productId.startsWith(b.prefix));
 }

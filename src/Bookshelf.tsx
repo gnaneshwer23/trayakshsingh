@@ -53,12 +53,14 @@ function ProductCard({ p, onOpen }: { p: Product; onOpen: (p: Product) => void }
       </div>
       <div className="flex flex-1 flex-col gap-1.5 p-3.5">
         <p className="text-[9.5px] font-semibold tracking-[0.16em] text-teal uppercase">
-          {p.series} · {p.number}
+          {p.series} · {p.id === 'fy-complete' ? 'All 3' : p.number}
         </p>
         <h4 className="font-serif text-[14px] leading-snug font-bold text-black">{p.title}</h4>
         <p className="line-clamp-2 text-[12px] leading-snug text-grey-mid">{p.subtitle}</p>
         <div className="mt-auto flex flex-wrap gap-1 pt-2">
-          <span className="rounded-full border border-grey-light px-2 py-0.5 text-[10px] text-grey-mid">Ages {p.ages}</span>
+          <span className="rounded-full border border-grey-light px-2 py-0.5 text-[10px] text-grey-mid">
+            {p.category === 'parents' ? p.ages : `Ages ${p.ages}`}
+          </span>
           {p.formats.map((f) => (
             <span key={f} className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${FORMAT_STYLE[f]}`}>
               {f}
@@ -105,7 +107,7 @@ function BundleCard({ b }: { b: Bundle }) {
         ))}
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">
-        <p className="text-[9.5px] font-semibold tracking-[0.16em] text-teal uppercase">{b.count} printable books</p>
+        <p className="text-[9.5px] font-semibold tracking-[0.16em] text-teal uppercase">{b.id === 'fy-complete' ? 'For parents · 3 books in one' : `${b.count} printable books`}</p>
         <h4 className="font-serif text-[16px] leading-snug font-bold text-black">{b.name}</h4>
         <p className="text-[12.5px] leading-snug text-grey-mid">{b.blurb}</p>
         <p className="mt-auto pt-2">
@@ -139,7 +141,7 @@ function BundleSection() {
         Whole series in one download, for much less than buying books one at a time. You get one ZIP file with
         every book, or can download them singly.
       </p>
-      <div className="-mx-6 mt-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
+      <div className="-mx-6 mt-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3 xl:grid-cols-5">
         {BUNDLES.map((b) => (
           <div key={b.id} className="w-[78%] shrink-0 snap-start sm:w-auto">
             <BundleCard b={b} />
@@ -209,7 +211,7 @@ function ProductDialog({ p, onClose }: { p: Product; onClose: () => void }) {
         </div>
         <div className="flex flex-col">
           <p className="text-[10px] font-bold tracking-[0.2em] text-teal uppercase">
-            {p.series} · Book {p.number}
+            {p.series} · {p.id === 'fy-complete' ? 'Complete Edition' : `Book ${p.number}`}
           </p>
           <h3 id="book-dialog-title" className="mt-2 font-serif text-[26px] leading-tight font-bold">
             {p.title}
@@ -218,8 +220,8 @@ function ProductDialog({ p, onClose }: { p: Product; onClose: () => void }) {
           <p className="mt-5 text-[14px] leading-[1.75] text-black/80">{p.blurb}</p>
           <dl className="mt-5 grid grid-cols-3 gap-3 rounded-xl border border-grey-light p-4 text-center">
             <div>
-              <dt className="text-[9.5px] font-semibold tracking-[0.16em] text-grey-mid uppercase">Ages</dt>
-              <dd className="mt-1 font-serif text-[15px] font-bold">{p.ages}</dd>
+              <dt className="text-[9.5px] font-semibold tracking-[0.16em] text-grey-mid uppercase">{p.category === 'parents' ? 'For' : 'Ages'}</dt>
+              <dd className="mt-1 font-serif text-[15px] font-bold">{p.category === 'parents' ? 'Parents' : p.ages}</dd>
             </div>
             <div>
               <dt className="text-[9.5px] font-semibold tracking-[0.16em] text-grey-mid uppercase">Pages</dt>
