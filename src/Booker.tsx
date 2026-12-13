@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
-import { AlertTriangle, CheckCircle2, Download, FileText, Mail, Phone, ShieldCheck } from 'lucide-react';
+import { AlertTriangle, CalendarDays, CheckCircle2, Download, FileText, Mail, Phone, ShieldCheck } from 'lucide-react';
+import { srcSet } from './img';
+import ShootPlanner, { type Growth } from './ShootPlanner';
 
 type BookerData = {
   displayName: string;
@@ -13,7 +15,10 @@ type BookerData = {
   work: Record<string, string>;
   contact: { email: string; phone: string };
   compCard: { hero: string; grid: string[]; photoSetLabel: string };
-  digitals: { month: string; photos: string[]; video?: string }[];
+  digitals: { month: string; photos: string[]; videos: string[] }[];
+  unavailable: { from: string; to?: string; note?: string }[];
+  history: { measuredOn: string; ageMonths: number; heightCm?: number; weightKg?: number; clothing?: string; shoeUk?: string }[];
+  growth: Growth;
   estimated: { heightCm: boolean; weightKg: boolean; clothing: boolean; shoeUk: boolean };
   estimateSource: string | null;
   measurementsAgeDays: number | null;
@@ -148,6 +153,47 @@ export default function Booker() {
           </div>
         </section>
 
+        <section aria-labelledby="planner-h" className="grid gap-8 md:grid-cols-[1.3fr_1fr]">
+          <div>
+            <h2 id="planner-h" className="font-serif text-xl text-blue-deep">Size on your shoot date</h2>
+            <p className="mt-1 text-sm text-grey-mid">Babies grow fast. Pick the shoot date to see the size to pull wardrobe for.</p>
+            <div className="mt-4">
+              <ShootPlanner growth={data.growth} />
+            </div>
+          </div>
+          <div>
+            <h2 className="font-serif text-xl text-blue-deep">Size history</h2>
+            {data.history.length ? (
+              <div className="mt-4 overflow-x-auto rounded-lg border border-grey-light bg-white">
+                <table className="w-full text-sm">
+                  <thead className="bg-grey-xlight text-left text-[10px] tracking-[0.12em] text-grey-mid uppercase">
+                    <tr>
+                      <th className="px-3 py-2 font-semibold">Date</th>
+                      <th className="px-3 py-2 font-semibold">Age</th>
+                      <th className="px-3 py-2 font-semibold">Height</th>
+                      <th className="px-3 py-2 font-semibold">Clothing</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-grey-light">
+                    {[...data.history].reverse().map((h) => (
+                      <tr key={h.measuredOn}>
+                        <td className="px-3 py-2">{fmtDate(h.measuredOn)}</td>
+                        <td className="px-3 py-2">{h.ageMonths} mo</td>
+                        <td className="px-3 py-2">{h.heightCm ? `${h.heightCm} cm` : '—'}</td>
+                        <td className="px-3 py-2">{h.clothing ?? '—'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <p className="mt-4 rounded-lg border border-dashed border-blue-border bg-white px-4 py-6 text-sm text-grey-mid">
+                Monthly measurements are logged here once recorded, so you can see how fast he is growing.
+              </p>
+            )}
+          </div>
+        </section>
+
         <section aria-labelledby="photos-h">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 id="photos-h" className="font-serif text-xl text-blue-deep">Photos</h2>
@@ -156,7 +202,7 @@ export default function Booker() {
           <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-5">
             {photos.map((src) => (
               <a key={src} href={`/images/${src}`} target="_blank" rel="noopener" className="block overflow-hidden rounded-lg bg-grey-xlight">
-                <img src={`/images/${src}`} alt="" loading="lazy" className="aspect-[3/4] w-full object-cover" />
+                <img src={`/images/${src}`} srcSet={srcSet(`/images/${src}`)} sizes="(max-width: 768px) 50vw, 20vw" alt="" loading="lazy" className="aspect-[3/4] w-full object-cover" />
               </a>
             ))}
           </div>
@@ -171,7 +217,12 @@ export default function Booker() {
                   <p className="text-xs font-semibold tracking-[0.14em] text-teal uppercase">{set.month}</p>
                   <div className="mt-2 grid grid-cols-2 gap-3 md:grid-cols-5">
                     {set.photos.map((src) => (
-                      <img key={src} src={src} alt="" loading="lazy" className="aspect-[3/4] w-full rounded-lg object-cover" />
+                      <a key={src} href={`${base}/${src}`} target="_blank" rel="noopener" className="block overflow-hidden rounded-lg bg-grey-xlight">
+                        <img src={`${base}/${src}`} alt="" loading="lazy" className="aspect-[3/4] w-full object-cover" />
+                      </a>
+                    ))}
+                    {set.videos.map((src) => (
+                      <video key={src} src={`${base}/${src}`} controls playsInline preload="metadata" className="aspect-[3/4] w-full rounded-lg bg-black object-cover" />
                     ))}
                   </div>
                 </div>
@@ -182,6 +233,29 @@ export default function Booker() {
               Plain-background digitals (close-up, full length, profile, walking clip) are added here monthly, dated.
             </p>
           )}
+        </section>
+
+        <section aria-labelledby="avail-h">
+          <h2 id="avail-h" className="flex items-center gap-2 font-serif text-xl text-blue-deep">
+            <CalendarDays className="size-5 text-teal" aria-hidden />
+            Availability
+          </h2>
+          {data.unavailable.length ? (
+            <ul className="mt-4 divide-y divide-grey-light rounded-lg border border-grey-light bg-white">
+              {data.unavailable.map((u) => (
+                <li key={u.from} className="flex justify-between gap-4 px-4 py-2.5 text-sm">
+                  <span>
+                    Unavailable {fmtDate(u.from)}
+                    {u.to && u.to !== u.from ? ` – ${fmtDate(u.to)}` : ''}
+                  </span>
+                  {u.note ? <span className="text-grey-mid">{u.note}</span> : null}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          <p className="mt-3 text-sm text-grey-mid">
+            {data.unavailable.length ? 'All other dates: ' : ''}Available on short notice, weekdays and weekends, within London and the South East. Further travel by arrangement.
+          </p>
         </section>
 
         <section aria-labelledby="pack-h" className="grid gap-8 md:grid-cols-2">

@@ -1,3 +1,4 @@
+import { srcSet } from './img';
 import publicProfile from './generated/public-profile.json';
 import React, { useMemo, useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
@@ -8,7 +9,6 @@ import {
   Phone,
   Instagram,
   Youtube,
-  Github,
   Sparkles,
   HeartHandshake,
   Clapperboard,
@@ -27,7 +27,6 @@ import {
   Shield,
 } from 'lucide-react';
 import { GALLERY_PHOTOS, HERO_PHOTO, uniqueByHash } from './gallery-data';
-import Bookshelf from './Bookshelf';
 
 const CONTACT_EMAIL = 'trayakshsinghjadav@gmail.com';
 const CONTACT_PHONE = '+44 7553 886 303';
@@ -69,7 +68,20 @@ export default function App() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  const galleryPhotos = useMemo(() => uniqueByHash(GALLERY_PHOTOS), []);
+  const allGalleryPhotos = useMemo(() => uniqueByHash(GALLERY_PHOTOS), []);
+  const [ageFilter, setAgeFilter] = useState<'all' | 'undated' | number>('all');
+  const ageGroups = useMemo(() => {
+    const months = Array.from(new Set<number>(allGalleryPhotos.flatMap((p) => (p.ageMonths === null ? [] : [p.ageMonths])))).sort((a, b) => b - a);
+    const undated = allGalleryPhotos.filter((p) => p.ageMonths === null).length;
+    return { months, undated };
+  }, [allGalleryPhotos]);
+  const galleryPhotos = useMemo(
+    () =>
+      ageFilter === 'all'
+        ? allGalleryPhotos
+        : allGalleryPhotos.filter((p) => (ageFilter === 'undated' ? p.ageMonths === null : p.ageMonths === ageFilter)),
+    [allGalleryPhotos, ageFilter],
+  );
 
   const closeLightbox = useCallback(() => setLightboxIndex(null), []);
 
@@ -118,7 +130,7 @@ export default function App() {
     { label: 'Gallery', href: '#gallery' },
     { label: 'Opportunities', href: '#opportunities' },
     { label: 'Profile', href: '#profile' },
-    { label: 'Books', href: '#books' },
+    { label: 'Books', href: '/books' },
     { label: 'Contact', href: '#contact' },
   ] as const;
 
@@ -360,6 +372,8 @@ export default function App() {
             >
               <img
                 src={lightboxPhoto.src}
+                srcSet={srcSet(lightboxPhoto.src)}
+                sizes="(max-width: 768px) 100vw, 80vw"
                 alt={lightboxPhoto.alt}
                 className="max-h-[75vh] w-full object-contain bg-black"
               />
@@ -540,6 +554,8 @@ export default function App() {
                 <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-grey-xlight shadow-[0_28px_70px_rgba(14,77,122,0.14)] ring-1 ring-grey-light/95 ring-offset-4 ring-offset-white">
                   <img
                     src={HERO_PHOTO.src}
+                    srcSet={srcSet(HERO_PHOTO.src)}
+                    sizes="(max-width: 1024px) 100vw, 45vw"
                     alt={HERO_PHOTO.alt}
                     className="absolute inset-0 h-full w-full object-cover object-[center_20%]"
                     loading="eager"
@@ -644,12 +660,41 @@ export default function App() {
                 Portfolio & digitals
               </motion.h2>
               <motion.p {...fadeUp} className="mt-4 max-w-[560px] text-[15px] leading-relaxed text-grey-mid">
-                Recent frames for casting review. Tap any image to view full size.
+                Frames grouped by his age when they were taken. Tap any image to view full size; current digitals are on the booker page.
               </motion.p>
+
+              <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter photos by age">
+                {[
+                  { key: 'all' as const, label: 'All', count: allGalleryPhotos.length },
+                  ...ageGroups.months.map((m) => ({
+                    key: m,
+                    label: `${m} months`,
+                    count: allGalleryPhotos.filter((p) => p.ageMonths === m).length,
+                  })),
+                  ...(ageGroups.undated ? [{ key: 'undated' as const, label: 'Undated', count: ageGroups.undated }] : []),
+                ].map(({ key, label, count }) => (
+                  <button
+                    key={String(key)}
+                    type="button"
+                    aria-pressed={ageFilter === key}
+                    onClick={() => {
+                      setAgeFilter(key);
+                      setLightboxIndex(null);
+                    }}
+                    className={`rounded-full border px-4 py-2 text-[12px] font-semibold transition-colors ${
+                      ageFilter === key
+                        ? 'border-blue-deep bg-blue-deep text-white'
+                        : 'border-grey-light bg-white text-grey-mid hover:border-blue-border hover:text-blue-deep'
+                    }`}
+                  >
+                    {label} <span className="opacity-60">{count}</span>
+                  </button>
+                ))}
+              </div>
 
               <motion.div
                 layout
-                className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 auto-rows-fr"
+                className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 auto-rows-fr"
               >
                 <AnimatePresence mode="popLayout">
                   {galleryPhotos.map((photo, i) => (
@@ -666,8 +711,15 @@ export default function App() {
                       aria-label={`View ${photo.title}`}
                     >
                       <div className="relative aspect-[4/5] w-full overflow-hidden">
+                        {photo.ageMonths !== null && (
+                          <span className="absolute top-2.5 left-2.5 z-10 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-semibold text-blue-deep shadow-sm">
+                            {photo.ageMonths} mo
+                          </span>
+                        )}
                         <img
                           src={photo.src}
+                          srcSet={srcSet(photo.src)}
+                          sizes="(max-width: 768px) 50vw, 25vw"
                           alt={photo.alt}
                           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                           loading="lazy"
@@ -874,7 +926,6 @@ export default function App() {
           </section>
 
           {/* Books */}
-          <Bookshelf />
 
           {/* Contact */}
           <section id="contact" aria-labelledby="contact-heading" className="bg-linear-to-b from-grey-xlight/60 via-white to-off-white px-6 py-[100px] md:px-[80px]">
@@ -1021,9 +1072,6 @@ export default function App() {
               </a>
               <a href="mailto:trayakshsinghjadav@gmail.com" className="transition-colors hover:text-white/80" aria-label="Email">
                 <Mail className="size-6" aria-hidden strokeWidth={1.5} />
-              </a>
-              <a href="https://github.com/gnaneshwer23/trayakshsingh" target="_blank" rel="noopener noreferrer" className="text-white/70 transition-colors hover:text-white" aria-label="Portfolio source on GitHub">
-                <Github className="size-6" aria-hidden strokeWidth={1.5} />
               </a>
             </div>
           </div>

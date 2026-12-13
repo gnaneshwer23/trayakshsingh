@@ -1,0 +1,12 @@
+{
+  "_source": "WHO Child Growth Standards (2006), boys, median length/height-for-age (cm) and weight-for-age (kg). UK clothing bands: typical high-street sizing by child height.",
+  "whoBoysMedian": [
+    [0, 49.9, 3.3], [3, 61.4, 6.4], [6, 67.6, 7.9], [9, 72.0, 8.9], [12, 75.7, 9.6], [15, 79.1, 10.3],
+    [18, 82.3, 10.9], [21, 85.1, 11.5], [24, 87.8, 12.2], [30, 91.9, 13.3], [36, 96.1, 14.3],
+    [42, 99.9, 15.3], [48, 103.3, 16.3]
+  ],
+  "ukClothingByHeightCm": [
+    [56, "Newborn"], [62, "0–3 months"], [68, "3–6 months"], [74, "6–9 months"], [80, "9–12 months"],
+    [86, "12–18 months"], [92, "18–24 months"], [98, "2–3 years"], [104, "3–4 years"], [110, "4–5 years"]
+  ]
+}
