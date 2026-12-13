@@ -1,0 +1,69 @@
+// Discounted complete sets. Each is a Stripe Payment Link whose metadata site_id
+// matches a key in private/bundles.json, which lists the books the buyer receives.
+// "value" is what the same books cost bought one by one.
+export interface Bundle {
+  id: string;
+  name: string;
+  count: number;
+  price: number;
+  value: number;
+  blurb: string;
+  covers: string[]; // product ids whose covers are fanned on the card
+  prefix: string; // product ids in this set start with this ('' = every printable)
+  href: string;
+}
+
+export const BUNDLES: Bundle[] = [
+  {
+    id: 'bundle-milestones',
+    name: 'Big Moments: complete set',
+    count: 38,
+    price: 24.99,
+    value: 132.62,
+    blurb: 'Every milestone picture book: potty, teeth, nursery, a new baby, the dentist and more.',
+    covers: ['bm-1', 'bm-2', 'bm-3'],
+    prefix: 'bm-',
+    href: 'https://buy.stripe.com/bJe3coaS03AT4qmfOkb7y1P',
+  },
+  {
+    id: 'bundle-stories',
+    name: 'Story Books: complete set',
+    count: 20,
+    price: 14.99,
+    value: 69.8,
+    blurb: 'All 20 first picture stories with simple, repeating words to read aloud.',
+    covers: ['story-1', 'story-2', 'story-3'],
+    prefix: 'story-',
+    href: 'https://buy.stripe.com/7sY9AMgckc7pf50cC8b7y1Q',
+  },
+  {
+    id: 'bundle-colouring',
+    name: 'My First Colouring Book: complete set',
+    count: 51,
+    price: 19.99,
+    value: 152.49,
+    blurb: 'All 51 colouring books, big bold pictures with extra-thick lines, in A4 and US Letter.',
+    covers: ['colour-1', 'colour-2', 'colour-3'],
+    prefix: 'colour-',
+    href: 'https://buy.stripe.com/aFa6oA3py9ZhaOK0Tqb7y1R',
+  },
+  {
+    id: 'bundle-everything',
+    name: 'The Whole Shelf',
+    count: 112,
+    price: 49.99,
+    value: 375.88,
+    blurb: 'Every printable in the shop: milestones, stories, colouring and baby learning printables.',
+    covers: ['bm-1', 'story-1', 'colour-1'],
+    prefix: '',
+    href: 'https://buy.stripe.com/cNi5kwaS0dbt4qm7hOb7y1S',
+  },
+];
+
+export const gbp = (n: number) => `£${n.toFixed(2)}`;
+export const saving = (b: Bundle) => Math.floor((1 - b.price / b.value) * 100);
+
+/** The series set a printable belongs to (not The Whole Shelf), if any. */
+export function setFor(productId: string): Bundle | undefined {
+  return BUNDLES.find((b) => b.prefix && productId.startsWith(b.prefix));
+}
