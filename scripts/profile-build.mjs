@@ -27,7 +27,44 @@ function ageBand(months) {
   if (months < 24) return '18–24 months';
   return `${Math.floor(months / 12)} years`;
 }
-const m = p.measurements;
+// WHO Child Growth Standards, boys, median length/height (cm) and weight (kg) by month.
+// Used only to fill blanks; every estimated value is labelled as an estimate.
+const WHO_BOYS = [
+  [0, 49.9, 3.3], [3, 61.4, 6.4], [6, 67.6, 7.9], [9, 72.0, 8.9], [12, 75.7, 9.6], [15, 79.1, 10.3],
+  [18, 82.3, 10.9], [21, 85.1, 11.5], [24, 87.8, 12.2], [30, 91.9, 13.3], [36, 96.1, 14.3],
+];
+function whoMedian(ageMonths) {
+  for (let i = 1; i < WHO_BOYS.length; i++) {
+    const [a0, h0, w0] = WHO_BOYS[i - 1], [a1, h1, w1] = WHO_BOYS[i];
+    if (ageMonths <= a1) {
+      const t = (ageMonths - a0) / (a1 - a0);
+      return { heightCm: Math.round(h0 + t * (h1 - h0)), weightKg: Math.round((w0 + t * (w1 - w0)) * 10) / 10 };
+    }
+  }
+  return { heightCm: 96, weightKg: 14.3 };
+}
+const ukClothing = (mo) => (mo < 3 ? '0–3 months' : mo < 6 ? '3–6 months' : mo < 9 ? '6–9 months' : mo < 12 ? '9–12 months' : mo < 18 ? '12–18 months' : mo < 24 ? '18–24 months' : '2–3 years');
+const ukShoe = (mo) => (mo < 9 ? '1–2' : mo < 12 ? '2–3' : mo < 18 ? '4' : mo < 24 ? '5' : '6–7');
+const ageExact = (() => {
+  const b = new Date(p.birthDate);
+  return (today - b) / (86400000 * 30.4375);
+})();
+const est = whoMedian(ageExact);
+const raw = p.measurements;
+const m = {
+  measuredOn: raw.measuredOn,
+  heightCm: raw.heightCm ?? est.heightCm,
+  weightKg: raw.weightKg ?? est.weightKg,
+  clothing: raw.clothing ?? ukClothing(Math.floor(ageExact)),
+  shoeUk: raw.shoeUk ?? ukShoe(Math.floor(ageExact)),
+};
+const estimated = {
+  heightCm: raw.heightCm == null,
+  weightKg: raw.weightKg == null,
+  clothing: raw.clothing == null,
+  shoeUk: raw.shoeUk == null,
+};
+const anyEstimated = Object.values(estimated).some(Boolean);
 const ageDays = m.measuredOn ? Math.floor((today - new Date(m.measuredOn)) / 86400000) : null;
 const stale = ageDays === null || ageDays > STALE_DAYS;
 const months = monthsOld(p.birthDate);
@@ -53,6 +90,9 @@ await rm(path.join(ROOT, 'public/b'), { recursive: true, force: true });
 await mkdir(outDir, { recursive: true });
 const booker = {
   ...p,
+  measurements: m,
+  estimated,
+  estimateSource: anyEstimated ? 'Age-average estimate (WHO growth standards, boys median; UK retail sizing)' : null,
   bookerToken: undefined,
   _readme: undefined,
   ageMonths: months,
@@ -115,10 +155,10 @@ function cover(page, image, x, y, w, h) {
   const v = (x) => (x === null || x === undefined || x === '' ? '—' : String(x));
   const rows = [
     ['Age', ageBand(months)],
-    ['Height', m.heightCm ? `${m.heightCm} cm` : '—'],
-    ['Weight', m.weightKg ? `${m.weightKg} kg` : '—'],
-    ['Clothing', v(m.clothing)],
-    ['Shoe (UK)', v(m.shoeUk)],
+    ['Height', `${m.heightCm} cm${estimated.heightCm ? '*' : ''}`],
+    ['Weight', `${m.weightKg} kg${estimated.weightKg ? '*' : ''}`],
+    ['Clothing', `${v(m.clothing)}${estimated.clothing ? '*' : ''}`],
+    ['Shoe (UK)', `${v(m.shoeUk)}${estimated.shoeUk ? '*' : ''}`],
     ['Eyes', p.looks.eyes],
     ['Hair', p.looks.hair],
     ['Heritage', p.looks.heritage],
@@ -131,12 +171,13 @@ function cover(page, image, x, y, w, h) {
     page.drawText(val, { x: x + 52, y: yy, size: 8.5, font: sans, color: ink });
   });
   y -= 4 * 15 + 4;
-  page.drawText(`Measured: ${m.measuredOn ?? 'pending'}   ·   ${p.compCard.photoSetLabel}`, { x: pad, y, size: 6.5, font: sans, color: stale ? rgb(0.7, 0.35, 0.1) : grey });
+  const note = anyEstimated ? '* Age-average estimate, not yet measured. Please confirm sizes.' : `Measured: ${m.measuredOn}`;
+  page.drawText(`${note}   ·   ${p.compCard.photoSetLabel}`, { x: pad, y, size: 6.5, font: sans, color: stale || anyEstimated ? rgb(0.7, 0.35, 0.1) : grey });
   y -= 16;
   page.drawText(p.contact.email, { x: pad, y, size: 9, font: sansB, color: navy });
   page.drawText(p.contact.phone, { x: W - pad - sansB.widthOfTextAtSize(p.contact.phone, 9), y, size: 9, font: sansB, color: navy });
 }
 await writeFile(path.join(outDir, 'comp-card.pdf'), await pdf.save());
 
-console.log(`profile: age ${months} months (${ageBand(months)}), measurements ${m.measuredOn ?? 'missing'}${stale ? ' — STALE, update data/profile.json' : ''}`);
+console.log(`profile: age ${months} months (${ageBand(months)}), ${anyEstimated ? `estimated sizes ${JSON.stringify(m)}` : `measured ${m.measuredOn}`}${stale ? ' — update data/profile.json' : ''}`);
 console.log(`booker page: /b/${p.bookerToken}/`);

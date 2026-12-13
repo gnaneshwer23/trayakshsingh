@@ -14,6 +14,8 @@ type BookerData = {
   contact: { email: string; phone: string };
   compCard: { hero: string; grid: string[]; photoSetLabel: string };
   digitals: { month: string; photos: string[]; video?: string }[];
+  estimated: { heightCm: boolean; weightKg: boolean; clothing: boolean; shoeUk: boolean };
+  estimateSource: string | null;
   measurementsAgeDays: number | null;
   stale: boolean;
   staleAfterDays: number;
@@ -63,12 +65,14 @@ export default function Booker() {
   }
 
   const m = data.measurements;
+  const e = data.estimated;
+  const tag = (x: boolean) => (x ? ' (est.)' : '');
   const stats: [string, string][] = [
     ['Age', `${data.ageMonths} months`],
-    ['Height', m.heightCm ? `${m.heightCm} cm` : '—'],
-    ['Weight', m.weightKg ? `${m.weightKg} kg` : '—'],
-    ['Clothing', m.clothing ?? '—'],
-    ['Shoe (UK)', m.shoeUk ?? '—'],
+    ['Height', `${m.heightCm} cm${tag(e.heightCm)}`],
+    ['Weight', `${m.weightKg} kg${tag(e.weightKg)}`],
+    ['Clothing', `${m.clothing}${tag(e.clothing)}`],
+    ['Shoe (UK)', `${m.shoeUk}${tag(e.shoeUk)}`],
     ['Eyes', data.looks.eyes],
     ['Hair', data.looks.hair],
     ['Heritage', data.looks.heritage],
@@ -106,7 +110,7 @@ export default function Booker() {
             <p>
               {m.measuredOn
                 ? `Measurements are ${data.measurementsAgeDays} days old (last taken ${fmtDate(m.measuredOn)}). Please confirm current sizes before booking.`
-                : 'Current measurements are being updated. Please confirm sizes with us before booking.'}
+                : 'Sizes marked (est.) are age-average estimates, not measurements. Please confirm sizes with us before booking.'}
             </p>
           </div>
         ) : (
@@ -127,7 +131,9 @@ export default function Booker() {
                 </div>
               ))}
             </dl>
-            <p className="mt-2 text-xs text-grey-mid">Measured: {fmtDate(m.measuredOn)} · Page built {fmtDate(data.generatedOn)}</p>
+            <p className="mt-2 text-xs text-grey-mid">
+              {data.estimateSource ? `(est.) = ${data.estimateSource}. ` : ''}Measured: {fmtDate(m.measuredOn)} · Page built {fmtDate(data.generatedOn)}
+            </p>
           </div>
           <div>
             <h2 className="font-serif text-xl text-blue-deep">Skills & temperament</h2>
