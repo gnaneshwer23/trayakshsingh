@@ -23,7 +23,7 @@ I'd like to apply for representation for my son, Trayaksh Singh.
 
 Four recent photos are attached. He has no previous agency representation.
 
-Portfolio: https://trayakshsingh-4zq7.vercel.app
+Portfolio: https://www.trayakshsingh.co.uk
 
 Thank you for considering him. I'm happy to send more photos or a short walking video.
 
